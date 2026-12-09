@@ -462,7 +462,143 @@
     redraws.push(update);
   }
 
+  // =====================================================================
+  // 制度改變：時間軸、資料裡看得到的變化、2022 機械效果試算
+  // =====================================================================
+  const G04 = "https://github.com/aafe9222-maker/mlb-il-trend/blob/main/docs/04_查證紀錄.md";
+  const CHANGES = [
+    { key: "2011", label: "2011", years: [], title: "新增 7 天腦震盪名單",
+      what: "腦震盪的球員可以先放進 7 天名單，不用一放就是 15 天。",
+      seen: "看得到：每年都有 7 天名單，但很少（投手加野手每季約 6–25 次）。",
+      effect: "在資料期間（2016 年起）之前就有了，十年內沒有變，不影響趨勢。",
+      src: [["MLB Glossary：7-day IL", "https://www.mlb.com/glossary/injuries/7-day-injured-list"]] },
+    { key: "2017", label: "2017", years: [2017], title: "15 天名單改成 10 天",
+      what: "2017–2021 年勞資協議把所有球員的最短天數從 15 天縮短成 10 天。",
+      seen: "看得到：2016 年的傷兵期幾乎都是 15 天名單，2017 年起變成 10 天名單（下面的圖切到「次數」就看得到顏色整個換掉）。",
+      effect: "傷兵期的「次數」變多：2016→2017 全聯盟 +27%。輕傷可以只休 10 天，球隊也比較容易用傷兵名單調整名冊。所以我用「天數」當主指標，次數只當對照。",
+      src: [["MLB Glossary：10-day IL", "https://www.mlb.com/glossary/injuries/10-day-injured-list"], ["Wikipedia：Injured list", "https://en.wikipedia.org/wiki/Injured_list"]] },
+    { key: "2019", label: "2019", years: [2019], title: "disabled list 改名為 injured list",
+      what: "名稱從「傷殘名單」改成「傷兵名單」，規則本身沒變。",
+      seen: "部分：API 的文字沒有統一，2021 年仍有 99 筆寫「disabled list」，2016–2018 也有被改寫成「injured」的紀錄。",
+      effect: "只影響文字。我的分類規則兩種寫法都接受，所以不影響數字。",
+      src: [["MLB Glossary：60-day IL", "https://www.mlb.com/glossary/injuries/60-day-injured-list"]] },
+    { key: "2020", label: "2020", years: [2020], title: "疫情短球季：60 場、長期名單 45 天、新冠名單",
+      what: "球季只打 60 場；所有球員最短 10 天；60 天名單縮短為 45 天；另外設新冠名單（沒有最短、最長天數）。",
+      seen: "10 天看得到；但資料裡一筆「45-day」都沒有，仍寫 60-day；新冠名單也沒有獨立標示。",
+      effect: "球季短，所以每年都用「每隊每天」標準化。2020 年寫成 60-day 的都當長期名單處理。主要趨勢排除 2020–21 兩個疫情球季，另外也算了包含它們的版本（圖上空心點）。",
+      src: [["MLB.com：2020 球季新規則", "https://www.mlb.com/news/mlb-announces-new-features-for-2020-season"], ["FanGraphs：2020 名冊規則", "https://blogs.fangraphs.com/understanding-this-years-revised-roster-rules"]] },
+    { key: "2021", label: "2021", years: [2021], title: "仍是 10 天，長期名單恢復 60 天",
+      what: "投手也還是 10 天名單；長期名單恢復 60 天；仍有防疫規範。",
+      seen: "看得到：2021 年投手的傷兵期 626 次從 10 天名單開始，15 天名單 0 次。",
+      effect: "2021 年傷兵期次數是十一季最多，而且結束日要靠推定的比例最高（64%）。所以和 2020 年一起排除在主要趨勢外，另做敏感度分析。",
+      src: [["MLB.com：2021 健康安全規範", "https://www.mlb.com/amp/news/health-and-safety-protocols-for-2021-mlb-season.html"]] },
+    { key: "2022", label: "2022", years: [2022], title: "投手和二刀流恢復 15 天，野手維持 10 天",
+      what: "新勞資協議讓投手和二刀流球員回到 15 天名單。但因為封館縮短春訓，投手的 10 天名單用到 5 月 1 日，5 月 2 日起才改成 15 天。",
+      seen: "看得到：2022 年投手有 143 次從 10 天名單開始，正好是這段過渡期；2023 年起投手幾乎都是 15 天名單。我一開始以為 143 次是錯誤，查到過渡規定後才確認資料是對的。",
+      effect: "投手的次數下降、每次待的天數變長。最短天數變長會讓輕傷的天數「機械性」增加，但我估計上限只有每隊每天 +0.08 人，遠小於實際多出來的 +1.7 人（下面可以自己試算）。",
+      src: [["MLB Glossary：15-day IL", "https://www.mlb.com/glossary/injuries/15-day-injured-list"], ["MLB.com：2022 年 5 月名冊規則", "https://www.mlb.com/marlins/news/mlb-extends-14-pitcher-limit"]] },
+    { key: "every", label: "每年", years: [], title: "世界大賽後 5 天內，60 天名單的球員移回 40 人名單",
+      what: "休賽季沒有傷兵名單；世界大賽結束後 5 天內，60 天名單上的球員都要移回 40 人名單。",
+      seen: "看得到：很多 60 天傷兵期都在 11 月初「啟用」。",
+      effect: "這是我的規則 R8「傷兵期不跨季」的依據：每個傷兵期只算開始那一年的例行賽，不會把休賽季算成傷兵天數。",
+      src: [["SI：Cubs 季後啟用 Justin Steele", "https://www.si.com/mlb/cubs/onsi/news/why-cubs-activated-justin-steele-from-60-day-il-in-post-world-series-move"], ["MLB.com：Red Sox 季後恢復 6 名球員", "https://www.mlb.com/press-release/press-release-red-sox-reinstate-six-players-from-60-day-injured-list"]] },
+  ];
+  const LIST_COLOR = { 7: "#9AA5B1", 10: "#4F6D7A", 15: "#B9461A", 60: "#2A2521" };
+  const LIST_NAME = { 7: "7 天（腦震盪）", 10: "10 天", 15: "15 天", 60: "60 天" };
+
+  // 堆疊長條圖：stacks = [{name,color,values}]
+  function stackChart(box, { xs, stacks, unit, digits = 0, pct = false, mark = [] }) {
+    box.innerHTML = "";
+    const W = size(box), narrow = W < 600, H = narrow ? 280 : 330, L = narrow ? 38 : 50, R = 8, TP = 16, B = 34;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, box);
+    const tot = xs.map((x, i) => stacks.reduce((a, s) => a + s.values[i], 0));
+    const val = (s, i) => (pct ? (tot[i] ? (s.values[i] / tot[i]) * 100 : 0) : s.values[i]);
+    const ymax = pct ? 100 : niceMax(Math.max(...tot) * 1.05);
+    const sy = (y) => TP + (1 - y / ymax) * (H - TP - B);
+    const slot = (W - L - R) / xs.length, bw = slot * 0.7;
+    xs.forEach((x, i) => { if (mark.includes(x)) el("rect", { x: L + slot * i, y: TP, width: slot, height: H - TP - B, fill: "#F6E3D8" }, svg); });
+    for (let k = 0; k <= 4; k++) {
+      const v = (ymax * k) / 4;
+      el("line", { x1: L, x2: W - R, y1: sy(v), y2: sy(v), stroke: "#E6DED0" }, svg);
+      el("text", { x: L - 8, y: sy(v) + 4, "text-anchor": "end", class: "ax" }, svg, v.toFixed(0) + (pct ? "%" : ""));
+    }
+    xs.forEach((x, i) => {
+      const cx = L + slot * i + (slot - bw) / 2;
+      if (!narrow || i % 2 === 0) el("text", { x: cx + bw / 2, y: H - 12, "text-anchor": "middle", class: "ax" }, svg, String(x));
+      let acc = 0;
+      stacks.forEach((s) => {
+        const v = val(s, i);
+        if (v <= 0) return;
+        const r = el("rect", { x: cx, y: sy(acc + v), width: bw, height: sy(acc) - sy(acc + v), fill: s.color }, svg);
+        el("title", {}, r, `${x} ${s.name}：${s.values[i]} ${unit}（${tot[i] ? ((s.values[i] / tot[i]) * 100).toFixed(0) : 0}%）`);
+        acc += v;
+      });
+    });
+    const lg = document.createElement("div");
+    lg.className = "legend";
+    lg.innerHTML = stacks.map((s) => `<span><i style="background:${s.color};height:10px"></i>${s.name}</span>`).join("") + `<span>滑鼠移到長條上看數字</span>`;
+    box.appendChild(lg);
+  }
+
+  function setupRules(root) {
+    const R = D.rules;
+    const $ = (s) => root.querySelector(s);
+    const bar = $("[data-changes]"), card = $("[data-change]");
+    const who = $("[data-rwho]"), view = $("[data-rview]"), chart = $("[data-rchart]");
+    let marked = [2022];
+    bar.innerHTML = CHANGES.map((c) => `<button type="button" data-k="${c.key}"><b>${c.label}</b><span>${c.title}</span></button>`).join("");
+    function pick(k) {
+      const c = CHANGES.find((x) => x.key === k);
+      bar.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.k === k));
+      card.innerHTML = `<h4>${c.label === "每年" ? "每年" : c.label + " 年"}：${c.title}</h4>
+        <dl><dt>改了什麼</dt><dd>${c.what}</dd><dt>資料裡看得到嗎</dt><dd>${c.seen}</dd><dt>對這份分析的影響</dt><dd>${c.effect}</dd>
+        <dt>出處</dt><dd>${c.src.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("、")}；查證過程見 <a href="${G04}" target="_blank" rel="noopener">04 查證紀錄</a></dd></dl>`;
+      marked = c.years;
+      draw();
+    }
+    function draw() {
+      const g = who.value;
+      if (view.value === "median") {
+        lineChart(chart, { xs: Y, unit: "天", digits: 1, rules: true,
+          lines: [{ name: "投手", color: COLOR.P, values: R.median.P }, { name: "野手", color: COLOR.nonP, values: R.median.nonP }] });
+        $("[data-rcap]").textContent = "每次傷兵期在例行賽內待幾天的中位數（一半比這短、一半比這長）。2020 年球季短，所以特別低。這張圖不分投手野手切換，兩條都畫。";
+        return;
+      }
+      stackChart(chart, { xs: Y, unit: "次", pct: view.value === "pct", mark: marked,
+        stacks: [60, 15, 10, 7].map((k) => ({ name: LIST_NAME[k], color: LIST_COLOR[k], values: R.lists[g][k] })) });
+      $("[data-rcap]").textContent = `${g === "P" ? "投手" : "野手"}每季的傷兵期，依「第一次登錄的名單」分顏色；後來轉 60 天名單的仍算在第一次的名單。淡紅底是上面選到的年份。`;
+    }
+    bar.addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b) pick(b.dataset.k); });
+    who.addEventListener("change", draw);
+    view.addEventListener("change", () => { who.disabled = view.value === "median"; draw(); });
+    pick("2017");
+    redraws.push(draw);
+
+    // 2022 機械效果試算
+    const nIn = $("[data-mn]"), dIn = $("[data-md]"), out = $("[data-mout]");
+    const i17 = Y.indexOf(2017), base = [0, 1, 2].map((k) => R.short_P[i17 + k]);
+    const days = mean([0, 1, 2].map((k) => D.season_days[i17 + k]));
+    const ps = series("il_days", "P");
+    const pick5 = (a, b) => mean(Y.map((y, i) => (y >= a && y <= b ? ps[i] : null)).filter((v) => v != null));
+    const observed = pick5(2022, 2026) - pick5(2017, 2019);
+    $("[data-mbase]").textContent = `2017、2018、2019 年分別是 ${base.join("、")} 次`;
+    nIn.value = Math.max(...base);
+    function calc() {
+      const n = +nIn.value, d = +dIn.value;
+      const v = (n * d) / (T * days);
+      $("[data-mnv]").textContent = n; $("[data-mdv]").textContent = d;
+      const w = Math.min(100, (v / observed) * 100);
+      out.innerHTML = `<div class="calc-formula">${n} 次 × ${d} 天 ÷（30 隊 × ${days.toFixed(0)} 天）＝ <b>每隊每天 +${v.toFixed(2)} 人</b></div>
+        <div class="mbar"><span>制度最多造成</span><i style="width:${Math.max(w, 0.6)}%"></i><em>+${v.toFixed(2)}</em></div>
+        <div class="mbar obs"><span>實際多出來</span><i style="width:100%"></i><em>+${observed.toFixed(2)}</em></div>
+        <p class="cap">照這個設定，制度造成的部分只占實際增幅的 ${((v / observed) * 100).toFixed(0)}%。實際增幅＝投手每隊每天傷兵人數 2022–26 平均 ${pick5(2022, 2026).toFixed(2)} − 2017–19 平均 ${pick5(2017, 2019).toFixed(2)}。</p>`;
+    }
+    nIn.addEventListener("input", calc); dIn.addEventListener("input", calc);
+    calc();
+  }
+
   window.SITE = { trend, series, Y, TM, avg, TEAMS };
+  document.querySelectorAll("[data-rules-sec]").forEach(setupRules);
   document.querySelectorAll("[data-basics]").forEach(setupBasics);
   document.querySelectorAll("[data-teams]").forEach(setupTeams);
   document.querySelectorAll("[data-trend]").forEach((r) => setupTrend(r, JSON.parse(r.dataset.trend)));

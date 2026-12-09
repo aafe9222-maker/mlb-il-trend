@@ -67,6 +67,32 @@ def team_data(seasons):
     return out
 
 
+def rules_data(seasons):
+    """制度改變區塊用的資料（都從 data/interim/il_stints.csv 算）。
+
+    lists：每季投手／野手的傷兵期，依「第一次登錄的名單」（7／10／15／60 天）分次數。
+    median：每季每次傷兵期在例行賽內待幾天（中位數）。
+    short_P：投手在例行賽內待 10–14 天的傷兵期次數，用來估 2022 年改回 15 天的機械效果上限。
+    """
+    st = pd.read_csv(ROOT / "data" / "interim" / "il_stints.csv")
+    st["grp"] = st["position_group"].map(lambda g: "P" if g == "P" else "nonP")
+    out = {"lists": {}, "median": {}}
+    for g in ("P", "nonP"):
+        d = st[st["grp"] == g]
+        ct = pd.crosstab(d["season"], d["first_list"]).reindex(index=seasons, fill_value=0)
+        out["lists"][g] = {str(k): [int(ct.loc[s, k]) if k in ct.columns else 0 for s in seasons] for k in (7, 10, 15, 60)}
+        med = d.groupby("season")["season_days_on_il"].median()
+        out["median"][g] = [float(med.get(s, 0)) for s in seasons]
+    p = st[(st["grp"] == "P") & st["season_days_on_il"].between(10, 14)]
+    out["short_P"] = [int((p["season"] == s).sum()) for s in seasons]
+    # 檢查：各名單加總要等於全部傷兵期
+    summ = pd.read_csv(OUT / "season_summary.csv", encoding="utf-8-sig").set_index("season")
+    for i, s in enumerate(seasons):
+        tot = sum(out["lists"][g][k][i] for g in ("P", "nonP") for k in ("7", "10", "15", "60"))
+        assert tot == summ.loc[s, "stints_all"], s
+    return out
+
+
 def main():
     summ = pd.read_csv(OUT / "season_summary.csv", encoding="utf-8-sig").set_index("season")
     pos = pd.read_csv(OUT / "season_by_position.csv", encoding="utf-8-sig", header=[0, 1], index_col=0)
@@ -105,6 +131,7 @@ def main():
         "body": {c: [int(body.loc[s, c]) for s in seasons] for c in body.columns},
     }
     data["team_list"] = team_data(seasons)
+    data["rules"] = rules_data(seasons)
     out = ROOT / "assets" / "site_data.js"
     out.parent.mkdir(exist_ok=True)
     out.write_text("// 由 tools/build_site_data.py 產生，請不要手動修改\nwindow.SITE_DATA = "

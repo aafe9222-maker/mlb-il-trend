@@ -106,6 +106,21 @@
   .stats.four { grid-template-columns: repeat(4, 1fr); margin-top: 12px; }
   .stats.four .big { font-size: 22px; }
 
+  .changes { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 12px; }
+  .changes button { font: inherit; font-size: 13px; line-height: 1.4; text-align: left; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--muted); cursor: pointer; }
+  .changes button b { display: block; font-size: 18px; color: var(--ink); }
+  .changes button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .changes button.on b { color: #fff; }
+  .change h4 { margin: 0 0 8px; font-size: 18px; }
+  .change dl { margin: 0; display: grid; grid-template-columns: 9em 1fr; gap: 6px 14px; font-size: 16px; }
+  .change dt { font-weight: 700; color: var(--accent); }
+  .change dd { margin: 0; }
+  .calc input[type=range] { vertical-align: middle; width: 180px; accent-color: var(--accent); }
+  .calc-formula { font-size: 17px; margin: 8px 0 10px; }
+  .mbar { display: grid; grid-template-columns: 7em 1fr 4em; align-items: center; gap: 10px; margin: 6px 0; font-size: 15px; }
+  .mbar i { display: block; height: 18px; background: var(--accent); border-radius: 3px; }
+  .mbar.obs i { background: var(--ink); }
+  .mbar em { font-style: normal; font-weight: 700; }
   .divs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .divs .card { padding: 12px 14px; }
   .divs h4 { margin: 0 0 6px; font-size: 16px; color: var(--accent); }
@@ -135,6 +150,10 @@
   @media (max-width: 760px) {
     .yearinfo, .yearinfo .stats { grid-template-columns: 1fr; }
     .divs { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .changes { grid-template-columns: repeat(4, 1fr); }
+    .changes button span { display: none; }
+    .change dl { grid-template-columns: 1fr; gap: 2px; }
+    .change dd { margin-bottom: 8px; }
     .stats.four.tcard { grid-template-columns: 1fr 1fr; gap: 10px; }
     .tcard .card { padding: 12px 14px; }
     .divs .card { padding: 8px; }
@@ -151,7 +170,7 @@
 <header class="top">
   <div class="wrap">
     <nav>
-      <a href="#basics">大聯盟基本資料</a><a href="#f1">發現 1 負擔</a><a href="#f2">發現 2 重傷</a><a href="#f3">發現 3 部位</a><a href="#f4">發現 4 時間</a>
+      <a href="#basics">大聯盟基本資料</a><a href="#rules">制度改變</a><a href="#f1">發現 1 負擔</a><a href="#f2">發現 2 重傷</a><a href="#f3">發現 3 部位</a><a href="#f4">發現 4 時間</a>
       <a href="#teams">各隊比較</a><a href="#conclusion">結論</a><a href="#advice">建議</a><a href="#limits">限制</a><a href="#method">方法與查證</a><a href="#files">專案檔案</a>
     </nav>
     <div class="hero">
@@ -207,6 +226,45 @@
     <div class="years" data-years></div>
     <div class="yearinfo" data-yearinfo></div>
     <p class="cap">「受傷球員人數」：一季中進過傷兵名單的球員，一隊算一次；同一季被交易又在新球隊受傷的球員，兩隊各算一次。</p>
+  </div>
+</section>
+
+<section id="rules" data-rules-sec>
+  <p class="eyebrow">背景　制度改變</p>
+  <h2><span class="no">制</span>規定改了，數字也會跟著動：先分清楚</h2>
+  <p>這個專題分析的是「上傷兵名單」，不是醫療紀錄。所以只要名單的規定一改（最短要待幾天、球季多長），就算受傷的人一樣多，數字也可能變。下面把十年內的制度改變一條一條拆開：改了什麼、資料裡看不看得到、對我的分析有什麼影響。</p>
+
+  <div class="panel">
+    <h3>點一個改變，看說明</h3>
+    <div class="changes" data-changes></div>
+    <div class="change card" data-change></div>
+  </div>
+
+  <div class="panel">
+    <h3>資料裡看得到制度改變嗎？</h3>
+    <div class="controls">
+      <label>看誰 <select data-rwho><option value="P">投手</option><option value="nonP">野手</option></select></label>
+      <label>呈現 <select data-rview><option value="count">傷兵期次數（依名單種類）</option><option value="pct">名單種類的比例（%）</option><option value="median">每次待幾天（中位數）</option></select></label>
+    </div>
+    <div class="chart" data-rchart></div>
+    <p class="cap" data-rcap></p>
+  </div>
+
+  <div class="panel calc">
+    <h3>自己試算：2022 年投手改回 15 天，最多讓天數多算多少？</h3>
+    <p class="hint">想法：最短天數從 10 天變 15 天，原本只會待 10–14 天的輕傷，現在至少要待 15 天，每次最多多算 5 天。把次數抓最多、天數抓滿，就是制度效果的上限。</p>
+    <div class="controls">
+      <label>投手 10–14 天的傷兵期，每季幾次：<b data-mnv></b> <input type="range" min="0" max="200" step="1" data-mn></label>
+      <label>每次多算幾天：<b data-mdv></b> <input type="range" min="0" max="5" step="1" value="5" data-md></label>
+    </div>
+    <p class="cap" data-mbase></p>
+    <div data-mout></div>
+  </div>
+
+  <div class="stats">
+    <div class="card"><div class="big plain">次數</div><p>會被最短天數直接放大或縮小，不能跨制度比較，只當對照</p></div>
+    <div class="card"><div class="big">天數</div><p>受影響較小，2022 年的機械效果上限只有 +0.08 人，所以當主指標</p></div>
+    <div class="card"><div class="big plain">60 天名單</div><p>重傷次數幾乎不受 10／15 天制度影響，是跨制度比較最穩的指標</p></div>
   </div>
 </section>
 

@@ -1,0 +1,36 @@
+{
+ "seasons": "2016-2026",
+ "il_events": 17650,
+ "il_events_by_type": {
+  "PLACE": 9131,
+  "ACTIVATE": 7002,
+  "TRANSFER": 1517
+ },
+ "stints_total": 8636,
+ "stints_counted_in_seasons": 8581,
+ "pitcher_share_stints_all_seasons": 0.5729,
+ "pitcher_share_il_days_all_seasons": 0.6793,
+ "il_per_team_day_P_2016": 3.439,
+ "il_per_team_day_P_2026": 5.743,
+ "trend_il_per_team_day_P_main": {
+  "slope_per_year": 0.2491,
+  "ci95_low": 0.1832,
+  "ci95_high": 0.3149,
+  "p_value": 0.0,
+  "n_seasons": 9,
+  "excluded": [
+   2020,
+   2021
+  ]
+ },
+ "stints_end_method": {
+  "activated": 6714,
+  "inferred_kept": 1650,
+  "first_game": 267,
+  "open": 3,
+  "inferred_no_gamelog": 2
+ },
+ "il_per_team_day_P_2017_19_mean": 3.782,
+ "il_per_team_day_P_2022_26_mean": 5.473,
+ "trend_il_per_team_day_P_before_refinement": 0.2314
+}

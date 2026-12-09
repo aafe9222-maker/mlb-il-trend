@@ -1,0 +1,26 @@
+# 虛擬環境與快取
+.venv/
+__pycache__/
+*.pyc
+
+# 金鑰（本專案不需要金鑰，但保留規則以防萬一）
+.env
+
+# 原始資料：MLB 資料有版權，不重新散布；請用 src/fetch.py 自行下載
+data/raw/
+data/interim/
+
+# 執行紀錄
+logs/
+
+# 不公開：AI 對話紀錄（只交給老師，見 docs/ai_logs/README.md）
+docs/ai_logs/*.zip
+
+# 不公開：給其他 AI 用的簡報素材包、舊版手冊
+簡報/簡報素材包/
+簡報/簡報素材包*.zip
+簡報/上台理解手冊_完整版.docx
+
+# Office 暫存檔、本機設定
+~$*
+.claude/settings.local.json

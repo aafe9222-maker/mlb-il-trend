@@ -16,7 +16,7 @@
 .venv\Scripts\python run_all.py          # 一鍵重跑全部（有快取約 40 秒；第一次下載約 45 分鐘）
 .venv\Scripts\python src/checks.py       # 只跑自動檢查
 python tools/make_submission_zip.py      # 打包繳交檔（先把資料夾名稱改成學號）
-python tools/build_site_data.py          # outputs/ 變了之後，重新產生網頁資料 assets/site_data.js（各隊數字另外讀 data/interim/il_stints.csv 和 data/raw/teams_2026.json，要先跑過 run_all.py）
+python tools/build_site_data.py          # outputs/ 或 assets/app.js 變了之後，重新產生網頁資料 assets/site_data.js；也會更新 index.html 的版本號，避免瀏覽器用舊檔（各隊數字另外讀 data/interim/il_stints.csv 和 data/raw/teams_2026.json，要先跑過 run_all.py）
 python -m http.server 8000               # 本機預覽 index.html
 ```
 

@@ -137,6 +137,19 @@ def main():
     out.write_text("// 由 tools/build_site_data.py 產生，請不要手動修改\nwindow.SITE_DATA = "
                    + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
     print(f"寫出 {out.relative_to(ROOT)}")
+    stamp_index()
+
+
+def stamp_index():
+    """在 index.html 的 <script src> 後面加版本號（檔案內容的雜湊），瀏覽器才不會用到快取的舊檔。"""
+    import hashlib, re
+    html = ROOT / "index.html"
+    s = html.read_text(encoding="utf-8")
+    for name in ("site_data.js", "app.js"):
+        h = hashlib.md5((ROOT / "assets" / name).read_bytes()).hexdigest()[:8]
+        s = re.sub(r'assets/' + re.escape(name) + r'(\?v=[0-9a-f]+)?"', f'assets/{name}?v={h}"', s)
+    html.write_text(s, encoding="utf-8")
+    print("index.html 版本號已更新")
 
 
 if __name__ == "__main__":

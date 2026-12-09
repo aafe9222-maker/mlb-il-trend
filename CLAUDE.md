@@ -16,6 +16,7 @@
 .venv\Scripts\python run_all.py          # 一鍵重跑全部（有快取約 40 秒；第一次下載約 45 分鐘）
 .venv\Scripts\python src/checks.py       # 只跑自動檢查
 python tools/make_submission_zip.py      # 打包繳交檔（先把資料夾名稱改成學號）
+python tools/build_site_data.py          # outputs/ 變了之後，重新產生網頁資料 assets/site_data.js
 python -m http.server 8000               # 本機預覽 index.html
 ```
 
@@ -32,6 +33,7 @@ Windows 主控台是 cp950，印中文會亂碼或報錯：執行 Python 時加 
 ## 數字的唯一來源
 
 - 報告、簡報、網頁上的每個數字都必須能在 `outputs/` 找到或算出來；`outputs/key_numbers.json` 是關鍵數字的基準
+- 成果網頁 `index.html` 的互動圖表讀 `assets/site_data.js`（由 `tools/build_site_data.py` 從 `outputs/` 產生，不要手改）；網頁上的趨勢計算和 `src/analyze.py` 的 `trend()` 是同一個算法，改了一邊要確認另一邊算出來一樣
 - 改了程式之後：跑 `run_all.py`，確認 `checks.py` 硬性錯誤為 0，並比對 `key_numbers.json`。數字有變，要同步改 README 預期值表、01–05、`00_PRD.md`、簡報、`index.html`
 - 主指標是「每隊每天傷兵人數」（天數），次數只當對照，因為最短天數制度改變會直接影響次數
 

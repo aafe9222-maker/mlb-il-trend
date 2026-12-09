@@ -77,8 +77,37 @@
   .files a { font-weight: 700; }
   footer { padding: 32px 0 56px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
 
+
+  .panel { background: #fff; border-radius: 12px; padding: 16px 18px; margin: 0 0 18px; }
+  .panel h3 { margin: 0 0 10px; font-size: 19px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 10px; font-size: 15px; }
+  .controls select { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+  .chips { display: contents; }
+  .chip { display: inline-flex; align-items: center; cursor: pointer; }
+  .chip input { position: absolute; opacity: 0; }
+  .chip span { padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--muted); }
+  .chip input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .chip input:focus-visible + span { outline: 2px solid var(--ink); }
+  .presets button { font: inherit; font-size: 15px; padding: 5px 12px; margin-right: 6px; border: 1px solid var(--accent); border-radius: 8px; background: var(--card); color: var(--accent); cursor: pointer; }
+  .presets button:hover { background: var(--accent); color: #fff; }
+  .chart { position: relative; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .chart .ax { font-size: 13px; fill: #6E645B; }
+  .chart .val { font-size: 11px; fill: #2A2521; }
+  .chart .rule { font-size: 11px; fill: #6B7A8C; }
+  .tip { display: none; position: absolute; min-width: 170px; background: rgba(42,37,33,.92); color: #fff; font-size: 14px; line-height: 1.5; padding: 8px 12px; border-radius: 8px; pointer-events: none; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--muted); margin-top: 4px; }
+  .legend i { display: inline-block; width: 14px; height: 4px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+  .hint, .cap, .warn { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+  .warn { color: var(--accent); }
+  .warn:empty { display: none; }
+  .calc-grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 16px; align-items: center; }
+  .calc .trend .verdict { font-weight: 700; color: var(--ink); }
+  .stats.four { grid-template-columns: repeat(4, 1fr); margin-top: 12px; }
+  .stats.four .big { font-size: 22px; }
+
   @media (max-width: 760px) {
-    .hero, .two, .grid4, .stats, .lims { grid-template-columns: 1fr; }
+    .hero, .two, .grid4, .stats, .lims, .calc-grid, .stats.four { grid-template-columns: 1fr; }
     .ball { display: none; }
     .grid4 .card { flex-direction: column; align-items: flex-start; gap: 8px; }
   }
@@ -97,7 +126,7 @@
         <h1>MLB 傷兵名單<br>十年趨勢</h1>
         <p class="q">哪些位置最容易受傷？</p>
         <div class="rule"></div>
-        <p class="sub">給球隊運動防護員的情報<br>資料：MLB Stats API．2016–2026 年例行賽</p>
+        <p class="sub">給球隊運動防護員的情報<br>資料：MLB Stats API．2016–2026 年例行賽<br>下面的圖都可以切換指標、位置和年份，自己檢查結論。</p>
       </div>
       <div class="ball" aria-hidden="true">
         <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="#fff" stroke="#2A2521" stroke-width="3"/>
@@ -113,8 +142,17 @@
 <section id="f1">
   <p class="eyebrow">發現 1　投手的負擔</p>
   <h2><span class="no">1</span>投手傷兵在 2020–2022 年跳升，野手持平</h2>
-  <figure><img src="outputs/fig1_il_per_team_day.png" alt="每隊每天平均傷兵人數折線圖，投手從約 3.4 人升到約 5.7 人，野手維持約 2 人" loading="lazy">
-    <figcaption>一季所有傷兵天數 ÷（30 隊 × 例行賽天數）；2016–2026 年例行賽；傷兵期 8,581 次</figcaption></figure>
+  <div class="panel" data-trend='{"metric":"il_days","groups":["P","nonP"]}'>
+    <div class="controls">
+      <label>指標 <select data-metric><option value="il_days">每隊每天傷兵人數（天數）</option><option value="il60">重傷：每隊每 100 天幾次</option><option value="stints">新傷兵次數：每隊每 100 天</option></select></label>
+      <span class="chips"><label class="chip"><input type="checkbox" data-group="P"><span>投手</span></label><label class="chip"><input type="checkbox" data-group="nonP"><span>野手合計</span></label><label class="chip"><input type="checkbox" data-group="C"><span>捕手</span></label><label class="chip"><input type="checkbox" data-group="IF"><span>內野手</span></label><label class="chip"><input type="checkbox" data-group="OF"><span>外野手</span></label></span>
+      <label class="chip"><input type="checkbox" data-rules checked><span>標出制度改變</span></label>
+    </div>
+    <div class="chart"></div>
+    <p class="hint">滑鼠移到圖上（手機用手指點）可以看每年的數字。</p>
+    <p class="warn" data-note></p>
+    <p class="cap">一季所有傷兵天數 ÷（30 隊 × 例行賽天數）；2016–2026 年例行賽；傷兵期 8,581 次。可以切換指標、加入捕手／內野／外野分開看。</p>
+  </div>
   <div class="stats">
     <div class="card"><div class="big">3.78 → 5.47 人</div><p>投手每隊每天傷兵人數，2017–19 → 2022–26 平均</p></div>
     <div class="card"><div class="big plain">2.11 → 2.29 人</div><p>野手同一段時間，只增加 9%，幾乎沒變</p></div>
@@ -126,8 +164,17 @@
 <section id="f2">
   <p class="eyebrow">發現 2　重傷</p>
   <h2><span class="no">2</span>重傷也變多了，但 2022 年之後沒有再往上</h2>
-  <figure><img src="outputs/fig3_il60.png" alt="每隊每 100 天曾進 60 天名單的次數，投手在 2020–2022 年上升後持平" loading="lazy">
-    <figcaption>每隊每 100 天，曾進 60 天名單的傷兵期次數；重傷傷兵期共 2,552 次；2020 年因短球季被放大</figcaption></figure>
+  <div class="panel" data-trend='{"metric":"il60","groups":["P","nonP"]}'>
+    <div class="controls">
+      <label>指標 <select data-metric><option value="il_days">每隊每天傷兵人數（天數）</option><option value="il60">重傷：每隊每 100 天幾次</option><option value="stints">新傷兵次數：每隊每 100 天</option></select></label>
+      <span class="chips"><label class="chip"><input type="checkbox" data-group="P"><span>投手</span></label><label class="chip"><input type="checkbox" data-group="nonP"><span>野手合計</span></label><label class="chip"><input type="checkbox" data-group="C"><span>捕手</span></label><label class="chip"><input type="checkbox" data-group="IF"><span>內野手</span></label><label class="chip"><input type="checkbox" data-group="OF"><span>外野手</span></label></span>
+      <label class="chip"><input type="checkbox" data-rules checked><span>標出制度改變</span></label>
+    </div>
+    <div class="chart"></div>
+    <p class="hint">滑鼠移到圖上（手機用手指點）可以看每年的數字。</p>
+    <p class="warn" data-note></p>
+    <p class="cap">每隊每 100 天，曾進 60 天名單的傷兵期次數；重傷傷兵期共 2,552 次；2020 年因短球季被放大</p>
+  </div>
   <div class="stats">
     <div class="card"><div class="big">113–150 次</div><p>2016–19 年投手每季的重傷次數</p></div>
     <div class="card"><div class="big">185–208 次</div><p>2021–26 年投手每季的重傷次數</p></div>
@@ -142,14 +189,32 @@
       <p>可能範圍：−0.11 ～ 0.23<br><b style="color:var(--ink)">範圍包含 0 → 看不出還在增加</b></p></div>
   </div>
   <div class="concl">所以：投手傷兵在 2020–2022 年「跳上一個台階」，之後停在較高水準。</div>
+  <div class="panel calc" data-calc>
+    <h3>自己算算看：選年份，看趨勢是不是「確實在增加」</h3>
+    <div class="controls">
+      <span class="presets"><button type="button" data-preset="main">看十年（排除 2020–21）</button><button type="button" data-preset="late">只看 2022 年之後</button><button type="button" data-preset="all">全部球季</button></span>
+    </div>
+    <div class="controls">
+      <label>指標 <select data-cmetric><option value="il_days">每隊每天傷兵人數</option><option value="il60">重傷：每隊每 100 天</option><option value="stints">新傷兵次數：每隊每 100 天</option></select></label>
+      <label>位置 <select data-cgroup><option value="P">投手</option><option value="nonP">野手合計</option><option value="C">捕手</option><option value="IF">內野手</option><option value="OF">外野手</option></select></label>
+      <label>從 <select data-from></select></label><label>到 <select data-to></select></label>
+      <label class="chip"><input type="checkbox" data-ex="2020"><span>排除 2020（60 場短球季）</span></label>
+      <label class="chip"><input type="checkbox" data-ex="2021"><span>排除 2021（防疫規定）</span></label>
+    </div>
+    <div class="calc-grid"><div class="chart"></div><div class="card trend" data-result></div></div>
+    <p class="cap">虛線是算出來的趨勢線。算法和報告相同：逐年線性迴歸，附 95% 信賴區間。</p>
+  </div>
   <div class="term"><b>名詞解釋</b><b>重傷</b>：曾轉到 60 天傷兵名單的傷兵，60 天名單的規則十年沒變。<b style="color:var(--ink);margin-left:12px">可能範圍</b>：95% 信賴區間，整個大於 0 才能說「確實在增加」。</div>
 </section>
 
 <section id="f3">
   <p class="eyebrow">發現 3　受傷部位</p>
   <h2><span class="no">3</span>增加的主要是投手的手肘和前臂</h2>
-  <figure><img src="outputs/fig5_pitcher_arm.png" alt="投手傷兵期依受傷部位的每季次數，手肘與前臂明顯增加" loading="lazy">
-    <figcaption>比較 2016–19 與 2023–26 年（兩段「未註明部位」的比例都低）；2020–21 年很多登錄沒寫部位，不比較</figcaption></figure>
+  <div class="panel" data-body>
+    <div class="controls"><span class="chips" data-cats></span></div>
+    <div class="chart"></div>
+    <p class="cap">投手傷兵期，依說明文字的關鍵字分部位，每季次數。灰底的 2020–21 年很多登錄沒寫部位，不拿來比較；報告比較的是 2016–19 與 2023–26 年。勾選其他部位可以一起看。</p>
+  </div>
   <div class="stats">
     <div class="card"><div class="big">約 2 倍</div><p>手肘、前臂：每季 76–116 → 144–171 次</p></div>
     <div class="card"><div class="big plain">小幅增加</div><p>肩膀 71–97 → 90–121 次，2026 年已經回落</p></div>
@@ -161,8 +226,14 @@
 <section id="f4">
   <p class="eyebrow">發現 4　發生時間</p>
   <h2><span class="no">4</span>投手傷兵最多是在開季前，不是盛夏</h2>
-  <figure><img src="outputs/fig4_month.png" alt="傷兵期從哪個月開始的每季平均次數，投手在 3 月以前最多" loading="lazy">
-    <figcaption>以傷兵期開始的月份計，每季平均（30 隊合計）；排除 2020 年（7 月才開季）；傷兵期 8,075 次</figcaption></figure>
+  <div class="panel" data-month>
+    <div class="controls">
+      <label>看誰 <select data-who><option value="both">投手和野手</option><option value="P">只看投手</option><option value="nonP">只看野手</option></select></label>
+      <label>單位 <select data-unit><option value="count">每季平均次數</option><option value="pct">占全年的比例（%）</option></select></label>
+    </div>
+    <div class="chart"></div>
+    <p class="cap">以傷兵期開始的月份計，每季平均（30 隊合計）；排除 2020 年（7 月才開季）；傷兵期 8,075 次</p>
+  </div>
   <div class="stats">
     <div class="card"><div class="big">91 次</div><p>每季開季前的投手傷兵，比任何一個月份都多</p></div>
     <div class="card"><div class="big plain">44–69 次</div><p>投手其他月份每季的傷兵次數</p></div>
@@ -199,6 +270,17 @@
     <div class="card"><span class="no">1</span><h3>結束日有些是推算的</h3><p>已用下一場出賽日期校正；剩約 19% 仍無法確認。但把這些拿掉、甚至把所有推算的 25% 都拿掉再算一次，投手占比約 67%、趨勢範圍仍整個大於 0，結論不變。</p></div>
     <div class="card"><span class="no">2</span><h3>進傷兵名單不一定是真的受傷</h3><p>球隊有時會用傷兵名單調整陣容，公開資料看不到真正的傷勢。</p></div>
     <div class="card"><span class="no">3</span><h3>看得出變多，但不知道為什麼</h3><p>不能證明是球速、投球數造成的；資料只能描述變化。</p></div>
+  </div>
+  <div class="panel" data-sens>
+    <h3>限制 1 自己檢查：把結束日不確定的傷兵期拿掉，結論還在嗎？</h3>
+    <div class="controls">
+      <label class="chip"><input type="radio" name="scen" value="main" checked><span>主分析（全部）</span></label>
+      <label class="chip"><input type="radio" name="scen" value="A"><span>拿掉無法確認的 19%</span></label>
+      <label class="chip"><input type="radio" name="scen" value="B"><span>拿掉所有推算的 25%</span></label>
+    </div>
+    <div class="chart"></div>
+    <div class="stats four" data-sres></div>
+    <p class="cap">拿掉傷兵期，天數一定變少，所以人數的絕對值會下降；要看的是投手占比、增加方向和趨勢範圍有沒有改變。資料：outputs/sensitivity_end_dates.csv</p>
   </div>
 </section>
 
@@ -241,5 +323,7 @@
     本專題的程式、分析與文件初稿由 AI（Claude Code）協助完成，使用方式與本人負責的部分記錄在 AI 使用紀錄與 AI 揭露書。
   </div>
 </footer>
+<script src="assets/site_data.js"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>

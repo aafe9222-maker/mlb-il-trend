@@ -43,8 +43,8 @@ def main():
     for name, keep in scen.items():
         p = d[keep & P].groupby("season")["season_days_on_il"].sum() / (N_TEAMS * L)
         allp = d[keep].groupby("season")["season_days_on_il"].sum() / (N_TEAMS * L)
-        yearly[f"投手_{name}"] = p.round(3)
-        yearly[f"野手_{name}"] = (allp - p).round(3)
+        yearly[f"投手_{name}"] = p.round(6)
+        yearly[f"野手_{name}"] = (allp - p).round(6)
         t = trend(p)
         before, after = p.loc[2017:2019].mean(), p.loc[2022:2026].mean()
         rows.append({

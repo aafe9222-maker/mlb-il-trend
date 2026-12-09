@@ -118,8 +118,8 @@
   .change dl { margin: 0; display: grid; grid-template-columns: 9em 1fr; gap: 6px 14px; font-size: 16px; }
   .change dt { font-weight: 700; color: var(--accent); }
   .change dd { margin: 0; }
-  .calc input[type=range] { vertical-align: middle; width: 180px; accent-color: var(--accent); }
-  .calc-formula { font-size: 17px; margin: 8px 0 10px; }
+  .steps { margin: 8px 0 14px; padding-left: 22px; font-size: 16px; }
+  .steps li { margin: 4px 0; }
   .mbar { display: grid; grid-template-columns: 7em 1fr 4em; align-items: center; gap: 10px; margin: 6px 0; font-size: 15px; }
   .mbar i { display: block; height: 18px; background: var(--accent); border-radius: 3px; }
   .mbar.obs i { background: var(--ink); }
@@ -254,13 +254,8 @@
   </div>
 
   <div class="panel calc">
-    <h3>自己試算：2022 年投手改回 15 天，最多讓天數多算多少？</h3>
-    <p class="hint">想法：最短天數從 10 天變 15 天，原本只會待 10–14 天的輕傷，現在至少要待 15 天，每次最多多算 5 天。把次數抓最多、天數抓滿，就是制度效果的上限。</p>
-    <div class="controls">
-      <label>投手 10–14 天的傷兵期，每季幾次：<b data-mnv></b> <input type="range" min="0" max="200" step="1" data-mn></label>
-      <label>每次多算幾天：<b data-mdv></b> <input type="range" min="0" max="5" step="1" value="5" data-md></label>
-    </div>
-    <p class="cap" data-mbase></p>
+    <h3>2022 年投手改回 15 天，會不會是規則讓數字變多？</h3>
+    <p class="hint">最短天數從 10 天變 15 天：原本休 10–14 天就能回來的輕傷，現在至少要待滿 15 天，每次最多多算 5 天。下面故意用最誇張的假設，算出規則「最多」能造成多少。</p>
     <div data-mout></div>
   </div>
 
@@ -288,7 +283,7 @@
   <div class="stats">
     <div class="card"><div class="big">3.78 → 5.47 人</div><p>投手每隊每天傷兵人數，2017–19 → 2022–26 平均</p></div>
     <div class="card"><div class="big plain">2.11 → 2.29 人</div><p>野手同一段時間，只增加 9%，幾乎沒變</p></div>
-    <div class="card"><div class="big plain">0.08 vs 1.7 人</div><p>2022 年投手最短天數改回 15 天，規則最多只造成 0.08 人，實際卻多了 1.7 人（<a href="#rules">可以自己試算</a>）</p></div>
+    <div class="card"><div class="big plain">0.08 vs 1.7 人</div><p>2022 年投手最短天數改回 15 天，規則最多只造成 0.08 人，實際卻多了 1.7 人（<a href="#rules">算法見制度改變</a>）</p></div>
   </div>
   <div class="panel why" data-why>
     <h3>為什麼 2020 年會跳這麼高？（用資料拆解，不是因果證明）</h3>
@@ -503,6 +498,6 @@
   </div>
 </footer>
 <script src="assets/site_data.js?v=de676557"></script>
-<script src="assets/app.js?v=44a91aba"></script>
+<script src="assets/app.js?v=701e8de9"></script>
 </body>
 </html>

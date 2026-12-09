@@ -496,7 +496,7 @@
     { key: "2022", label: "2022", years: [2022], title: "投手和二刀流恢復 15 天，野手維持 10 天",
       what: "新勞資協議讓投手和二刀流球員回到 15 天名單。但因為封館縮短春訓，投手的 10 天名單用到 5 月 1 日，5 月 2 日起才改成 15 天。",
       seen: "看得到：2022 年投手有 143 次從 10 天名單開始，正好是這段過渡期；2023 年起投手幾乎都是 15 天名單。我一開始以為 143 次是錯誤，查到過渡規定後才確認資料是對的。",
-      effect: "投手的次數下降、每次待的天數變長。最短天數變長會讓輕傷的天數「機械性」增加，但我估計上限只有每隊每天 +0.08 人，遠小於實際多出來的 +1.7 人（下面可以自己試算）。",
+      effect: "投手的次數下降、每次待的天數變長。最短天數變長會讓輕傷的天數「機械性」增加，但我估計上限只有每隊每天 +0.08 人，遠小於實際多出來的 +1.7 人（算法見下方）。",
       src: [["MLB Glossary：15-day IL", "https://www.mlb.com/glossary/injuries/15-day-injured-list"], ["MLB.com：2022 年 5 月名冊規則", "https://www.mlb.com/marlins/news/mlb-extends-14-pitcher-limit"]] },
     { key: "every", label: "每年", years: [], title: "世界大賽後 5 天內，60 天名單的球員移回 40 人名單",
       what: "休賽季沒有傷兵名單；世界大賽結束後 5 天內，60 天名單上的球員都要移回 40 人名單。",
@@ -575,27 +575,22 @@
     pick("2017");
     redraws.push(draw);
 
-    // 2022 機械效果試算
-    const nIn = $("[data-mn]"), dIn = $("[data-md]"), out = $("[data-mout]");
+    // 2022 機械效果上限：次數取 2017–19 最多的一年、每次多算滿 5 天
     const i17 = Y.indexOf(2017), base = [0, 1, 2].map((k) => R.short_P[i17 + k]);
     const days = mean([0, 1, 2].map((k) => D.season_days[i17 + k]));
     const ps = series("il_days", "P");
     const pick5 = (a, b) => mean(Y.map((y, i) => (y >= a && y <= b ? ps[i] : null)).filter((v) => v != null));
     const observed = pick5(2022, 2026) - pick5(2017, 2019);
-    $("[data-mbase]").textContent = `2017、2018、2019 年分別是 ${base.join("、")} 次`;
-    nIn.value = Math.max(...base);
-    function calc() {
-      const n = +nIn.value, d = +dIn.value;
-      const v = (n * d) / (T * days);
-      $("[data-mnv]").textContent = n; $("[data-mdv]").textContent = d;
-      const w = Math.min(100, (v / observed) * 100);
-      out.innerHTML = `<div class="calc-formula">${n} 次 × ${d} 天 ÷（30 隊 × ${days.toFixed(0)} 天）＝ <b>每隊每天 +${v.toFixed(2)} 人</b></div>
-        <div class="mbar"><span>制度最多造成</span><i style="width:${Math.max(w, 0.6)}%"></i><em>+${v.toFixed(2)}</em></div>
-        <div class="mbar obs"><span>實際多出來</span><i style="width:100%"></i><em>+${observed.toFixed(2)}</em></div>
-        <p class="cap">照這個設定，制度造成的部分只占實際增幅的 ${((v / observed) * 100).toFixed(0)}%。實際增幅＝投手每隊每天傷兵人數 2022–26 平均 ${pick5(2022, 2026).toFixed(2)} − 2017–19 平均 ${pick5(2017, 2019).toFixed(2)}。</p>`;
-    }
-    nIn.addEventListener("input", calc); dIn.addEventListener("input", calc);
-    calc();
+    const n = Math.max(...base), v = (n * 5) / (T * days);
+    $("[data-mout]").innerHTML = `
+      <ol class="steps">
+        <li><b>會受影響的傷：</b>只有原本待 10–14 天的投手傷兵期。2017、2018、2019 年分別是 ${base.join("、")} 次，取最多的 <b>${n} 次</b>。</li>
+        <li><b>每次多算幾天：</b>10 天變 15 天，最多多 <b>5 天</b>，假設每一次都多算滿。</li>
+        <li><b>換算成每隊每天：</b>${n} 次 × 5 天 ÷（30 隊 × ${days.toFixed(0)} 天）＝ <b>+${v.toFixed(2)} 人</b></li>
+      </ol>
+      <div class="mbar"><span>規則最多造成</span><i style="width:${Math.max((v / observed) * 100, 0.6)}%"></i><em>+${v.toFixed(2)}</em></div>
+      <div class="mbar obs"><span>實際多出來</span><i style="width:100%"></i><em>+${observed.toFixed(2)}</em></div>
+      <p class="wsum"><b>結論：</b>就算用最誇張的假設，規則也只能解釋實際增幅的 ${((v / observed) * 100).toFixed(0)}%，其他都是投手傷兵真的變多了。（實際增幅＝投手每隊每天傷兵人數 2022–26 平均 ${pick5(2022, 2026).toFixed(2)} − 2017–19 平均 ${pick5(2017, 2019).toFixed(2)}）</p>`;
   }
 
   // =====================================================================

@@ -286,7 +286,185 @@
     redraws.push(draw);
   }
 
-  window.SITE = { trend, series, Y };
+  // =====================================================================
+  // 先認識大聯盟：分區球隊、每年的傷兵名單規定
+  // =====================================================================
+  const TEAMS = D.team_list;
+  const DIV_ORDER = ["美聯東區", "美聯中區", "美聯西區", "國聯東區", "國聯中區", "國聯西區"];
+  const RULES_BY_YEAR = {
+    2016: ["最短天數：所有球員 15 天", "重傷：60 天名單", "腦震盪：7 天名單", "名稱還叫 disabled list"],
+    2017: ["最短天數改成 10 天（所有球員）", "重傷：60 天名單", "腦震盪：7 天名單"],
+    2018: ["最短天數：10 天（所有球員）", "重傷：60 天名單", "腦震盪：7 天名單"],
+    2019: ["改名：disabled list → injured list", "最短天數：10 天（所有球員）", "重傷：60 天名單"],
+    2020: ["疫情：只打 60 場", "最短天數：10 天（所有球員）", "長期名單縮短為 45 天（API 仍寫 60-day）", "另設新冠名單"],
+    2021: ["最短天數：10 天（投手也是）", "長期名單恢復 60 天", "仍有防疫規定"],
+    2022: ["投手和二刀流恢復 15 天（5 月 2 日起；之前因春訓縮短仍用 10 天）", "野手維持 10 天", "重傷：60 天名單"],
+    2023: ["投手 15 天、野手 10 天", "重傷：60 天名單", "腦震盪：7 天名單"],
+  };
+  [2024, 2025, 2026].forEach((y) => (RULES_BY_YEAR[y] = RULES_BY_YEAR[2023]));
+
+  function setupBasics(root) {
+    // 分區球隊
+    const grid = root.querySelector("[data-divs]");
+    const divs = [];
+    TEAMS.forEach((t) => {
+      const k = t.league + t.division;
+      let d = divs.find((x) => x.k === k);
+      if (!d) divs.push((d = { k, league: t.league, division: t.division, teams: [] }));
+      d.teams.push(t);
+    });
+    divs.sort((a, b) => DIV_ORDER.indexOf(a.k) - DIV_ORDER.indexOf(b.k));
+    grid.innerHTML = divs.map((d) => `<div class="div card"><h4>${d.k}</h4>${d.teams.map((t) =>
+      `<button type="button" class="team" data-team="${t.id}" title="${t.name}">${t.zh}<small>${t.abbr}</small></button>`).join("")}</div>`).join("");
+    grid.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-team]");
+      if (!b) return;
+      document.dispatchEvent(new CustomEvent("pickteam", { detail: { team: +b.dataset.team } }));
+      document.getElementById("teams").scrollIntoView({ behavior: "smooth" });
+    });
+    // 每年的規定與數字
+    const bar = root.querySelector("[data-years]"), info = root.querySelector("[data-yearinfo]");
+    bar.innerHTML = Y.map((y) => `<button type="button" data-y="${y}">${y}</button>`).join("");
+    function show(y) {
+      const i = Y.indexOf(y);
+      bar.querySelectorAll("button").forEach((b) => b.classList.toggle("on", +b.dataset.y === y));
+      const players = TEAMS.reduce((a, t) => a + t.all.players[i], 0);
+      const stints = D.all.stints[i], days = D.all.il_days[i];
+      info.innerHTML = `
+        <div class="card"><h4>${y} 年的規定</h4><ul>${RULES_BY_YEAR[y].map((r) => `<li>${r}</li>`).join("")}</ul></div>
+        <div class="stats three">
+          <div class="card"><div class="big">${y === 2020 ? 60 : 162} 場</div><p>每隊例行賽場數；例行賽共 ${D.season_days[i]} 天</p></div>
+          <div class="card"><div class="big">${(players / T).toFixed(1)} 人</div><p>平均每隊有幾位球員進過傷兵名單（全聯盟 ${players.toLocaleString()} 人次）</p></div>
+          <div class="card"><div class="big">${(days / (T * D.season_days[i])).toFixed(2)} 人</div><p>每隊每天平均有幾人在傷兵名單上（傷兵期 ${stints.toLocaleString()} 次）</p></div>
+        </div>`;
+    }
+    bar.addEventListener("click", (e) => { const b = e.target.closest("[data-y]"); if (b) show(+b.dataset.y); });
+    show(2026);
+  }
+
+  // =====================================================================
+  // 各隊比較
+  // =====================================================================
+  const TM = {
+    players: { label: "受傷球員人數", unit: "人", digits: 0, get: (t, g, i) => t[g].players[i] },
+    stints: { label: "傷兵期次數", unit: "次", digits: 0, get: (t, g, i) => t[g].stints[i] },
+    days: { label: "傷兵總天數", unit: "天", digits: 0, get: (t, g, i) => t[g].days[i] },
+    perday: { label: "每天平均傷兵人數", unit: "人", digits: 2, get: (t, g, i) => t[g].days[i] / D.season_days[i] },
+    il60: { label: "重傷次數（進過 60 天名單）", unit: "次", digits: 0, get: (t, g, i) => t[g].il60[i] },
+  };
+  const teamById = Object.fromEntries(TEAMS.map((t) => [t.id, t]));
+  const avg = (m, g, i) => mean(TEAMS.map((t) => TM[m].get(t, g, i)));
+  // 每季「每天平均傷兵人數」÷ 當季 30 隊平均；11 季平均用來排長期名次
+  const ratios = (t, g) => Y.map((y, k) => TM.perday.get(t, g, k) / avg("perday", g, k));
+  const ratio10 = (t, g) => mean(ratios(t, g));
+
+  // 橫條圖：rows=[{id,label,value,color}]，avgV=聯盟平均
+  function hbar(box, { rows, avgV, unit, digits, selected, onPick }) {
+    box.innerHTML = "";
+    const W = size(box), narrow = W < 600, rh = narrow ? 24 : 22, L = narrow ? 92 : 150, R = 54, TP = 26, B = 8;
+    const H = TP + rows.length * rh + B;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, box);
+    const vmax = niceMax(Math.max(...rows.map((r) => r.value), avgV) * 1.05);
+    const sx = (v) => L + (v / vmax) * (W - L - R);
+    for (let k = 0; k <= 4; k++) {
+      const v = (vmax * k) / 4;
+      el("line", { x1: sx(v), x2: sx(v), y1: TP - 4, y2: H - B, stroke: "#EEE7DB" }, svg);
+      el("text", { x: sx(v), y: TP - 10, "text-anchor": "middle", class: "ax" }, svg, v.toFixed(vmax < 5 ? 1 : 0));
+    }
+    rows.forEach((r, k) => {
+      const y = TP + k * rh, on = r.id === selected;
+      const g = el("g", { class: "hrow", "data-id": r.id, cursor: "pointer" }, svg);
+      el("rect", { x: 0, y, width: W, height: rh, fill: on ? "#F6E3D8" : "transparent" }, g);
+      el("text", { x: L - 8, y: y + rh / 2 + 5, "text-anchor": "end", class: on ? "lab on" : "lab" }, g, r.label);
+      el("rect", { x: L, y: y + 4, width: Math.max(1, sx(r.value) - L), height: rh - 8, fill: on ? "#2A2521" : r.color, rx: 2 }, g);
+      el("text", { x: sx(r.value) + 5, y: y + rh / 2 + 4, class: "val" }, g, r.value.toFixed(digits));
+    });
+    el("line", { x1: sx(avgV), x2: sx(avgV), y1: TP - 4, y2: H - B, stroke: "#2A2521", "stroke-dasharray": "5 4" }, svg);
+    el("text", { x: sx(avgV) + 4, y: H - B - 4, class: "rule" }, svg, `聯盟平均 ${avgV.toFixed(digits === 0 ? 1 : 2)}`);
+    svg.addEventListener("click", (e) => { const g = e.target.closest(".hrow"); if (g) onPick(+g.dataset.id); });
+  }
+
+  function setupTeams(root) {
+    const $ = (s) => root.querySelector(s);
+    const season = $("[data-tseason]"), metric = $("[data-tmetric]"), grp = $("[data-tgroup]"),
+      scope = $("[data-tscope]"), sortSel = $("[data-tsort]"), teamA = $("[data-team-a]"), teamB = $("[data-team-b]");
+    Y.forEach((y) => season.add(new Option(y + " 年", y)));
+    season.value = 2026;
+    const byName = [...TEAMS].sort((a, b) => a.abbr.localeCompare(b.abbr));
+    byName.forEach((t) => teamA.add(new Option(`${t.zh}（${t.abbr}）`, t.id)));
+    teamB.add(new Option("聯盟平均", "avg"));
+    byName.forEach((t) => teamB.add(new Option(`${t.zh}（${t.abbr}）`, t.id)));
+    teamA.value = TEAMS.find((t) => t.abbr === "LAD").id;
+    const LCOLOR = { 美聯: "#B9461A", 國聯: "#4F6D7A" };
+
+    function drawBars() {
+      const i = Y.indexOf(+season.value), m = metric.value, g = grp.value, sc = scope.value;
+      let list = TEAMS.filter((t) => sc === "all" || t.league === sc || t.league + t.division === sc);
+      let rows = list.map((t) => ({ id: t.id, label: `${t.zh} ${t.abbr}`, value: TM[m].get(t, g, i), color: LCOLOR[t.league], t }));
+      if (sortSel.value === "desc") rows.sort((a, b) => b.value - a.value);
+      if (sortSel.value === "asc") rows.sort((a, b) => a.value - b.value);
+      if (sortSel.value === "div") rows.sort((a, b) => DIV_ORDER.indexOf(a.t.league + a.t.division) - DIV_ORDER.indexOf(b.t.league + b.t.division));
+      hbar($("[data-tbars]"), { rows, avgV: avg(m, g, i), unit: TM[m].unit, digits: TM[m].digits, selected: +teamA.value,
+        onPick: (id) => { teamA.value = id; update(); } });
+      $("[data-tnote]").textContent = (+season.value === 2020 && m !== "perday")
+        ? "2020 年只打 60 場，次數和天數本來就比較少；跨年比較請改用「每天平均傷兵人數」。" : "";
+    }
+
+    function drawTeam() {
+      const m = metric.value, g = grp.value, i = Y.indexOf(+season.value);
+      const a = teamById[+teamA.value];
+      const vals = (t) => Y.map((y, k) => TM[m].get(t, g, k));
+      const lines = [{ name: `${a.zh}（${a.abbr}）`, color: "#2A2521", values: vals(a) }];
+      if (teamB.value === "avg") lines.push({ name: "聯盟平均", color: "#B9461A", values: Y.map((y, k) => avg(m, g, k)), dash: "6 5" });
+      else { const b = teamById[+teamB.value]; lines.push({ name: `${b.zh}（${b.abbr}）`, color: "#4F6D7A", values: vals(b) }); }
+      lineChart($("[data-tline]"), { xs: Y, unit: TM[m].unit, digits: TM[m].digits, lines });
+      // 排名（1 = 最多）
+      const v = TM[m].get(a, g, i), av = avg(m, g, i);
+      const rank = 1 + TEAMS.filter((t) => TM[m].get(t, g, i) > v).length;
+      const tenRank = 1 + TEAMS.filter((t) => ratio10(t, g) > ratio10(a, g)).length;
+      const diff = av ? (v / av - 1) * 100 : 0;
+      $("[data-tcard]").innerHTML = `
+        <div class="card"><div class="big">${v.toFixed(TM[m].digits)} ${TM[m].unit}</div><p>${a.zh} ${season.value} 年的${TM[m].label}（${{ all: "全部", P: "投手", nonP: "野手" }[g]}）</p></div>
+        <div class="card"><div class="big plain">第 ${rank} 名</div><p>30 隊中由多到少的排名（1＝最多）</p></div>
+        <div class="card"><div class="big ${diff > 0 ? "" : "plain"}">${sign(diff, 0)}%</div><p>和聯盟平均（${av.toFixed(TM[m].digits === 0 ? 1 : 2)}）比較</p></div>
+        <div class="card"><div class="big plain">第 ${tenRank} 名</div><p>11 季平均是聯盟平均的 ${(ratio10(a, g) * 100).toFixed(0)}%（30 隊由多到少；和下面的表同一個算法）</p></div>`;
+    }
+
+    // 熱度圖：每格＝該隊該季「每天平均傷兵人數」÷ 當季聯盟平均
+    function drawHeat() {
+      const g = grp.value, box = $("[data-theat]");
+      const rows = [...TEAMS].map((t) => ({ t, r: ratios(t, g) }));
+      rows.sort((a, b) => mean(b.r) - mean(a.r));
+      const col = (r) => {
+        const x = Math.max(-1, Math.min(1, (r - 1) / 0.5));
+        const bg = x >= 0 ? `rgba(185,70,26,${0.12 + 0.85 * x})` : `rgba(79,109,122,${0.12 + 0.6 * -x})`;
+        return `background:${bg};color:${Math.abs(x) > 0.6 ? "#fff" : "#2A2521"}`;
+      };
+      box.innerHTML = `<table class="heat"><thead><tr><th></th>${Y.map((y) => `<th>${String(y).slice(2)}</th>`).join("")}<th>平均</th></tr></thead><tbody>` +
+        rows.map(({ t, r }) => `<tr><th data-team="${t.id}">${t.zh}</th>${r.map((v, k) =>
+          `<td style="${col(v)}" data-team="${t.id}" data-y="${Y[k]}" title="${t.zh} ${Y[k]}：聯盟平均的 ${(v * 100).toFixed(0)}%">${(v * 100).toFixed(0)}</td>`).join("")}
+          <td class="avg">${(mean(r) * 100).toFixed(0)}</td></tr>`).join("") + "</tbody></table>";
+    }
+
+    function update() { drawBars(); drawTeam(); }
+    [season, metric, scope, sortSel, teamA, teamB].forEach((e) => e.addEventListener("change", update));
+    grp.addEventListener("change", () => { update(); drawHeat(); });
+    $("[data-theat]").addEventListener("click", (e) => {
+      const c = e.target.closest("[data-team]");
+      if (!c) return;
+      teamA.value = c.dataset.team;
+      if (c.dataset.y) season.value = c.dataset.y;
+      update();
+      root.querySelector("[data-tbars]").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    document.addEventListener("pickteam", (e) => { teamA.value = e.detail.team; update(); });
+    update(); drawHeat();
+    redraws.push(update);
+  }
+
+  window.SITE = { trend, series, Y, TM, avg, TEAMS };
+  document.querySelectorAll("[data-basics]").forEach(setupBasics);
+  document.querySelectorAll("[data-teams]").forEach(setupTeams);
   document.querySelectorAll("[data-trend]").forEach((r) => setupTrend(r, JSON.parse(r.dataset.trend)));
   document.querySelectorAll("[data-calc]").forEach(setupCalc);
   document.querySelectorAll("[data-body]").forEach(setupBody);

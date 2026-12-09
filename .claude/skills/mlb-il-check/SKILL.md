@@ -49,7 +49,7 @@ cmp outputs/key_numbers.json "$TMP/key_numbers_before.json" && echo 完全相同
 
 - `README.md` 的「預期輸出的關鍵數字」表
 - `docs/00_PRD.md` 驗收條件、`docs/01`～`05`
-- `index.html`（成果網頁）：先跑 `python tools/build_site_data.py` 更新互動圖表的資料，再改頁面上寫死的數字；本機預覽確認網頁算出來的趨勢和 `outputs/trend_tests.json` 一致
+- `index.html`（成果網頁）：先跑 `python tools/build_site_data.py` 更新互動圖表的資料，再改頁面上寫死的數字；本機預覽確認網頁算出來的趨勢和 `outputs/trend_tests.json` 一致；「各隊比較」的 30 隊加總要等於聯盟總數（`build_site_data.py` 會自動檢查，不相等會報錯）
 - 簡報 pptx／PDF、`簡報/上台理解手冊.docx`（改完要轉圖逐頁看、手冊維持 16 頁）
 
 改完再用 `grep` 搜一次舊值，確認沒有漏掉。

@@ -15,6 +15,58 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "outputs"
 
 
+# 中文隊名（台灣常用譯名），用 API 的隊名縮寫對應
+ZH = {"AZ": "響尾蛇", "ATL": "勇士", "BAL": "金鶯", "BOS": "紅襪", "CHC": "小熊", "CWS": "白襪", "CIN": "紅人",
+      "CLE": "守護者", "COL": "洛磯", "DET": "老虎", "HOU": "太空人", "KC": "皇家", "LAA": "天使", "LAD": "道奇",
+      "MIA": "馬林魚", "MIL": "釀酒人", "MIN": "雙城", "NYM": "大都會", "NYY": "洋基", "ATH": "運動家", "PHI": "費城人",
+      "PIT": "海盜", "SD": "教士", "SF": "巨人", "SEA": "水手", "STL": "紅雀", "TB": "光芒", "TEX": "遊騎兵",
+      "TOR": "藍鳥", "WSH": "國民"}
+LEAGUE = {"American League": "美聯", "National League": "國聯"}
+DIVISION = {"East": "東區", "Central": "中區", "West": "西區"}
+
+
+def team_data(seasons):
+    """各隊每季的傷兵數字。需要 data/interim/il_stints.csv（run_all.py 產生）和 data/raw/teams_2026.json。
+
+    teams_2026.json 不存在時，從 MLB Stats API 抓一次（/api/v1/teams?sportId=1&season=2026）並快取。
+    傷兵期算在「登錄傷兵的那一隊」；在傷兵名單上被交易的球員，仍算在原來那一隊。
+    """
+    cache = ROOT / "data" / "raw" / "teams_2026.json"
+    if not cache.exists():
+        import requests
+        r = requests.get("https://statsapi.mlb.com/api/v1/teams", params={"sportId": 1, "season": 2026}, timeout=30)
+        r.raise_for_status()
+        cache.write_text(r.text, encoding="utf-8")
+    teams = json.loads(cache.read_text(encoding="utf-8"))["teams"]
+    st = pd.read_csv(ROOT / "data" / "interim" / "il_stints.csv")
+    st["grp"] = st["position_group"].map(lambda g: "P" if g == "P" else "nonP")
+    st["il60"] = (st["max_list"] == 60).astype(int)
+
+    def agg(df):
+        g = df.groupby(["team_id", "season"])
+        return pd.DataFrame({"players": g["person_id"].nunique(), "stints": g.size(),
+                             "days": g["season_days_on_il"].sum(), "il60": g["il60"].sum()})
+
+    parts = {"all": agg(st), "P": agg(st[st["grp"] == "P"]), "nonP": agg(st[st["grp"] == "nonP"])}
+    out = []
+    for t in sorted(teams, key=lambda t: (t["league"]["name"], t["division"]["name"], t["name"])):
+        tid = t["id"]
+        row = {"id": tid, "abbr": t["abbreviation"], "name": t["name"], "zh": ZH[t["abbreviation"]],
+               "league": LEAGUE[t["league"]["name"]],
+               "division": DIVISION[t["division"]["name"].split()[-1]]}
+        for grp, df in parts.items():
+            row[grp] = {m: [int(df.loc[(tid, s), m]) if (tid, s) in df.index else 0 for s in seasons]
+                        for m in ("players", "stints", "days", "il60")}
+        out.append(row)
+    # 檢查：各隊加總要等於聯盟總數
+    summ = pd.read_csv(OUT / "season_summary.csv", encoding="utf-8-sig").set_index("season")
+    for i, s in enumerate(seasons):
+        assert sum(t["all"]["days"][i] for t in out) == summ.loc[s, "il_days_all"], s
+        assert sum(t["all"]["stints"][i] for t in out) == summ.loc[s, "stints_all"], s
+        assert sum(t["all"]["il60"][i] for t in out) == summ.loc[s, "il60_all"], s
+    return out
+
+
 def main():
     summ = pd.read_csv(OUT / "season_summary.csv", encoding="utf-8-sig").set_index("season")
     pos = pd.read_csv(OUT / "season_by_position.csv", encoding="utf-8-sig", header=[0, 1], index_col=0)
@@ -52,6 +104,7 @@ def main():
         "month": {"labels": list(month.index), "P": month["P"].tolist(), "nonP": month["非投手"].tolist()},
         "body": {c: [int(body.loc[s, c]) for s in seasons] for c in body.columns},
     }
+    data["team_list"] = team_data(seasons)
     out = ROOT / "assets" / "site_data.js"
     out.parent.mkdir(exist_ok=True)
     out.write_text("// 由 tools/build_site_data.py 產生，請不要手動修改\nwindow.SITE_DATA = "

@@ -106,6 +106,40 @@
   .stats.four { grid-template-columns: repeat(4, 1fr); margin-top: 12px; }
   .stats.four .big { font-size: 22px; }
 
+  .divs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .divs .card { padding: 12px 14px; }
+  .divs h4 { margin: 0 0 6px; font-size: 16px; color: var(--accent); }
+  .team { display: flex; justify-content: space-between; width: 100%; font: inherit; font-size: 15px; padding: 3px 8px; margin: 2px 0; border: 0; border-radius: 6px; background: transparent; color: var(--ink); cursor: pointer; text-align: left; }
+  .team small { color: var(--muted); }
+  .team:hover { background: var(--tint); }
+  .iltable { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .iltable th, .iltable td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .years { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .years button { font: inherit; font-size: 15px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); cursor: pointer; }
+  .years button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .yearinfo { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; }
+  .yearinfo h4 { margin: 0 0 6px; }
+  .yearinfo ul { margin: 0; padding-left: 20px; font-size: 15px; }
+  .yearinfo .stats { grid-template-columns: repeat(3, 1fr); }
+  .yearinfo .big { font-size: 24px; }
+  .chart .lab { font-size: 13px; fill: #2A2521; }
+  .chart .lab.on { font-weight: 700; fill: #B9461A; }
+  .hrow:hover rect:first-child { fill: #F3ECE1; }
+  .heatwrap { overflow-x: auto; }
+  .heat { border-collapse: collapse; font-size: 13px; min-width: 560px; width: 100%; }
+  .heat th, .heat td { padding: 3px 4px; text-align: center; }
+  .heat tbody th { text-align: left; font-weight: 400; white-space: nowrap; cursor: pointer; background: transparent; }
+  .heat td { cursor: pointer; border: 1px solid #fff; color: #2A2521; }
+  .heat td.avg { font-weight: 700; background: var(--card); cursor: default; }
+
+  @media (max-width: 760px) {
+    .yearinfo, .yearinfo .stats { grid-template-columns: 1fr; }
+    .divs { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .stats.four.tcard { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tcard .card { padding: 12px 14px; }
+    .divs .card { padding: 8px; }
+    .team { padding: 2px 4px; }
+  }
   @media (max-width: 760px) {
     .hero, .two, .grid4, .stats, .lims, .calc-grid, .stats.four { grid-template-columns: 1fr; }
     .ball { display: none; }
@@ -117,8 +151,8 @@
 <header class="top">
   <div class="wrap">
     <nav>
-      <a href="#f1">發現 1 負擔</a><a href="#f2">發現 2 重傷</a><a href="#f3">發現 3 部位</a><a href="#f4">發現 4 時間</a>
-      <a href="#conclusion">結論</a><a href="#advice">建議</a><a href="#limits">限制</a><a href="#method">方法與查證</a><a href="#files">專案檔案</a>
+      <a href="#basics">大聯盟基本資料</a><a href="#f1">發現 1 負擔</a><a href="#f2">發現 2 重傷</a><a href="#f3">發現 3 部位</a><a href="#f4">發現 4 時間</a>
+      <a href="#teams">各隊比較</a><a href="#conclusion">結論</a><a href="#advice">建議</a><a href="#limits">限制</a><a href="#method">方法與查證</a><a href="#files">專案檔案</a>
     </nav>
     <div class="hero">
       <div>
@@ -138,6 +172,43 @@
 </header>
 
 <main class="wrap">
+
+<section id="basics" data-basics>
+  <p class="eyebrow">背景　先認識大聯盟</p>
+  <h2><span class="no">0</span>30 支球隊、162 場比賽，傷兵名單怎麼運作</h2>
+  <div class="stats">
+    <div class="card"><div class="big">30 隊</div><p>分成美國聯盟（美聯）和國家聯盟（國聯）各 15 隊；每個聯盟再分東、中、西 3 區，每區 5 隊</p></div>
+    <div class="card"><div class="big">162 場</div><p>每隊例行賽場數，大約 3 月底或 4 月初打到 9 月底，約 183–195 天；2020 年因疫情只打 60 場</p></div>
+    <div class="card"><div class="big">26 人／40 人</div><p>能上場的名單 26 人（投手最多 13 人；9 月 1 日起 28 人、投手 14 人），這 26 人要從 40 人名單裡選</p></div>
+  </div>
+
+  <div class="panel">
+    <h3>30 隊在哪一區？（點球隊名稱，跳到下面的「各隊比較」）</h3>
+    <div class="divs" data-divs></div>
+    <p class="cap">球隊名稱用 2026 年的隊名：守護者在 2021 年以前叫印地安人；運動家 2024 年以前在奧克蘭，現在暫居沙加緬度。</p>
+  </div>
+
+  <div class="panel">
+    <h3>傷兵名單有哪幾種？</h3>
+    <table class="iltable">
+      <thead><tr><th>名單</th><th>給誰用</th><th>最少要待幾天</th><th>重點</th></tr></thead>
+      <tbody>
+        <tr><td>7 天名單</td><td>腦震盪的球員</td><td>7 天</td><td>2011 年開始</td></tr>
+        <tr><td>10 天名單</td><td>野手（2017–2021 年投手也用）</td><td>10 天</td><td>2017 年取代原本的 15 天名單</td></tr>
+        <tr><td>15 天名單</td><td>投手和二刀流（2022 年起）；2016 年以前所有球員</td><td>15 天</td><td>2022 年起投手和二刀流恢復 15 天</td></tr>
+        <tr><td>60 天名單</td><td>所有球員，通常是重傷</td><td>60 天</td><td>球員會暫時移出 40 人名單，球隊可以補人；2020 年短球季縮成 45 天</td></tr>
+      </tbody>
+    </table>
+    <p class="cap">共同規則：受傷後可以往回登錄，最多回溯 3 天；2019 年起名稱從 disabled list 改成 injured list。這個專題的「傷兵期」包含以上所有名單。來源：MLB.com 名詞解釋（Glossary）、MLB 勞資協議新聞，整理在 <a href="https://github.com/aafe9222-maker/mlb-il-trend/blob/main/docs/04_查證紀錄.md">04 查證紀錄</a>。</p>
+  </div>
+
+  <div class="panel">
+    <h3>每一年的規定和傷兵數字（點年份）</h3>
+    <div class="years" data-years></div>
+    <div class="yearinfo" data-yearinfo></div>
+    <p class="cap">「受傷球員人數」：一季中進過傷兵名單的球員，一隊算一次；同一季被交易又在新球隊受傷的球員，兩隊各算一次。</p>
+  </div>
+</section>
 
 <section id="f1">
   <p class="eyebrow">發現 1　投手的負擔</p>
@@ -240,6 +311,42 @@
     <div class="card"><div class="big plain">4–8 月</div><p>野手平均分散；9 月只有約 4 週，比較少</p></div>
   </div>
   <div class="term"><b>名詞解釋</b><b>回溯登錄</b>：春訓受傷的球員，開季時才登記、日期往回算，所以「3 月以前」特別多。</div>
+</section>
+
+<section id="teams" data-teams>
+  <p class="eyebrow">各隊比較</p>
+  <h2><span class="no">5</span>一季裡，每一隊有幾個人受傷？</h2>
+  <div class="panel">
+    <div class="controls">
+      <label>球季 <select data-tseason></select></label>
+      <label>指標 <select data-tmetric><option value="players">受傷球員人數</option><option value="stints">傷兵期次數</option><option value="days">傷兵總天數</option><option value="perday">每天平均傷兵人數</option><option value="il60">重傷次數（60 天名單）</option></select></label>
+      <label>位置 <select data-tgroup><option value="all">全部</option><option value="P">投手</option><option value="nonP">野手</option></select></label>
+      <label>範圍 <select data-tscope><option value="all">全部 30 隊</option><option value="美聯">美聯</option><option value="國聯">國聯</option><option value="美聯東區">美聯東區</option><option value="美聯中區">美聯中區</option><option value="美聯西區">美聯西區</option><option value="國聯東區">國聯東區</option><option value="國聯中區">國聯中區</option><option value="國聯西區">國聯西區</option></select></label>
+      <label>排序 <select data-tsort><option value="desc">多 → 少</option><option value="asc">少 → 多</option><option value="div">依分區</option></select></label>
+    </div>
+    <div class="chart" data-tbars></div>
+    <div class="legend"><span><i style="background:#B9461A"></i>美聯</span><span><i style="background:#4F6D7A"></i>國聯</span><span><i style="background:#2A2521"></i>選中的球隊</span><span>虛線：30 隊平均</span></div>
+    <p class="hint">點任何一條長條，下面會顯示那一隊 11 季的變化。</p>
+    <p class="warn" data-tnote></p>
+  </div>
+
+  <div class="panel">
+    <h3>選一隊，看 11 季的變化</h3>
+    <div class="controls">
+      <label>球隊 <select data-team-a></select></label>
+      <label>和誰比 <select data-team-b></select></label>
+    </div>
+    <div class="stats four tcard" data-tcard></div>
+    <div class="chart" data-tline></div>
+  </div>
+
+  <div class="panel">
+    <h3>11 季一張表：哪些球隊年年傷兵多？</h3>
+    <p class="hint">每一格＝那一隊那一季的「每天平均傷兵人數」÷ 當季 30 隊平均 × 100。100 是平均；越紅越多，越藍越少。依 11 季平均由多到少排列；位置用上面選的。點格子可以選那一隊、那一季。</p>
+    <div class="heatwrap" data-theat></div>
+  </div>
+
+  <div class="term"><b>看的時候要注意</b>傷兵期算在「登錄傷兵的那一隊」，在傷兵名單上被交易的球員仍算原來那一隊；2020 年只打 60 場，跨年比較請用「每天平均傷兵人數」；這裡只描述數字，傷兵多可能和陣容年齡、交易策略、是否積極用傷兵名單有關，不能直接拿來評價球隊的醫療團隊；網頁只放各隊加總，不列個別球員。</div>
 </section>
 
 <section id="conclusion">

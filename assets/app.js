@@ -60,6 +60,7 @@
   const redraws = [];
   let rt;
   window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => redraws.forEach((f) => f()), 200); });
+  const tick = (v, top) => v.toFixed(Number.isInteger(top / 4) ? 0 : Number.isInteger(top / 0.4) ? 1 : 2);
   function niceMax(v) {
     const p = Math.pow(10, Math.floor(Math.log10(v)));
     for (const m of [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (m * p >= v) return m * p;
@@ -80,7 +81,7 @@
     for (let i = 0; i <= 4; i++) {
       const v = (ymax * i) / 4, y = sy(v);
       el("line", { x1: L, x2: W - R, y1: y, y2: y, stroke: "#E6DED0" }, svg);
-      el("text", { x: L - 8, y: y + 4, "text-anchor": "end", class: "ax" }, svg, v.toFixed(ymax < 5 ? 1 : 0));
+      el("text", { x: L - 8, y: y + 4, "text-anchor": "end", class: "ax" }, svg, tick(v, ymax));
     }
     xs.forEach((x, i) => { if (!narrow || i % 2 === 0) el("text", { x: sx(x), y: H - 14, "text-anchor": "middle", class: "ax" }, svg, String(x)); });
     if (rules) RULES.forEach((r, k) => {
@@ -140,7 +141,7 @@
     for (let i = 0; i <= 4; i++) {
       const v = (ymax * i) / 4;
       el("line", { x1: L, x2: W - R, y1: sy(v), y2: sy(v), stroke: "#E6DED0" }, svg);
-      el("text", { x: L - 8, y: sy(v) + 4, "text-anchor": "end", class: "ax" }, svg, v.toFixed(ymax < 5 ? 1 : 0));
+      el("text", { x: L - 8, y: sy(v) + 4, "text-anchor": "end", class: "ax" }, svg, tick(v, ymax));
     }
     const slot = (W - L - R) / labels.length, bw = (slot * 0.76) / groups.length;
     labels.forEach((lab, i) => {
@@ -212,7 +213,7 @@
       if (!t) { res.innerHTML = "<p>至少要 3 個球季才能算趨勢，請把範圍放大或少排除幾年。</p>"; return; }
       const up = t.lo > 0, down = t.hi < 0;
       res.innerHTML = `
-        <div class="n ${up ? "" : "plain"}">${sign(t.slope)} <small>${METRICS[m].unit}／每年</small></div>
+        <div class="n ${up ? "" : "plain"}">${sign(t.slope)} <small>${METRICS[m].unit}，平均每年的變化</small></div>
         <p>可能範圍（95% 信賴區間）：${fmt(t.lo)} ～ ${fmt(t.hi)}　｜　用了 ${t.n} 個球季</p>
         <p class="verdict">${up ? "整個範圍都大於 0 → 確實在增加" : down ? "整個範圍都小於 0 → 確實在減少" : "範圍包含 0 → 看不出確定在增加或減少"}</p>`;
     }
@@ -369,7 +370,7 @@
     for (let k = 0; k <= 4; k++) {
       const v = (vmax * k) / 4;
       el("line", { x1: sx(v), x2: sx(v), y1: TP - 4, y2: H - B, stroke: "#EEE7DB" }, svg);
-      el("text", { x: sx(v), y: TP - 10, "text-anchor": "middle", class: "ax" }, svg, v.toFixed(vmax < 5 ? 1 : 0));
+      el("text", { x: sx(v), y: TP - 10, "text-anchor": "middle", class: "ax" }, svg, tick(v, vmax));
     }
     rows.forEach((r, k) => {
       const y = TP + k * rh, on = r.id === selected;
@@ -427,7 +428,7 @@
         <div class="card"><div class="big">${v.toFixed(TM[m].digits)} ${TM[m].unit}</div><p>${a.zh} ${season.value} 年的${TM[m].label}（${{ all: "全部", P: "投手", nonP: "野手" }[g]}）</p></div>
         <div class="card"><div class="big plain">第 ${rank} 名</div><p>30 隊中由多到少的排名（1＝最多）</p></div>
         <div class="card"><div class="big ${diff > 0 ? "" : "plain"}">${sign(diff, 0)}%</div><p>和聯盟平均（${av.toFixed(TM[m].digits === 0 ? 1 : 2)}）比較</p></div>
-        <div class="card"><div class="big plain">第 ${tenRank} 名</div><p>11 季平均是聯盟平均的 ${(ratio10(a, g) * 100).toFixed(0)}%（30 隊由多到少；和下面的表同一個算法）</p></div>`;
+        <div class="card"><div class="big plain">第 ${tenRank} 名</div><p>長期排名：11 季平均是聯盟平均的 ${(ratio10(a, g) * 100).toFixed(0)}%（就是下面那張表最右欄）</p></div>`;
     }
 
     // 熱度圖：每格＝該隊該季「每天平均傷兵人數」÷ 當季聯盟平均
@@ -520,7 +521,7 @@
     for (let k = 0; k <= 4; k++) {
       const v = (ymax * k) / 4;
       el("line", { x1: L, x2: W - R, y1: sy(v), y2: sy(v), stroke: "#E6DED0" }, svg);
-      el("text", { x: L - 8, y: sy(v) + 4, "text-anchor": "end", class: "ax" }, svg, v.toFixed(0) + (pct ? "%" : ""));
+      el("text", { x: L - 8, y: sy(v) + 4, "text-anchor": "end", class: "ax" }, svg, tick(v, ymax) + (pct ? "%" : ""));
     }
     xs.forEach((x, i) => {
       const cx = L + slot * i + (slot - bw) / 2;
@@ -597,7 +598,45 @@
     calc();
   }
 
+  // =====================================================================
+  // 2020 年為什麼跳這麼高：用資料拆解（不是因果證明）
+  // =====================================================================
+  function setupWhy(root) {
+    const R = D.rules, $ = (q) => root.querySelector(q);
+    const KEY = { il_days: "days", il60: "il60", stints: "stints" };
+    const i20 = Y.indexOf(2020), d = D.season_days;
+    const adj = (m, g) => raw(m, g).map((v, i) => METRICS[m].per(v - R.noreason[g][KEY[m]][i], d[i]));
+    const avgY = (arr, a, b) => mean(Y.map((y, i) => (y >= a && y <= b ? arr[i] : null)).filter((v) => v != null));
+    const metric = $("[data-wmetric]"), drop = $("[data-wdrop]");
+    function draw() {
+      const m = metric.value, lines = [{ name: "投手：全部傷兵期", color: COLOR.P, values: series(m, "P") }];
+      if (drop.checked) lines.push({ name: "投手：拿掉沒寫原因的", color: "#2A2521", values: adj(m, "P"), dash: "6 5" });
+      lineChart($("[data-wchart]"), { xs: Y, unit: METRICS[m].unit, digits: 2, lines, shade: [2020, 2022] });
+    }
+    metric.addEventListener("change", draw); drop.addEventListener("change", draw);
+    draw(); redraws.push(draw);
+
+    // 三個原因的數字都從資料算，不寫死
+    const n = (g, k) => R.noreason[g][k][i20], tot = raw("stints", "P")[i20];
+    const op = R.opening_P, per100 = (v, i) => (v / T / d[i]) * 100;
+    const op16 = [0, 1, 2].map((k) => per100(op[k], k));
+    const il60 = series("il60", "P"), days = series("il_days", "P"), daysAdj = adj("il_days", "P");
+    const pct = (a, b) => ((a / b - 1) * 100).toFixed(0);
+    const normal = R.noreason.P.stints.filter((v, i) => Y[i] < 2020 || Y[i] > 2022);
+    $("[data-wwhy]").innerHTML = `
+      <div class="card"><div class="big">${d[i20]} 天</div><h4>球季太短，開季時一次登錄的被放大</h4>
+        <p>2020 年 7 月 23 日才開季。開季當天（含之前）就在名單上的投手傷兵期有 ${op[i20]} 次，攤在只有 ${d[i20]} 天的球季，等於每隊每 100 天 ${per100(op[i20], i20).toFixed(2)} 次；2016–18 年只有 ${Math.min(...op16).toFixed(2)}–${Math.max(...op16).toFixed(2)} 次。這主要放大「次數」。（推測：可能包含停擺和夏季集訓期間的傷，資料無法確認受傷日期）</p></div>
+      <div class="card"><div class="big">45 天</div><h4>長期名單變短，「重傷」比較容易進</h4>
+        <p>2020 年長期名單只要待 45 天（資料仍寫 60-day），門檻比平常低，在只有 ${d[i20]} 天的球季，等於大半季都不能出賽。投手重傷 2020 年每隊每 100 天 ${il60[i20].toFixed(2)} 次，2019 年是 ${il60[i20 - 1].toFixed(2)} 次。所以 2020 年的「重傷」不能和其他年直接比。</p></div>
+      <div class="card"><div class="big">${((n("P", "stints") / tot) * 100).toFixed(0)}%</div><h4>很多傷兵期沒寫原因</h4>
+        <p>2020 年投手 ${tot} 次傷兵期，有 ${n("P", "stints")} 次沒寫原因（2021 年 ${R.noreason.P.stints[i20 + 1]} 次）；2016–19、2023–26 年每季只有 ${Math.min(...normal)}–${Math.max(...normal)} 次。這段期間新冠相關的登錄多半不公布原因，所以這些很可能和新冠有關（推估，資料沒有標示）。拿掉它們，2020 年投手每隊每天傷兵人數從 ${days[i20].toFixed(2)} 變 ${daysAdj[i20].toFixed(2)} 人。</p></div>`;
+    const a1 = avgY(daysAdj, 2017, 2019), a2 = avgY(daysAdj, 2022, 2026);
+    const tr = trend(Y.filter((y) => y !== 2020 && y !== 2021), daysAdj.filter((v, i) => Y[i] !== 2020 && Y[i] !== 2021));
+    $("[data-wsum]").innerHTML = `<b>那「投手變多」是新冠造成的嗎？不是。</b>把沒寫原因的傷兵期全部拿掉，投手每隊每天傷兵人數 2017–19 平均 ${a1.toFixed(2)} → 2022–26 平均 ${a2.toFixed(2)} 人（+${pct(a2, a1)}%，主分析是 +45%）；十年趨勢 ${sign(tr.slope)} 人／年，可能範圍 ${fmt(tr.lo)} ～ ${fmt(tr.hi)}，${tr.lo > 0 ? "整個大於 0，仍然確實在增加" : "範圍包含 0"}。2020–21 年的數字有一部分是疫情的特殊狀況，但 2022 年以後的高水準不是。`;
+  }
+
   window.SITE = { trend, series, Y, TM, avg, TEAMS };
+  document.querySelectorAll("[data-why]").forEach(setupWhy);
   document.querySelectorAll("[data-rules-sec]").forEach(setupRules);
   document.querySelectorAll("[data-basics]").forEach(setupBasics);
   document.querySelectorAll("[data-teams]").forEach(setupTeams);

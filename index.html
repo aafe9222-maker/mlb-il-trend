@@ -106,6 +106,9 @@
   .stats.four { grid-template-columns: repeat(4, 1fr); margin-top: 12px; }
   .stats.four .big { font-size: 22px; }
 
+  .why h4 { margin: 6px 0 4px; font-size: 16px; }
+  .why .stats { margin-top: 12px; }
+  .wsum { margin: 14px 0 0; padding: 12px 16px; background: var(--tint); border-radius: 10px; font-size: 16px; }
   .changes { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 12px; }
   .changes button { font: inherit; font-size: 13px; line-height: 1.4; text-align: left; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--muted); cursor: pointer; }
   .changes button b { display: block; font-size: 18px; color: var(--ink); }
@@ -179,7 +182,7 @@
         <h1>MLB 傷兵名單<br>十年趨勢</h1>
         <p class="q">哪些位置最容易受傷？</p>
         <div class="rule"></div>
-        <p class="sub">給球隊運動防護員的情報<br>資料：MLB Stats API．2016–2026 年例行賽<br>下面的圖都可以切換指標、位置和年份，自己檢查結論。</p>
+        <p class="sub">給球隊運動防護員的情報<br>資料：MLB Stats API．2016–2026 年例行賽<br>下面的圖都可以切換指標、位置和年份，自己檢查結論。<br><a href="#conclusion">想先看結論 →</a></p>
       </div>
       <div class="ball" aria-hidden="true">
         <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="#fff" stroke="#2A2521" stroke-width="3"/>
@@ -285,7 +288,18 @@
   <div class="stats">
     <div class="card"><div class="big">3.78 → 5.47 人</div><p>投手每隊每天傷兵人數，2017–19 → 2022–26 平均</p></div>
     <div class="card"><div class="big plain">2.11 → 2.29 人</div><p>野手同一段時間，只增加 9%，幾乎沒變</p></div>
-    <div class="card"><div class="big plain">0.08 vs 1.7 人</div><p>2022 年投手最短天數改回 15 天，規則最多只造成 0.08 人，實際卻多了 1.7 人</p></div>
+    <div class="card"><div class="big plain">0.08 vs 1.7 人</div><p>2022 年投手最短天數改回 15 天，規則最多只造成 0.08 人，實際卻多了 1.7 人（<a href="#rules">可以自己試算</a>）</p></div>
+  </div>
+  <div class="panel why" data-why>
+    <h3>為什麼 2020 年會跳這麼高？（用資料拆解，不是因果證明）</h3>
+    <div class="controls">
+      <label>指標 <select data-wmetric><option value="stints">新傷兵次數：每隊每 100 天</option><option value="il60">重傷：每隊每 100 天幾次</option><option value="il_days">每隊每天傷兵人數（天數）</option></select></label>
+      <label class="chip"><input type="checkbox" data-wdrop checked><span>對照：拿掉沒寫原因的傷兵期</span></label>
+    </div>
+    <div class="chart" data-wchart></div>
+    <p class="cap">灰底是 2020–22 年。先看「次數」和「重傷」：2020 年的尖峰最明顯；切到「天數」，2020 年其實只比 2019 年高一點。</p>
+    <div class="stats" data-wwhy></div>
+    <p class="wsum" data-wsum></p>
   </div>
   <div class="term"><b>名詞解釋</b><b>每隊每天傷兵人數</b>：一季傷兵天數 ÷（30 隊 × 比賽天數），短球季也能公平比較。</div>
 </section>
@@ -302,7 +316,7 @@
     <div class="chart"></div>
     <p class="hint">滑鼠移到圖上（手機用手指點）可以看每年的數字。</p>
     <p class="warn" data-note></p>
-    <p class="cap">每隊每 100 天，曾進 60 天名單的傷兵期次數；重傷傷兵期共 2,552 次；2020 年因短球季被放大</p>
+    <p class="cap">每隊每 100 天，曾進 60 天名單的傷兵期次數；重傷傷兵期共 2,552 次；2020 年因短球季、長期名單只要 45 天而被放大（見發現 1 的「為什麼 2020 年會跳這麼高」）</p>
   </div>
   <div class="stats">
     <div class="card"><div class="big">113–150 次</div><p>2016–19 年投手每季的重傷次數</p></div>
@@ -312,9 +326,9 @@
 
   <h2 style="margin-top:36px">是跳一次，還是一直增加？</h2>
   <div class="two trend">
-    <div class="card"><div class="k">看十年（排除特殊的 2020–21 年）</div><div class="n">+0.25 <small>人／每年</small></div>
+    <div class="card"><div class="k">看十年（排除特殊的 2020–21 年）</div><div class="n">+0.25 <small>人，平均每年的變化</small></div>
       <p>可能範圍：0.18 ～ 0.31<br><b style="color:var(--accent)">整個範圍都大於 0 → 確實在增加</b></p></div>
-    <div class="card"><div class="k">只看 2022 年之後</div><div class="n plain">+0.06 <small>人／每年</small></div>
+    <div class="card"><div class="k">只看 2022 年之後</div><div class="n plain">+0.06 <small>人，平均每年的變化</small></div>
       <p>可能範圍：−0.11 ～ 0.23<br><b style="color:var(--ink)">範圍包含 0 → 看不出還在增加</b></p></div>
   </div>
   <div class="concl">所以：投手傷兵在 2020–2022 年「跳上一個台階」，之後停在較高水準。</div>
@@ -333,7 +347,7 @@
     <div class="calc-grid"><div class="chart"></div><div class="card trend" data-result></div></div>
     <p class="cap">虛線是算出來的趨勢線。算法和報告相同：逐年線性迴歸，附 95% 信賴區間。</p>
   </div>
-  <div class="term"><b>名詞解釋</b><b>重傷</b>：曾轉到 60 天傷兵名單的傷兵，60 天名單的規則十年沒變。<b style="color:var(--ink);margin-left:12px">可能範圍</b>：95% 信賴區間，整個大於 0 才能說「確實在增加」。</div>
+  <div class="term"><b>名詞解釋</b><b>重傷</b>：曾轉到 60 天傷兵名單的傷兵，除了 2020 年縮成 45 天，其他年份規則相同。<b style="color:var(--ink);margin-left:12px">每隊每 100 天</b>：一季約 188 天，乘以 1.88 大約就是每隊一季幾次。<b style="color:var(--ink);margin-left:12px">可能範圍</b>：95% 信賴區間，整個大於 0 才能說「確實在增加」。</div>
 </section>
 
 <section id="f3">
@@ -412,7 +426,7 @@
   <h2>投手傷兵變多了，是一次跳上去，集中在手肘</h2>
   <div class="grid4">
     <div class="card"><div class="big">68%</div><div><div class="lbl">所有傷兵天數中，有 68% 是投手的。</div><p>投手只占球員人數約一半。</p></div></div>
-    <div class="card"><div class="big">+45%</div><div><div class="lbl">投手傷兵人數增加了 45%。</div><p>每隊每天 3.78 人 → 5.47 人，野手只增 9%</p></div></div>
+    <div class="card"><div class="big">+45%</div><div><div class="lbl">投手每隊每天的傷兵人數增加了 45%。</div><p>每隊每天 3.78 人 → 5.47 人，野手只增 9%</p></div></div>
     <div class="card"><div class="big">約 2 倍</div><div><div class="lbl">投手手肘、前臂傷兵，大約變成 2 倍。</div><p>每季 76–116 次 → 144–171 次。</p></div></div>
     <div class="card"><div class="big">91 次</div><div><div class="lbl">每季 91 次投手傷兵，在開季前就開始。</div><p>比任何一個月份都多。</p></div></div>
   </div>
@@ -488,7 +502,7 @@
     本專題的程式、分析與文件初稿由 AI（Claude Code）協助完成，使用方式與本人負責的部分記錄在 AI 使用紀錄與 AI 揭露書。
   </div>
 </footer>
-<script src="assets/site_data.js?v=d06c41b4"></script>
-<script src="assets/app.js?v=620f362b"></script>
+<script src="assets/site_data.js?v=de676557"></script>
+<script src="assets/app.js?v=44a91aba"></script>
 </body>
 </html>

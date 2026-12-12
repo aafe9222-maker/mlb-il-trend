@@ -271,7 +271,7 @@
   <h2><span class="no">1</span>投手傷兵在 2020–2022 年跳升，野手持平</h2>
   <div class="panel" data-trend='{"metric":"il_days","groups":["P","nonP"]}'>
     <div class="controls">
-      <label>指標 <select data-metric><option value="il_days">每隊每天傷兵人數（天數）</option><option value="il60">重傷：每隊每 100 天幾次</option><option value="stints">新傷兵次數：每隊每 100 天</option></select></label>
+      <label>指標 <select data-metric><option value="il_days">每隊每天傷兵人數（天數）</option><option value="il60">重傷：每隊每季幾次</option><option value="stints">新傷兵次數：每隊每季幾次</option></select></label>
       <span class="chips"><label class="chip"><input type="checkbox" data-group="P"><span>投手</span></label><label class="chip"><input type="checkbox" data-group="nonP"><span>野手合計</span></label><label class="chip"><input type="checkbox" data-group="C"><span>捕手</span></label><label class="chip"><input type="checkbox" data-group="IF"><span>內野手</span></label><label class="chip"><input type="checkbox" data-group="OF"><span>外野手</span></label></span>
       <label class="chip"><input type="checkbox" data-rules checked><span>標出制度改變</span></label>
     </div>
@@ -286,13 +286,13 @@
     <div class="card"><div class="big plain">0.08 vs 1.7 人</div><p>2022 年投手最短天數改回 15 天，規則最多只造成 0.08 人，實際卻多了 1.7 人（<a href="#rules">算法見制度改變</a>）</p></div>
   </div>
   <div class="panel why" data-why>
-    <h3>為什麼 2020 年會跳這麼高？（用資料拆解，不是因果證明）</h3>
+    <h3>2020–21 年的數字為什麼特別？（用資料拆解，不是因果證明）</h3>
     <div class="controls">
-      <label>指標 <select data-wmetric><option value="stints">新傷兵次數：每隊每 100 天</option><option value="il60">重傷：每隊每 100 天幾次</option><option value="il_days">每隊每天傷兵人數（天數）</option></select></label>
+      <label>指標 <select data-wmetric><option value="il_days">每隊每天傷兵人數（天數）</option><option value="stints">新傷兵次數：每隊每季幾次</option><option value="il60">重傷：每隊每季幾次</option></select></label>
       <label class="chip"><input type="checkbox" data-wdrop checked><span>對照：拿掉沒寫原因的傷兵期</span></label>
     </div>
     <div class="chart" data-wchart></div>
-    <p class="cap">灰底是 2020–22 年。先看「次數」和「重傷」：2020 年的尖峰最明顯；切到「天數」，2020 年其實只比 2019 年高一點。</p>
+    <p class="cap">灰底是 2020–22 年。天數：2020 年只比 2019 年高一點，2021 年跳最高；拿掉沒寫原因的傷兵期後，2020–21 年就回到 2019 年左右。切到「次數」「重傷」：2020 年只打 60 場，每季次數自然比較少。</p>
     <div class="stats" data-wwhy></div>
     <p class="wsum" data-wsum></p>
   </div>
@@ -304,18 +304,18 @@
   <h2><span class="no">2</span>重傷也變多了，但 2022 年之後沒有再往上</h2>
   <div class="panel" data-trend='{"metric":"il60","groups":["P","nonP"]}'>
     <div class="controls">
-      <label>指標 <select data-metric><option value="il_days">每隊每天傷兵人數（天數）</option><option value="il60">重傷：每隊每 100 天幾次</option><option value="stints">新傷兵次數：每隊每 100 天</option></select></label>
+      <label>指標 <select data-metric><option value="il_days">每隊每天傷兵人數（天數）</option><option value="il60">重傷：每隊每季幾次</option><option value="stints">新傷兵次數：每隊每季幾次</option></select></label>
       <span class="chips"><label class="chip"><input type="checkbox" data-group="P"><span>投手</span></label><label class="chip"><input type="checkbox" data-group="nonP"><span>野手合計</span></label><label class="chip"><input type="checkbox" data-group="C"><span>捕手</span></label><label class="chip"><input type="checkbox" data-group="IF"><span>內野手</span></label><label class="chip"><input type="checkbox" data-group="OF"><span>外野手</span></label></span>
       <label class="chip"><input type="checkbox" data-rules checked><span>標出制度改變</span></label>
     </div>
     <div class="chart"></div>
     <p class="hint">滑鼠移到圖上（手機用手指點）可以看每年的數字。</p>
     <p class="warn" data-note></p>
-    <p class="cap">每隊每 100 天，曾進 60 天名單的傷兵期次數；重傷傷兵期共 2,552 次；2020 年因短球季、長期名單只要 45 天而被放大（見發現 1 的「為什麼 2020 年會跳這麼高」）</p>
+    <p class="cap">每隊每季曾進 60 天名單的傷兵期次數（全聯盟 ÷ 30 隊）；重傷傷兵期共 2,552 次；2020 年只打 60 場、長期名單只要 45 天，不和其他年直接比（見發現 1 的「2020–21 年的數字為什麼特別」）</p>
   </div>
   <div class="stats">
-    <div class="card"><div class="big">113–150 次</div><p>2016–19 年投手每季的重傷次數</p></div>
-    <div class="card"><div class="big">185–208 次</div><p>2021–26 年投手每季的重傷次數</p></div>
+    <div class="card"><div class="big">113–150 次</div><p>2016–19 年投手每季的重傷次數（全聯盟合計，平均每隊 3.8–5.0 次）</p></div>
+    <div class="card"><div class="big">185–208 次</div><p>2021–26 年投手每季的重傷次數（全聯盟合計，平均每隊 6.2–6.9 次）</p></div>
     <div class="card"><div class="big plain">2022 年後持平</div><p>投手的線沒有繼續往上</p></div>
   </div>
 
@@ -333,7 +333,7 @@
       <span class="presets"><button type="button" data-preset="main">看十年（排除 2020–21）</button><button type="button" data-preset="late">只看 2022 年之後</button><button type="button" data-preset="all">全部球季</button></span>
     </div>
     <div class="controls">
-      <label>指標 <select data-cmetric><option value="il_days">每隊每天傷兵人數</option><option value="il60">重傷：每隊每 100 天</option><option value="stints">新傷兵次數：每隊每 100 天</option></select></label>
+      <label>指標 <select data-cmetric><option value="il_days">每隊每天傷兵人數</option><option value="il60">重傷：每隊每季幾次</option><option value="stints">新傷兵次數：每隊每季幾次</option></select></label>
       <label>位置 <select data-cgroup><option value="P">投手</option><option value="nonP">野手合計</option><option value="C">捕手</option><option value="IF">內野手</option><option value="OF">外野手</option></select></label>
       <label>從 <select data-from></select></label><label>到 <select data-to></select></label>
       <label class="chip"><input type="checkbox" data-ex="2020"><span>排除 2020（60 場短球季）</span></label>
@@ -342,7 +342,7 @@
     <div class="calc-grid"><div class="chart"></div><div class="card trend" data-result></div></div>
     <p class="cap">虛線是算出來的趨勢線。算法和報告相同：逐年線性迴歸，附 95% 信賴區間。</p>
   </div>
-  <div class="term"><b>名詞解釋</b><b>重傷</b>：曾轉到 60 天傷兵名單的傷兵，除了 2020 年縮成 45 天，其他年份規則相同。<b style="color:var(--ink);margin-left:12px">每隊每 100 天</b>：一季約 188 天，乘以 1.88 大約就是每隊一季幾次。<b style="color:var(--ink);margin-left:12px">可能範圍</b>：95% 信賴區間，整個大於 0 才能說「確實在增加」。</div>
+  <div class="term"><b>名詞解釋</b><b>重傷</b>：曾轉到 60 天傷兵名單的傷兵，除了 2020 年縮成 45 天，其他年份規則相同。<b style="color:var(--ink);margin-left:12px">每隊每季</b>：全聯盟一季的次數 ÷ 30 隊。<b style="color:var(--ink);margin-left:12px">可能範圍</b>：95% 信賴區間，整個大於 0 才能說「確實在增加」。</div>
 </section>
 
 <section id="f3">
@@ -497,7 +497,7 @@
     本專題的程式、分析與文件初稿由 AI（Claude Code）協助完成，使用方式與本人負責的部分記錄在 AI 使用紀錄與 AI 揭露書。
   </div>
 </footer>
-<script src="assets/site_data.js?v=de676557"></script>
-<script src="assets/app.js?v=701e8de9"></script>
+<script src="assets/site_data.js?v=9e4b92a7"></script>
+<script src="assets/app.js?v=3ea602c7"></script>
 </body>
 </html>

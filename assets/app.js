@@ -12,8 +12,8 @@
   ];
   const METRICS = {
     il_days: { label: "每隊每天傷兵人數", unit: "人", key: "il_days", per: (v, d) => v / (T * d), digits: 2 },
-    il60: { label: "重傷：每隊每 100 天幾次", unit: "次", key: "il60", per: (v, d) => (v / T / d) * 100, digits: 2 },
-    stints: { label: "新傷兵次數：每隊每 100 天", unit: "次", key: "stints", per: (v, d) => (v / T / d) * 100, digits: 2 },
+    il60: { label: "重傷：每隊每季幾次", unit: "次", key: "il60", per: (v) => v / T, digits: 2 },
+    stints: { label: "新傷兵次數：每隊每季幾次", unit: "次", key: "stints", per: (v) => v / T, digits: 2 },
   };
   const GROUP_LABEL = { P: "投手", nonP: "野手合計", C: "捕手", IF: "內野手", OF: "外野手" };
 
@@ -175,9 +175,8 @@
         lines: gs.map((g) => ({ name: GROUP_LABEL[g], color: COLOR[g], values: series(m, g) })),
       });
       const note = root.querySelector("[data-note]");
-      if (note) note.textContent = m === "stints"
-        ? "注意：次數會跟著最短天數規則（2017 年 10 天、2022 年投手改回 15 天）變多或變少，2021 年特別高也是這個原因。看趨勢請用天數或重傷。"
-        : "";
+      if (note) note.textContent = (m === "il_days" ? "" : "注意：2020 年只打 60 場，每季次數本來就比較少，不能和其他年直接比。")
+        + (m === "stints" ? "次數也會跟著最短天數規則（2017 年 10 天、2022 年投手改回 15 天）變多或變少，看趨勢請用天數或重傷。" : "");
     }
     [metricSel, rulesChk, ...chips].forEach((e) => e.addEventListener("change", draw));
     draw();
@@ -594,7 +593,7 @@
   }
 
   // =====================================================================
-  // 2020 年為什麼跳這麼高：用資料拆解（不是因果證明）
+  // 2020–21 年的數字為什麼特別：用資料拆解（不是因果證明）
   // =====================================================================
   function setupWhy(root) {
     const R = D.rules, $ = (q) => root.querySelector(q);
@@ -613,18 +612,16 @@
 
     // 三個原因的數字都從資料算，不寫死
     const n = (g, k) => R.noreason[g][k][i20], tot = raw("stints", "P")[i20];
-    const op = R.opening_P, per100 = (v, i) => (v / T / d[i]) * 100;
-    const op16 = [0, 1, 2].map((k) => per100(op[k], k));
-    const il60 = series("il60", "P"), days = series("il_days", "P"), daysAdj = adj("il_days", "P");
+    const il60n = raw("il60", "P"), days = series("il_days", "P"), daysAdj = adj("il_days", "P");
     const pct = (a, b) => ((a / b - 1) * 100).toFixed(0);
     const normal = R.noreason.P.stints.filter((v, i) => Y[i] < 2020 || Y[i] > 2022);
     $("[data-wwhy]").innerHTML = `
-      <div class="card"><div class="big">${d[i20]} 天</div><h4>球季太短，開季時一次登錄的被放大</h4>
-        <p>2020 年 7 月 23 日才開季。開季當天（含之前）就在名單上的投手傷兵期有 ${op[i20]} 次，攤在只有 ${d[i20]} 天的球季，等於每隊每 100 天 ${per100(op[i20], i20).toFixed(2)} 次；2016–18 年只有 ${Math.min(...op16).toFixed(2)}–${Math.max(...op16).toFixed(2)} 次。這主要放大「次數」。（推測：可能包含停擺和夏季集訓期間的傷，資料無法確認受傷日期）</p></div>
-      <div class="card"><div class="big">45 天</div><h4>長期名單變短，「重傷」比較容易進</h4>
-        <p>2020 年長期名單只要待 45 天（資料仍寫 60-day），門檻比平常低，在只有 ${d[i20]} 天的球季，等於大半季都不能出賽。投手重傷 2020 年每隊每 100 天 ${il60[i20].toFixed(2)} 次，2019 年是 ${il60[i20 - 1].toFixed(2)} 次。所以 2020 年的「重傷」不能和其他年直接比。</p></div>
-      <div class="card"><div class="big">${((n("P", "stints") / tot) * 100).toFixed(0)}%</div><h4>很多傷兵期沒寫原因</h4>
-        <p>2020 年投手 ${tot} 次傷兵期，有 ${n("P", "stints")} 次沒寫原因（2021 年 ${R.noreason.P.stints[i20 + 1]} 次）；2016–19、2023–26 年每季只有 ${Math.min(...normal)}–${Math.max(...normal)} 次。這段期間新冠相關的登錄多半不公布原因，所以這些很可能和新冠有關（推估，資料沒有標示）。拿掉它們，2020 年投手每隊每天傷兵人數從 ${days[i20].toFixed(2)} 變 ${daysAdj[i20].toFixed(2)} 人。</p></div>`;
+      <div class="card"><div class="big">60 場</div><h4>2020 年球季很短，次數不能直接比</h4>
+        <p>2020 年 7 月 23 日才開季，只打 ${d[i20]} 天。投手傷兵期 ${tot} 次、重傷 ${il60n[i20]} 次，都比 2019 年（${raw("stints", "P")[i20 - 1]} 次、${il60n[i20 - 1]} 次）少，是因為球季短，不是傷兵變少。所以看 2020 年要用「每隊每天」的天數：投手 ${days[i20].toFixed(2)} 人，比 2019 年的 ${days[i20 - 1].toFixed(2)} 人高一點。</p></div>
+      <div class="card"><div class="big">45 天</div><h4>長期名單變短，「重傷」定義不一樣</h4>
+        <p>2020 年長期名單只要待 45 天（資料仍寫 60-day），門檻比其他年低。所以 2020 年的「重傷」次數和其他年不是同一把尺，趨勢計算預設排除 2020 年。</p></div>
+      <div class="card"><div class="big">${((n("P", "stints") / tot) * 100).toFixed(0)}%</div><h4>很多傷兵期沒寫原因（2021 年更多）</h4>
+        <p>2020 年投手 ${tot} 次傷兵期，有 ${n("P", "stints")} 次沒寫原因；2021 年 ${raw("stints", "P")[i20 + 1]} 次中有 ${R.noreason.P.stints[i20 + 1]} 次；2016–19、2023–26 年每季只有 ${Math.min(...normal)}–${Math.max(...normal)} 次。這段期間新冠相關的登錄多半不公布原因，所以這些很可能和新冠有關（推估，資料沒有標示）。拿掉它們，投手每隊每天傷兵人數 2020 年從 ${days[i20].toFixed(2)} 變 ${daysAdj[i20].toFixed(2)} 人，2021 年從 ${days[i20 + 1].toFixed(2)} 變 ${daysAdj[i20 + 1].toFixed(2)} 人。</p></div>`;
     const a1 = avgY(daysAdj, 2017, 2019), a2 = avgY(daysAdj, 2022, 2026);
     const tr = trend(Y.filter((y) => y !== 2020 && y !== 2021), daysAdj.filter((v, i) => Y[i] !== 2020 && Y[i] !== 2021));
     $("[data-wsum]").innerHTML = `<b>那「投手變多」是新冠造成的嗎？不是。</b>把沒寫原因的傷兵期全部拿掉，投手每隊每天傷兵人數 2017–19 平均 ${a1.toFixed(2)} → 2022–26 平均 ${a2.toFixed(2)} 人（+${pct(a2, a1)}%，主分析是 +45%）；十年趨勢 ${sign(tr.slope)} 人／年，可能範圍 ${fmt(tr.lo)} ～ ${fmt(tr.hi)}，${tr.lo > 0 ? "整個大於 0，仍然確實在增加" : "範圍包含 0"}。2020–21 年的數字有一部分是疫情的特殊狀況，但 2022 年以後的高水準不是。`;

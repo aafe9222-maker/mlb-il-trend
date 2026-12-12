@@ -4,7 +4,7 @@
     python tools/build_site_data.py
 
 網頁（index.html）上可以調整的圖表都讀這個檔案，數字全部直接來自 outputs/，
-網頁只做除法（換算成每隊每天、每 100 天）和線性迴歸，不另外加工。
+網頁只做除法（換算成每隊每天、每隊每季）和線性迴歸，不另外加工。
 """
 import json
 from pathlib import Path
@@ -83,16 +83,12 @@ def rules_data(seasons):
         out["lists"][g] = {str(k): [int(ct.loc[s, k]) if k in ct.columns else 0 for s in seasons] for k in (7, 10, 15, 60)}
         med = d.groupby("season")["season_days_on_il"].median()
         out["median"][g] = [float(med.get(s, 0)) for s in seasons]
-    # 2020 拆解：沒寫原因的傷兵期（injury_text 空白），以及開季當天或之前就登錄的投手傷兵期
+    # 2020–21 拆解：沒寫原因的傷兵期（injury_text 空白）
     nr = st[st["injury_text"].fillna("").str.strip() == ""]
     out["noreason"] = {g: {"days": [int(nr[(nr["grp"] == g) & (nr["season"] == s)]["season_days_on_il"].sum()) for s in seasons],
                            "stints": [int(((nr["grp"] == g) & (nr["season"] == s)).sum()) for s in seasons],
                            "il60": [int(((nr["grp"] == g) & (nr["season"] == s) & (nr["max_list"] == 60)).sum()) for s in seasons]}
                        for g in ("P", "nonP")}
-    meta = json.loads((ROOT / "data" / "raw" / "seasons.json").read_text(encoding="utf-8"))
-    opening = st["season"].map(lambda y: meta[str(y)]["regularSeasonStartDate"])
-    out["opening_P"] = [int(((st["grp"] == "P") & (st["season"] == s) & (st["start"] <= opening)).sum()) for s in seasons]
-    out["opening_date"] = [meta[str(s)]["regularSeasonStartDate"] for s in seasons]
     p = st[(st["grp"] == "P") & st["season_days_on_il"].between(10, 14)]
     out["short_P"] = [int((p["season"] == s).sum()) for s in seasons]
     # 檢查：各名單加總要等於全部傷兵期

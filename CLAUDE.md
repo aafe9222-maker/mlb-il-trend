@@ -4,11 +4,11 @@
 
 ## 專案概要
 
-課程「運動情報蒐集與大數據分析實務研究」個人專題，題目 10：**MLB 傷兵名單十年趨勢：哪些位置最容易受傷？**
+課程「運動情報蒐集與大數據分析實務研究」個人專題，題目 10：**MLB 傷兵名單的逐季分布與位置負擔（2016–2026）**
 
 - 資料：MLB Stats API 的球員異動（transactions）、球季日期、球員出賽紀錄，2016–2026 共 11 季
 - 讀者：球隊運動防護員（春訓前做資源配置）
-- 規劃：`docs/00_PRD.md`；過程：`docs/專題過程.md`；結果：`docs/05_情報報告.md`、`index.html`（成果網頁）
+- 規劃：`docs/00_PRD.md`；過程：`docs/專題過程.md`；結果：`docs/05_情報報告.md`、`guide.html`（成果網頁，資料內嵌，可獨立開啟；2026-12-12 起取代原站，`index.html` 只負責轉址到 guide.html）
 
 ## 常用指令
 
@@ -16,11 +16,11 @@
 .venv\Scripts\python run_all.py          # 一鍵重跑全部（有快取約 40 秒；第一次下載約 45 分鐘）
 .venv\Scripts\python src/checks.py       # 只跑自動檢查
 python tools/make_submission_zip.py      # 打包繳交檔（先把資料夾名稱改成學號）
-python tools/build_site_data.py          # outputs/ 或 assets/app.js 變了之後，重新產生網頁資料 assets/site_data.js；也會更新 index.html 的版本號，避免瀏覽器用舊檔（各隊數字另外讀 data/interim/il_stints.csv 和 data/raw/teams_2026.json，要先跑過 run_all.py）
-python -m http.server 8000               # 本機預覽 index.html
+python tools/build_site_data.py          # outputs/ 變了之後，重新產生 assets/site_data.js，並自動同步到 guide.html 內嵌的 window.SITE_DATA（各隊數字另外讀 data/interim/il_stints.csv 和 data/raw/teams_2026.json，要先跑過 run_all.py）
+python -m http.server 8000               # 本機預覽，開 http://localhost:8000/guide.html
 ```
 
-Windows 主控台是 cp950，印中文會亂碼或報錯：執行 Python 時加 `PYTHONUTF8=1`，或把結果寫進檔案再讀。
+PowerShell 若遇到中文編碼問題，可先執行 `$env:PYTHONUTF8 = "1"`。啟動本機伺服器後，在瀏覽器開啟 `http://localhost:8000/guide.html`。
 
 ## 流程（`run_all.py` 依序執行）
 
@@ -33,9 +33,24 @@ Windows 主控台是 cp950，印中文會亂碼或報錯：執行 Python 時加 
 ## 數字的唯一來源
 
 - 報告、簡報、網頁上的每個數字都必須能在 `outputs/` 找到或算出來；`outputs/key_numbers.json` 是關鍵數字的基準
-- 成果網頁 `index.html` 的互動圖表讀 `assets/site_data.js`（由 `tools/build_site_data.py` 從 `outputs/` 產生，不要手改）；網頁上的趨勢計算和 `src/analyze.py` 的 `trend()` 是同一個算法，改了一邊要確認另一邊算出來一樣
-- 改了程式之後：跑 `run_all.py`，確認 `checks.py` 硬性錯誤為 0，並比對 `key_numbers.json`。數字有變，要同步改 README 預期值表、01–05、`00_PRD.md`、簡報、`index.html`
-- 主指標是「每隊每天傷兵人數」（天數），次數只當對照，因為最短天數制度改變會直接影響次數
+- 成果網頁 `guide.html` 的圖表讀內嵌的 `window.SITE_DATA`（由 `tools/build_site_data.py` 從 `outputs/` 產生並寫入，不要手改）；頁面上另有寫死的摘要數字和表格，資料變了要手動核對；網頁上的趨勢計算和 `src/analyze.py` 的 `trend()` 是同一個算法，改了一邊要確認另一邊算出來一樣
+- 改了擷取、分類或分析程式之後：跑 `run_all.py`，確認 `checks.py` 硬性錯誤為 0，並比對 `key_numbers.json`。數字有變，要同步改 README 預期值表、01–05、`00_PRD.md`、簡報、`guide.html`
+- 原專題的負擔主指標以人／隊／日計。新版首頁依球季呈現新傷兵期與長期名單次數，預設為全聯盟合計，每隊平均以該季總數除以 30。2020 年僅安排 60 場，累計次數受球季長度影響。
+
+## 維護逐季閱讀版
+
+- `assets/site_data.js` 是產生器的輸出，`guide.html` 的 `window.SITE_DATA` 是同一份資料，`build_site_data.py` 會自動同步。同步後再核對首頁文字、統計數值、表格與手機版（這些是寫死的，不會自動更新）。
+- 各季新傷兵期取 `outputs/season_summary.csv` 的 `stints_all`；長期名單取 `il60_all`。長期名單是新傷兵期的一部分。每季人數則在隊內對球員去重。球季有 11 個，主趨勢排除 2020、2021 後有 9 個。
+- 比對趨勢時先確認單位。每日傷兵人數可與原分析同指標核對。新版圖表使用每隊平均時先將各季計數除以 30。「看解答」的投手趨勢採全聯盟次數，直接使用 stints_P 對球季年份做迴歸。原報告的時間標準化次數有不同分母。
+- 使用「季內傷兵人日」描述累計負擔。2020 年門檻、月別分組、部位關鍵字與估計結束日都要說清楚。敏感度分析的 18.8% 與 25.2% 是排除的傷兵人日占比。
+- 首頁維持深藍、米白與橘紅。逐季長條從零開始，每一列同時列出年份與數字。手機可切換統計方式與登錄類別，也可直接讀到每季次數。
+- 若只改網頁呈現，測試兩種統計方式、兩種名單類別、桌面及手機排版。若改資料取得或分析邏輯，依專案核對指南重跑及比對。完整重跑和純前端驗證須分別記錄。
+
+### 課程第 10 題與網頁解答
+
+- 首頁的「看主要問題與解答」及導覽列「看解答」通往 `guide.html#answers`。六種位置依 `season_by_position.csv` 顯示次數、人日及每季小計。更新資料時同步更新分頁內嵌的 `ans-position-data`、表格與摘要。
+- 登錄月份圖依 `month_distribution.csv`，排除 2020 年。月別傷兵人日另讀使用者選取的 `data/interim/il_stints.csv`，依 R8、R9 拆分至曆月。只有各季、各位置的次數和人日都與本版一致時才顯示，下載檔僅含月別加總。
+- 主問題要回答位置與月份。子問題要回答投手登錄次數，分別比較排除 2020、2021 的 9 季、全部 11 季和 2022–2026 的 5 季。資料能描述登錄與缺陣負擔。個人受傷風險需要球員暴露量。
 
 ## 不能做的事
 

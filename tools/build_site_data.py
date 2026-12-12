@@ -3,7 +3,7 @@
 用法（在專案資料夾執行，先跑過 run_all.py）：
     python tools/build_site_data.py
 
-網頁（index.html）上可以調整的圖表都讀這個檔案，數字全部直接來自 outputs/，
+成果網頁 guide.html 內嵌同一份資料（本程式會自動同步），數字全部直接來自 outputs/，
 網頁只做除法（換算成每隊每天、每隊每季）和線性迴歸，不另外加工。
 """
 import json
@@ -89,6 +89,11 @@ def rules_data(seasons):
                            "stints": [int(((nr["grp"] == g) & (nr["season"] == s)).sum()) for s in seasons],
                            "il60": [int(((nr["grp"] == g) & (nr["season"] == s) & (nr["max_list"] == 60)).sum()) for s in seasons]}
                        for g in ("P", "nonP")}
+    # guide.html 的「開季日當天及以前」投手登錄（排除 2020 年平均 74.5 次）用這一欄
+    meta = json.loads((ROOT / "data" / "raw" / "seasons.json").read_text(encoding="utf-8"))
+    opening = st["season"].map(lambda y: meta[str(y)]["regularSeasonStartDate"])
+    out["opening_P"] = [int(((st["grp"] == "P") & (st["season"] == s) & (st["start"] <= opening)).sum()) for s in seasons]
+    out["opening_date"] = [meta[str(s)]["regularSeasonStartDate"] for s in seasons]
     p = st[(st["grp"] == "P") & st["season_days_on_il"].between(10, 14)]
     out["short_P"] = [int((p["season"] == s).sum()) for s in seasons]
     # 檢查：各名單加總要等於全部傷兵期
@@ -143,19 +148,19 @@ def main():
     out.write_text("// 由 tools/build_site_data.py 產生，請不要手動修改\nwindow.SITE_DATA = "
                    + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
     print(f"寫出 {out.relative_to(ROOT)}")
-    stamp_index()
+    sync_guide(data)
 
 
-def stamp_index():
-    """在 index.html 的 <script src> 後面加版本號（檔案內容的雜湊），瀏覽器才不會用到快取的舊檔。"""
-    import hashlib, re
-    html = ROOT / "index.html"
-    s = html.read_text(encoding="utf-8")
-    for name in ("site_data.js", "app.js"):
-        h = hashlib.md5((ROOT / "assets" / name).read_bytes()).hexdigest()[:8]
-        s = re.sub(r'assets/' + re.escape(name) + r'(\?v=[0-9a-f]+)?"', f'assets/{name}?v={h}"', s)
-    html.write_text(s, encoding="utf-8")
-    print("index.html 版本號已更新")
+def sync_guide(data):
+    """把同一份資料寫進 guide.html 內嵌的 window.SITE_DATA（成果網頁不載入外部檔）。"""
+    html = ROOT / "guide.html"
+    s = html.read_bytes().decode("utf-8")  # 用 bytes 讀寫，保留原本的換行字元
+    key = "window.SITE_DATA = "
+    assert s.count(key) == 1, "guide.html 找不到唯一的 window.SITE_DATA"
+    start = s.index(key) + len(key)
+    _, end = json.JSONDecoder().raw_decode(s, start)
+    html.write_bytes((s[:start] + json.dumps(data, ensure_ascii=False) + s[end:]).encode("utf-8"))
+    print("guide.html 內嵌資料已同步")
 
 
 if __name__ == "__main__":

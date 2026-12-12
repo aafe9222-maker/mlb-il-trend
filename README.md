@@ -67,7 +67,7 @@ src/build_stints.py        把事件串成傷兵期（規則 R1–R8）→ il_st
 src/fetch_gamelogs.py      擷取需要校正的球員-球季出賽紀錄（同樣四件必做事）→ data/raw/gamelogs/
 src/refine_stints.py       用「登錄後第一場出賽」校正推定的結束日（規則 R9）並驗證 → il_stints.csv、outputs/gamelog_validation.md
 src/analyze.py             指標、趨勢檢定、校正前後比較、5 張圖 → outputs/
-tools/build_site_data.py   把 outputs/ 和各隊每季數字整理成成果網頁的資料 → assets/site_data.js（網頁 index.html 讀這個檔）
+tools/build_site_data.py   把 outputs/ 和各隊每季數字整理成成果網頁的資料 → assets/site_data.js，並同步到成果網頁 guide.html 的內嵌資料
 src/sensitivity.py         敏感度分析：拿掉結束日不確定的傷兵期再算一次 → outputs/sensitivity_end_dates.md／.csv
 src/checks.py              自動檢查（數量／極端值／缺漏／雜湊比對）→ outputs/checks_report.md
 src/sample_for_verification.py  抽樣核對表（已凍結的 10 筆）→ outputs/verification_sample.csv

@@ -1,0 +1,1331 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="用棒球新手看得懂的方式，探索大聯盟 30 隊、11 季的傷兵名單、規則與趨勢。"><title>MLB 傷兵觀察</title><style>
+  :root {
+    --paper: #F4EFE6; --card: #FBF8F2; --tint: #EAE2D4;
+    --ink: #1f2a45; --muted: #596277; --accent: #b54a32; --line: #DCD2C2;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+    font-size: 18px; line-height: 1.7;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header.top { border-top: 10px solid var(--accent); }
+  nav { display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; font-size: 15px; border-bottom: 1px solid var(--line); }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--accent); }
+
+  .hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; padding: 56px 0 48px; }
+  .kicker { color: var(--accent); font-weight: 700; font-size: 15px; letter-spacing: 1px; margin: 0 0 12px; }
+  h1 { font-size: clamp(38px, 6vw, 60px); line-height: 1.15; margin: 0; }
+  .q { color: var(--accent); font-size: clamp(24px, 3.4vw, 34px); font-weight: 700; margin: 14px 0 0; }
+  .rule { width: 80px; height: 6px; background: var(--accent); margin: 26px 0 20px; }
+  .sub { color: var(--muted); margin: 0; }
+  .ball { background: var(--tint); border-radius: 16px; aspect-ratio: 1 / 1.1; display: flex; align-items: center; justify-content: center; }
+  .ball svg { width: 70%; height: auto; }
+
+  section { padding: 44px 0; border-top: 1px solid var(--line); }
+  .eyebrow { color: var(--accent); font-weight: 700; font-size: 15px; letter-spacing: 1px; margin: 0 0 6px; }
+  h2 { font-size: clamp(24px, 3.4vw, 32px); line-height: 1.35; margin: 0 0 20px; display: flex; gap: 16px; align-items: center; }
+  .no { flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 22px; display: flex; align-items: center; justify-content: center; }
+  figure { margin: 0 0 18px; background: #fff; border-radius: 12px; padding: 12px; }
+  figure img { width: 100%; height: auto; display: block; }
+  figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; }
+  .big { font-size: 28px; font-weight: 700; color: var(--accent); line-height: 1.25; }
+  .big.plain { color: var(--ink); }
+  .card p { margin: 6px 0 0; color: var(--muted); font-size: 16px; line-height: 1.55; }
+  .term { background: var(--tint); border-radius: 10px; padding: 12px 20px; margin-top: 16px; font-size: 16px; }
+  .term b:first-child { color: var(--accent); margin-right: 10px; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .trend .k { font-weight: 700; color: var(--muted); }
+  .trend .n { font-size: 44px; font-weight: 700; line-height: 1.2; color: var(--accent); }
+  .trend .n.plain { color: var(--ink); }
+  .trend .n small { font-size: 18px; font-weight: 400; color: var(--muted); }
+  .concl { border: 2px solid var(--accent); background: var(--card); border-radius: 12px; padding: 16px 24px; margin-top: 16px; font-size: 20px; font-weight: 700; }
+
+  .grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid4 .card { display: flex; gap: 20px; align-items: center; }
+  .grid4 .big { font-size: 38px; flex: none; min-width: 130px; }
+  .grid4 .lbl { font-weight: 700; font-size: 18px; line-height: 1.5; }
+
+  ol.adv { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  ol.adv li { display: flex; gap: 20px; align-items: center; }
+  ol.adv .no { width: 54px; height: 54px; font-size: 24px; }
+  ol.adv h3 { margin: 0; font-size: 20px; }
+  ol.adv p { margin: 2px 0 0; color: var(--muted); font-size: 16px; }
+
+  .lims { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .lims h3 { font-size: 19px; margin: 10px 0 6px; }
+  .lims .no { width: 38px; height: 38px; font-size: 18px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 16px; background: var(--card); border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--tint); }
+  .files a { font-weight: 700; }
+  footer { padding: 32px 0 56px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+
+
+  .panel { background: #fff; border-radius: 12px; padding: 16px 18px; margin: 0 0 18px; }
+  .panel h3 { margin: 0 0 10px; font-size: 19px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 10px; font-size: 15px; }
+  .controls select { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+  .chips { display: contents; }
+  .chip { display: inline-flex; align-items: center; cursor: pointer; }
+  .chip input { position: absolute; opacity: 0; }
+  .chip span { padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--muted); }
+  .chip input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .chip input:focus-visible + span { outline: 2px solid var(--ink); }
+  .presets button { font: inherit; font-size: 15px; padding: 5px 12px; margin-right: 6px; border: 1px solid var(--accent); border-radius: 8px; background: var(--card); color: var(--accent); cursor: pointer; }
+  .presets button:hover { background: var(--accent); color: #fff; }
+  .chart { position: relative; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .chart .ax { font-size: 13px; fill: #596277; }
+  .chart .val { font-size: 11px; fill: #1f2a45; }
+  .chart .rule { font-size: 11px; fill: #6B7A8C; }
+  .tip { display: none; position: absolute; min-width: 170px; background: rgba(42,37,33,.92); color: #fff; font-size: 14px; line-height: 1.5; padding: 8px 12px; border-radius: 8px; pointer-events: none; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--muted); margin-top: 4px; }
+  .legend i { display: inline-block; width: 14px; height: 4px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+  .hint, .cap, .warn { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+  .warn { color: var(--accent); }
+  .warn:empty { display: none; }
+  .calc-grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 16px; align-items: center; }
+  .calc .trend .verdict { font-weight: 700; color: var(--ink); }
+  .stats.four { grid-template-columns: repeat(4, 1fr); margin-top: 12px; }
+  .stats.four .big { font-size: 22px; }
+
+  .why h4 { margin: 6px 0 4px; font-size: 16px; }
+  .why .stats { margin-top: 12px; }
+  .wsum { margin: 14px 0 0; padding: 12px 16px; background: var(--tint); border-radius: 10px; font-size: 16px; }
+  .changes { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 12px; }
+  .changes button { font: inherit; font-size: 13px; line-height: 1.4; text-align: left; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--muted); cursor: pointer; }
+  .changes button b { display: block; font-size: 18px; color: var(--ink); }
+  .changes button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .changes button.on b { color: #fff; }
+  .change h4 { margin: 0 0 8px; font-size: 18px; }
+  .change dl { margin: 0; display: grid; grid-template-columns: 9em 1fr; gap: 6px 14px; font-size: 16px; }
+  .change dt { font-weight: 700; color: var(--accent); }
+  .change dd { margin: 0; }
+  .steps { margin: 8px 0 14px; padding-left: 22px; font-size: 16px; }
+  .steps li { margin: 4px 0; }
+  .mbar { display: grid; grid-template-columns: 7em 1fr 4em; align-items: center; gap: 10px; margin: 6px 0; font-size: 15px; }
+  .mbar i { display: block; height: 18px; background: var(--accent); border-radius: 3px; }
+  .mbar.obs i { background: var(--ink); }
+  .mbar em { font-style: normal; font-weight: 700; }
+  .divs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .divs .card { padding: 12px 14px; }
+  .divs h4 { margin: 0 0 6px; font-size: 16px; color: var(--accent); }
+  .team { display: flex; justify-content: space-between; width: 100%; font: inherit; font-size: 15px; padding: 3px 8px; margin: 2px 0; border: 0; border-radius: 6px; background: transparent; color: var(--ink); cursor: pointer; text-align: left; }
+  .team small { color: var(--muted); }
+  .team:hover { background: var(--tint); }
+  .iltable { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .iltable th, .iltable td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .years { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .years button { font: inherit; font-size: 15px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); cursor: pointer; }
+  .years button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .yearinfo { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; }
+  .yearinfo h4 { margin: 0 0 6px; }
+  .yearinfo ul { margin: 0; padding-left: 20px; font-size: 15px; }
+  .yearinfo .stats { grid-template-columns: repeat(3, 1fr); }
+  .yearinfo .big { font-size: 24px; }
+  .chart .lab { font-size: 13px; fill: #1f2a45; }
+  .chart .lab.on { font-weight: 700; fill: #b54a32; }
+  .hrow:hover rect:first-child { fill: #F3ECE1; }
+  .heatwrap { overflow-x: auto; }
+  .heat { border-collapse: collapse; font-size: 13px; min-width: 560px; width: 100%; }
+  .heat th, .heat td { padding: 3px 4px; text-align: center; }
+  .heat tbody th { text-align: left; font-weight: 400; white-space: nowrap; cursor: pointer; background: transparent; }
+  .heat td { cursor: pointer; border: 1px solid #fff; color: #1f2a45; }
+  .heat td.avg { font-weight: 700; background: var(--card); cursor: default; }
+
+  @media (max-width: 760px) {
+    .yearinfo, .yearinfo .stats { grid-template-columns: 1fr; }
+    .divs { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .changes { grid-template-columns: repeat(4, 1fr); }
+    .changes button span { display: none; }
+    .change dl { grid-template-columns: 1fr; gap: 2px; }
+    .change dd { margin-bottom: 8px; }
+    .stats.four.tcard { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tcard .card { padding: 12px 14px; }
+    .divs .card { padding: 8px; }
+    .team { padding: 2px 4px; }
+  }
+  @media (max-width: 760px) {
+    .hero, .two, .grid4, .stats, .lims, .calc-grid, .stats.four { grid-template-columns: 1fr; }
+    .ball { display: none; }
+    .grid4 .card { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+
+:root{--paper:#f7f5f0;--card:#fffcf8;--tint:#eaeaf0;--ink:#18203a;--muted:#50586b;--accent:#263e7a;--line:#d3d5df;--rust:#ac422a;--display:'Noto Serif TC','Noto Serif CJK TC','Songti TC','PMingLiU',serif;--sans:'Instrument Sans','Microsoft JhengHei','PingFang TC','Noto Sans CJK TC',sans-serif;--mono:'IBM Plex Mono',Consolas,monospace}
+html{scroll-behavior:auto;scroll-padding-top:82px}body{font-family:var(--sans);line-height:1.7;overflow-wrap:break-word}a{text-underline-offset:.23em}a:hover{color:var(--rust)}button,summary,select{touch-action:manipulation}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #d17c2e;outline-offset:3px}section[hidden],[hidden]{display:none!important}.skip{position:fixed;left:8px;top:-100px;z-index:100;background:white;padding:10px}.skip:focus{top:4px}.wrap{width:min(100%,1168px);max-width:none;padding:0 32px}.mast{background:#f7f5f0fa;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:9}.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:30px;min-height:67px}.brand{display:inline-flex;align-items:center;gap:.7em;font-size:17px;font-weight:750;white-space:nowrap;color:var(--ink);text-decoration:none}.brand em{font-family:var(--mono);font-style:normal;font-size:.9em;letter-spacing:.04em}.mark{width:24px;height:24px;border:2px solid var(--accent);border-radius:48% 48% 10% 10%;transform:rotate(-45deg);display:inline-grid;place-items:center}.mark:after{content:'';width:9px;height:9px;border:2px solid var(--rust);border-radius:2px}.mast nav{margin:0;display:flex;padding:0;border:0;gap:2px;font-weight:650}.mast nav a{padding:16px 12px;min-height:44px;text-decoration:none}.mast nav a[aria-current]{color:var(--accent);box-shadow:inset 0 -3px var(--accent)}.section-nav{display:flex;align-items:center;flex-wrap:wrap;border:none;gap:8px;padding:26px 0 0}.section-nav:empty{display:none}.section-nav a{border:1px solid var(--line);border-radius:24px;line-height:1.45;padding:8px 16px;font-size:15px;text-decoration:none;color:var(--ink)}.section-nav a[aria-current]{background:var(--ink);color:white;border-color:var(--ink)}main section{padding:34px 0 52px;border-top:0;min-width:0}.eyebrow,.meta{font:650 13px/1.7 var(--mono),var(--sans);letter-spacing:.08em;color:var(--accent);margin:0 0 12px}.eyebrow{font-family:var(--sans);font-size:14px}h1,h2{font-family:var(--display);font-weight:800;color:var(--ink);letter-spacing:-.03em}h2{display:block;font-size:clamp(26px,3.7vw,40px);margin-bottom:10px}.lead{font-size:18px;max-width:830px;margin:0 0 22px;color:var(--muted)}.panel,.intro,.fold,.card{border:1px solid var(--line);background:var(--card);border-radius:12px}.panel,.intro{padding:22px 24px;margin:16px 0}.panel>h3,.intro h3,.minor{font-size:21px;line-height:1.45;margin:0 0 12px;color:var(--ink)}.minor{margin-top:24px}.panel>p,.intro p,.rule-grid p{margin:7px 0}.card{padding:16px 20px}.stats,.lims,.grid4,.two,.divs{gap:12px}.stats{margin:16px 0}.big,.trend .n,.rule-grid strong{font-family:var(--mono),var(--sans);font-variant-numeric:tabular-nums}.big{font-size:26px}.grid4 .card{display:block}.findings .big{font-size:28px}.findings h3{margin:8px 0}.findings a{text-decoration:none}.term{border-left:3px solid var(--accent);border-radius:0 7px 7px 0;background:#e9edf6;margin:17px 0}.sources{color:var(--muted);font-size:14px;margin:12px 0 0}.sources a{display:inline-block}.intro{background:#edf0f8}.rule-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0}.rule-grid article{border-top:3px solid var(--accent);padding:12px 2px}.rule-grid strong{color:var(--accent);font-size:30px;line-height:1}.rule-grid strong small{font:650 14px var(--sans)}.rule-grid h4{font-size:17px;margin:14px 0 0}.rule-grid p{font-size:15px;color:var(--muted)}.fold{margin:14px 0}.fold>summary,.numbers>summary{padding:12px 16px;cursor:pointer;font-weight:650;color:var(--accent)}.fold[open]>summary{border-bottom:1px solid var(--line)}.fold>.panel{border:0;margin:0}.vocab{display:grid;grid-template-columns:13em 1fr;gap:8px 20px;margin:0;font-size:16px}.vocab dt{font-weight:700}.vocab dd{margin:0}.controls{align-items:flex-end;gap:8px 14px}.controls label:not(.chip){font-size:14px;font-weight:650;display:inline-flex;flex-direction:column;gap:3px}.controls select,.years button,.changes button,.team{min-height:42px}.controls select{font-size:16px;max-width:100%;padding:6px 9px}.controls .chip,.presets button{min-height:42px}.chip span{padding:7px 11px}.presets{display:flex;gap:6px;flex-wrap:wrap}.presets button{margin:0}.chart{margin-top:12px;min-width:0}.chart svg{max-height:470px}.chart[data-tbars] svg{max-height:none}.legend{font-size:15px}.hint,.cap,.warn,.tip{font-size:15px}.chart .ax,.chart .lab{fill:#485176}.chart .rule{fill:#505c78}.chart .val{font-size:12px;fill:#202942}.numbers{margin:10px 0 3px;font-size:15px}.numbers>summary{padding:7px 0}.table-x{overflow-x:auto;max-width:100%}.numbers table{width:auto;min-width:min(100%,460px);font-variant-numeric:tabular-nums}.numbers th,.numbers td{padding:5px 12px;white-space:nowrap}.chart-empty{padding:30px;text-align:center;border:1px dashed var(--line);border-radius:8px}.yearinfo{grid-template-columns:.85fr 2fr}.yearinfo .stats{margin:0}.yearinfo>.card,.yearinfo .big{font-size:19px}.yearinfo .big{font-size:23px}.team+.team{border-top:1px solid #dfe2e9}.stats.four .big{font-size:21px}.changes button{font-size:14px}.heat tbody th{position:sticky;left:0;background:#f4f4f8}.heat td,.heat th{padding:7px}.heat{overflow:visible}.hrow:focus-visible{outline:3px solid #d17c2e}.small-link{font-size:16px;font-weight:650}.home{padding-top:0}.hero2{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;padding:47px 0 34px}.hero2 h1{font-size:clamp(43px,5.5vw,69px);line-height:1.13;margin:18px 0 19px;letter-spacing:-.06em}.hero2 .introcopy{max-width:485px;color:var(--muted);font-size:18px;margin:0}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:23px}.btn{border:1px solid var(--line);color:var(--ink);background:#fffdf6;border-radius:7px;padding:9px 16px;font-size:16px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:12px}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn:hover{background:#e3e8f2;color:var(--ink)}.plate{background:#172643;border-radius:18px;color:#f4f4e7;padding:24px 28px 20px;position:relative;overflow:hidden;isolation:isolate}.plate h2{font:700 18px var(--sans);letter-spacing:0;color:#fff;margin:0}.plate .plate-sub{color:#c4cce6;margin:3px 0 12px;font-size:14px}.donut-row{display:flex;align-items:center;justify-content:space-around;gap:12px}.ring{aspect-ratio:1;width:min(52%,178px);min-width:118px;background:conic-gradient(#dfae79 0 67.93%,#8592bd 67.93% 100%);border-radius:50%;display:grid;place-items:center;transform:rotate(-90deg)}.ring>div{width:79%;height:79%;border-radius:50%;background:#172643;display:grid;align-content:center;justify-items:center;transform:rotate(90deg)}.ring strong{font:700 clamp(24px,3.2vw,41px) var(--mono);letter-spacing:-.07em}.ring span,.plate small{font-size:13px;color:#d9ddeb}.key{font-size:14px;line-height:1.5}.key p{margin:14px 0}.key b{display:block;font:650 20px var(--mono);color:#fff;padding-left:17px}.dot{display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:#dfae79}.dot.other{background:#8592bd}.plate-foot{border-top:1px solid #535d80;margin:15px 0 0;padding-top:10px;color:#d7daea;font-size:13px}.route-box{border-block:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:18px;padding:15px 0;color:var(--muted);font-size:15px}.route-box p{margin:0}.route-box b{color:var(--ink)}.route-box a{white-space:nowrap}.stories{margin-top:32px}.stories h2{font-size:29px;margin:0 0 15px}.story-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.story{padding:15px 17px 16px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-top:3px solid #65779b;border-radius:0 0 10px 10px;background:var(--card);display:flex;flex-direction:column;align-items:flex-start}.story:hover,.findings a:hover{background:#ebedf7}.story strong{font:700 27px var(--mono),var(--sans);color:var(--rust);margin:8px 0 2px}.story small{font-weight:700;color:var(--accent);font-size:14px}.story p{font-size:15px;color:var(--muted);margin:0 0 10px}.story .go{margin-top:auto;font-size:14px;color:var(--accent);font-weight:700}.pagefoot{display:flex;justify-content:space-between;gap:16px;align-items:center;border-top:1px solid var(--line);padding:14px 0}.pagefoot a{font-size:15px}footer{padding:18px 0 30px;margin-top:0}footer p{margin:2px 0}.heatwrap:focus-visible{outline:2px solid var(--accent)}
+@media(max-width:850px){.hero2{gap:18px}.mast .wrap{gap:10px}.mast nav a{padding:13px 8px}.changes{grid-template-columns:repeat(4,minmax(0,1fr))}.yearinfo{grid-template-columns:1fr}.story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.yearinfo .stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:690px){html{scroll-padding-top:98px}.wrap{padding:0 17px}.mast .wrap{display:block;min-height:0}.brand{font-size:15px;padding:8px 0 1px}.mark{width:18px;height:18px}.mark:after{width:6px;height:6px}.mast nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}.mast nav a{text-align:center;font-size:14px;padding:9px 0 7px;min-height:39px}.hero2{grid-template-columns:1fr;gap:18px;padding:23px 0 17px}.hero2 h1{font-size:clamp(40px,9.5vw,54px);margin:10px 0 12px}.hero2 h1 br{display:initial}.hero2 .introcopy,.lead{font-size:16px}.actions{margin-top:16px}.btn{padding:8px 12px;font-size:15px}.plate{padding:15px 19px}.plate h2{font-size:16px}.plate .plate-sub{margin-bottom:4px}.donut-row{justify-content:flex-start;gap:28px}.ring{width:112px;min-width:0}.ring strong{font-size:25px}.key p{margin:5px 0}.key b{font-size:17px}.plate-foot{margin-top:9px}.route-box{align-items:flex-start;flex-direction:column;gap:4px;padding:11px 0}.stories{margin-top:23px}.story-grid{gap:8px}.story{padding:10px 12px}.story strong{font-size:23px}.section-nav{padding-top:17px;gap:5px}.section-nav a{font-size:14px;padding:7px 10px}main section{padding:22px 0 30px}.panel,.intro{padding:15px 13px}.rule-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stats,.lims,.two{gap:8px}.vocab{display:block}.vocab dd{margin:0 0 12px}.yearinfo .stats{grid-template-columns:1fr}.rule-grid h4{margin-top:8px}.chart svg{max-height:none}.controls{gap:5px 8px}.controls select{max-width:100%}.controls label{min-width:0}.mbar{grid-template-columns:6em 1fr 3.3em}th,td{padding:8px;font-size:15px}.changes button span{display:block;font-size:12px}.changes{grid-template-columns:repeat(3,minmax(0,1fr))}.table-x{font-size:14px}.pagefoot{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}} @media print{.mast,.section-nav,.actions,.pagefoot,.skip{display:none}.wrap{padding:0}.card,.panel{break-inside:avoid}.chart svg{max-height:360px}}
+ 
+.mast{background:#152341;border-color:#152341}.mast .brand,.mast nav a{color:#f8f7fc}.mast nav a[aria-current]{box-shadow:inset 0 -3px #ff9d7b;color:white}.mast .mark{border-color:#ff9d7b}.mast .mark:after{border-color:white}
+.hero2{grid-template-columns:.94fr 1.06fr;gap:50px}.hero2 h1{font-family:var(--sans);font-weight:900;letter-spacing:-.065em;line-height:1.16}.season-title{color:#ac422a}.seasonboard{padding:23px 26px 15px;background:#1a2948;color:white;border-radius:14px;box-shadow:6px 6px 0 #dfdce0}.seasonboard h2{font:750 23px/1.4 var(--sans);color:white;margin:0 0 12px}.season-controls{display:flex;flex-wrap:wrap;gap:10px}.season-controls label{color:#d1d8e7;font-size:13px;display:flex;align-items:center;gap:6px}.season-controls select{font:600 14px var(--sans);min-height:36px;border:1px solid #7480a0;border-radius:5px;background:#253759;color:white;padding:3px 6px}.chartmeta,.boardnote{font-size:13px;color:#dbe0ed;margin:10px 0 5px}.boardnote{border-top:1px solid #51617e;padding-top:8px}.season-row{display:grid;grid-template-columns:4ch minmax(0,1fr) 6ch;align-items:center;gap:12px;font:14px/1.65 var(--mono);font-variant-numeric:tabular-nums}.season-row strong{text-align:right}.bar-track{border-left:1px solid #a8b4cf;background:#2c3c59}.bar-track i{display:block;background:#f79b79;height:8px}.story{border-top-color:#364c7d}.story .go{color:#263e7a}
+@media(max-width:690px){.hero2{grid-template-columns:1fr;gap:20px}.seasonboard{padding:17px 16px 11px}.seasonboard h2{font-size:20px}.season-controls{gap:6px}.season-controls label{display:grid;gap:1px}.season-row{gap:9px}}
+
+#answers{max-width:900px;margin:auto}#answers>p{max-width:49em}.ansblock{padding:1.4rem 0;border-top:1px solid var(--line)}.ansblock h3,#answers aside h3{font-size:clamp(1.15rem,2vw,1.45rem);margin:0 0 .55rem;color:var(--ink)}.ansblock p{margin:.55rem 0 .85rem}.ans-select{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;font-weight:700}.ans-select select,.ans-select input{max-width:100%;padding:.4rem;font:inherit}.ans-table{width:100%;min-width:0;border-collapse:collapse;font-variant-numeric:tabular-nums;line-height:1.5}.ans-table caption{text-align:left;font-size:.85rem;color:var(--muted);padding:.65rem 0}.ans-table th,.ans-table td{padding:.45rem .55rem;text-align:right;white-space:normal;border-bottom:1px solid var(--line)}.ans-table tr>:first-child{text-align:left}.ans-table thead,.ans-table tfoot{background:var(--tint)}.ans-scroll{overflow:auto}.ans-scroll table{min-width:580px}.ans-figure{margin:1rem 0;background:var(--card);border:1px solid var(--line);padding:1rem;border-radius:8px}.ans-figure figcaption{font-weight:700}.ans-figure small{color:var(--muted);font-weight:400}.ans-bars{list-style:none;padding:0;margin:.6rem 0}.ans-bars li{display:grid;grid-template-columns:3.2em 1fr 3em;align-items:center;gap:.5rem;margin:.25rem 0;font-variant-numeric:tabular-nums}.ans-bars i{background:var(--tint)}.ans-bars b{display:block;height:.55rem;background:var(--accent);border-radius:0 3px 3px 0}.ans-bars strong{text-align:right}.ansblock details{margin:.7rem 0}.ansblock summary{padding:.55rem;color:var(--ink);font-weight:700}#ans-file{font-size:.9em}#answers code{overflow-wrap:anywhere}
+</style></head><body><a class="skip" href="#main-content">跳至內容</a><header class="mast"><div class="wrap"><a class="brand" href="#home"><i class="mark" aria-hidden="true"></i><span><em>MLB</em> 傷兵觀察</span></a><nav aria-label="主要導覽"><a href="#home">總覽</a><a href="#answers">看解答</a><a href="#basics">懂規則</a><a href="#f1">看趨勢</a><a href="#teams">比球隊</a><a href="#method">查資料</a></nav></div></header><main class="wrap" id="main-content" tabindex="-1"><nav class="section-nav" aria-label="本區章節"></nav><section id="home" class="home" aria-label="研究總覽"><div class="hero2"><div><p class="meta">運動情報研究　／　2016–2026</p><h1>MLB 傷兵名單<br><span class="season-title">球季觀察</span></h1><p class="introcopy">從 2016 到 2026，看大聯盟 30 隊每一季有多少次傷兵登錄，再比較投手與其他位置的缺陣時間。</p><div class="actions"><a class="btn primary" href="#answers">看主要問題與解答 <span aria-hidden="true">→</span></a><a class="btn" href="#basics">先懂傷兵規則</a><a class="btn" href="#f1">直接看趨勢圖</a></div></div><div class="seasonboard"><h2>各球季傷兵登錄分布</h2><div class="season-controls"><label>統計方式<select id="season-scope"><option value="all">全聯盟合計</option><option value="team">每隊平均</option></select></label><label>登錄類別<select id="season-kind"><option value="stints">新傷兵期</option><option value="il60">長期名單</option></select></label></div><p class="chartmeta" id="season-unit" aria-live="polite"></p><div id="annual-rows"></div><p class="boardnote">2020 年每隊預定 60 場，其他球季通常為 162 場。</p></div></div><div class="route-box"><p><b>8,581 次傷兵期</b>　同一位球員再次登錄，可能貢獻多次紀錄。</p><a class="small-link" href="#method">數字怎麼算 →</a></div><div class="stories"><h2>從四個問題看結果</h2><div class="story-grid">
+<a class="story" href="#f1"><small>投手的缺陣時間</small><strong>+45%</strong><p>比較兩個時期，每隊每天的投手傷兵人數差多少？</p><span class="go">看逐季趨勢 →</span></a>
+<a class="story" href="#f2"><small>長期名單</small><strong>60 天</strong><p>哪些傷兵期進了長期名單？短球季的門檻有何不同？</p><span class="go">看長期登錄 →</span></a>
+<a class="story" href="#f3"><small>投手的手肘與前臂</small><strong>1.65 倍</strong><p>後期每季平均有多少次登錄提到這兩個部位？</p><span class="go">看部位差異 →</span></a>
+<a class="story" href="#f4"><small>傷兵登錄時間</small><strong>91.4 次</strong><p>排除 2020 年後，投手在 1–3 月每季平均登錄幾次？</p><span class="go">看月份分布 →</span></a></div></div></section>
+
+<section id="answers" aria-labelledby="answer-title">
+<p class="eyebrow">專題第 10 題　／　給運動防護員</p>
+<h2 id="answer-title">主要問題與解答</h2>
+<p class="lead">近十年 MLB 進入傷兵名單的次數與天數，依守備位置、月份怎麼分布？</p>
+<p>本專題收錄 2016–2026 共 11 個球季。球員一次進入傷兵名單算一個「傷兵期」，同一段期間轉到長期名單仍只算一次。兩位球員各缺陣一天，合計就是兩個「傷兵人日」。</p>
+<div class="ansblock"><h3>哪個位置登錄最多？誰累積的缺陣天數最多？</h3>
+<p><strong>兩項都是投手。</strong>11 季合計 8,581 次登錄，其中投手有 4,916 次（57.3%）。所有位置累積 408,149 個季內傷兵人日，投手占了 277,263 人日（67.9%）。以人次或人日排序，其次都是內野手、外野手。</p>
+<label class="ans-select">查看位置分布<select id="ans-year"><option value="all">全部 11 季合計</option><option>2016</option><option>2017</option><option>2018</option><option>2019</option><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option><option>2026</option></select></label>
+<table class="ans-table"><caption id="ans-pos-caption">全聯盟 · 全部 11 季合計</caption><thead><tr><th scope="col">登錄位置</th><th scope="col">次數</th><th scope="col">傷兵人日</th></tr></thead><tbody id="ans-pos"><tr><th scope="row">投手</th><td>4,916</td><td>277,263</td></tr><tr><th scope="row">內野手</th><td>1,677</td><td>59,080</td></tr><tr><th scope="row">外野手</th><td>1,411</td><td>51,350</td></tr><tr><th scope="row">捕手</th><td>520</td><td>18,221</td></tr><tr><th scope="row">指定打擊</th><td>56</td><td>2,220</td></tr><tr><th scope="row">投打二刀流</th><td>1</td><td>15</td></tr></tbody><tfoot><tr><th scope="row">全部位置</th><td id="ans-count">8,581</td><td id="ans-days">408,149</td></tr></tfoot></table>
+<p class="cap">這些數字適合估計球隊要照顧多少傷兵。若要回答單一球員在哪個位置「最容易受傷」，還需要各位置實際出賽人數或暴露時間。</p>
+<div class="sources"><a href="https://github.com/aafe9222-maker/mlb-il-trend/blob/main/outputs/season_by_position.csv">位置與球季資料表</a> · <a href="#basics">認識棒球位置與傷兵名單</a></div></div>
+<div class="ansblock"><h3>哪些月份較常開始一段傷兵期？</h3>
+<p>排除賽程縮短的 2020 年後，單看 4–9 月這六個可直接比較的月份，<strong>投手在 8 月最多</strong>（每季平均 68.9 次），<strong>其他位置合計在 5 月最多</strong>（62.0 次）。1–3 月投手合計 91.4 次，這一列涵蓋三個月。</p>
+<details class="fold"><summary>查看月份登錄次數表</summary><table class="ans-table"><caption>10 季平均 · 每季開始的傷兵期（次）</caption><thead><tr><th scope="col">開始月份</th><th scope="col">投手</th><th scope="col">其他位置</th></tr></thead><tbody><tr><th scope="row">1–3 月（合計）</th><td>91.4</td><td>34.2</td></tr><tr><th scope="row">4 月</th><td>66.1</td><td>57.2</td></tr><tr><th scope="row">5 月</th><td>65.4</td><td>62.0</td></tr><tr><th scope="row">6 月</th><td>64.2</td><td>49.9</td></tr><tr><th scope="row">7 月</th><td>58.4</td><td>51.5</td></tr><tr><th scope="row">8 月</th><td>68.9</td><td>55.3</td></tr><tr><th scope="row">9 月</th><td>44.3</td><td>34.0</td></tr><tr><th scope="row">10–12 月（合計）</th><td>2.9</td><td>1.8</td></tr></tbody></table></details>
+<div class="sources"><a href="#f4">看月份分布圖</a> · <a href="https://github.com/aafe9222-maker/mlb-il-trend/blob/main/outputs/month_distribution.csv">月份資料表</a></div></div>
+<div class="ansblock"><h3>哪個月份累積最多傷兵天數？</h3>
+<p>公開資料表只列出傷兵期在哪個月開始，因此還無法判定哪個月的傷兵人日最多。例如，球員 5 月 30 日登錄、6 月 3 日啟用，5 月會新增一次登錄，但缺陣天數分別計入 5 月兩天、6 月兩天。</p>
+<details class="fold"><summary>用專案明細計算每月傷兵人日</summary>
+<p>選取專案資料夾裡的 <code>data/interim/il_stints.csv</code>。網頁會在你的裝置上依實際日期分攤天數，核對各季、各位置總數後顯示結果。</p>
+<label class="ans-select">傷兵期明細（CSV）<input type="file" id="ans-file" accept=".csv,text/csv"></label><p id="ans-status" role="status"></p>
+<div id="ans-month-result" hidden><label class="ans-select">查看傷兵人日<select id="ans-month-year"><option value="all">全部 11 季合計</option><option>2016</option><option>2017</option><option>2018</option><option>2019</option><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option><option>2026</option></select></label><p id="ans-peak"></p><div class="ans-scroll" tabindex="0" aria-label="月別傷兵人日表，可水平捲動"><table class="ans-table"><caption id="ans-days-caption">各月季內傷兵人日</caption><thead><tr><th scope="col">月份</th><th scope="col">投手</th><th scope="col">內野手</th><th scope="col">外野手</th><th scope="col">捕手</th><th scope="col">指定打擊</th><th scope="col">投打二刀流</th><th scope="col">合計</th></tr></thead><tbody id="ans-days-table"></tbody></table></div><button type="button" class="btn" id="ans-download">下載各季月份彙總 CSV</button></div></details></div>
+<div class="ansblock"><p class="eyebrow">子問題</p><h3>投手的傷兵次數是否有上升趨勢？</h3>
+<p><strong>排除 2020、2021 這兩個特殊球季後，有上升趨勢；近五季則看不出持續增加。</strong>主分析估計，全聯盟每過一季平均多 16.4 次投手登錄。若把 11 季都納入，趨勢的不確定範圍涵蓋零。2021 年達 678 次，是資料中的最高點；2022 年有 552 次，2026 年為 484 次。</p>
+<figure class="ans-figure"><figcaption>投手每季新傷兵期 <small>全聯盟合計 · 次</small></figcaption><ol class="ans-bars"><li><span>2016</span><i aria-hidden="true"><b style="width:41.57%"></b></i><strong>291</strong></li><li><span>2017</span><i aria-hidden="true"><b style="width:53.00%"></b></i><strong>371</strong></li><li><span>2018</span><i aria-hidden="true"><b style="width:60.57%"></b></i><strong>424</strong></li><li><span>2019</span><i aria-hidden="true"><b style="width:55.57%"></b></i><strong>389</strong></li><li><span>2020</span><i aria-hidden="true"><b style="width:42.86%"></b></i><strong>300</strong></li><li><span>2021</span><i aria-hidden="true"><b style="width:96.86%"></b></i><strong>678</strong></li><li><span>2022</span><i aria-hidden="true"><b style="width:78.86%"></b></i><strong>552</strong></li><li><span>2023</span><i aria-hidden="true"><b style="width:71.00%"></b></i><strong>497</strong></li><li><span>2024</span><i aria-hidden="true"><b style="width:68.29%"></b></i><strong>478</strong></li><li><span>2025</span><i aria-hidden="true"><b style="width:64.57%"></b></i><strong>452</strong></li><li><span>2026</span><i aria-hidden="true"><b style="width:69.14%"></b></i><strong>484</strong></li></ol></figure>
+<details class="fold"><summary>比較三種選取球季的方式</summary><p>以球季年份做線性迴歸。下表估計全聯盟投手每過一年，當季登錄次數平均改變多少。95% 信賴區間若同時涵蓋正值與負值，資料對變化方向仍有不確定性。</p>
+<table class="ans-table"><caption>投手登錄趨勢 · 次／年</caption><thead><tr><th scope="col">納入球季</th><th scope="col">平均變化</th><th scope="col">95% 信賴區間</th></tr></thead><tbody><tr><th scope="row">排除 2020、2021（9 季）</th><td>+16.4</td><td>+4.3 至 +28.5</td></tr><tr><th scope="row">全部 11 季</th><td>+17.4</td><td>−4.3 至 +39.2</td></tr><tr><th scope="row">2022–2026（5 季）</th><td>−18.1</td><td>−45.4 至 +9.2</td></tr></tbody></table></details>
+<div class="sources"><a href="#rules">為什麼分開看不同球季？</a> · <a href="https://github.com/aafe9222-maker/mlb-il-trend/blob/main/outputs/season_summary.csv">逐季次數資料表</a></div></div>
+<aside class="intro"><h3>給運動防護員的解讀</h3><p>若球隊要先決定把復健追蹤人力放在哪個位置，可以優先檢視投手：他們占全部登錄約六成，卻占傷兵人日近七成。若要安排每月復健人力，還要把上個月已登錄、這個月仍缺陣的球員算進來。</p><a href="#limits">查看資料限制與查證紀錄</a></aside>
+</section>
+
+<section id="basics" data-basics>
+  <p class="eyebrow">背景　先認識大聯盟</p>
+  <h2>第一次看傷兵名單</h2>
+  <p class="lead">先認識球隊怎麼登錄球員，再看同一個人在圖表上如何被計算。</p><div class="intro"><h3>球員為什麼會進 IL？</h3><p>MLB 是美國職棒大聯盟（Major League Baseball）。在大聯盟的球員異動紀錄裡，IL 是 Injured List，也就是傷兵名單。當球員因傷病暫時無法出賽，球隊可以登錄他，空出當期出賽名額給另一位球員。<b>登錄</b>是進名單，<b>啟用</b>是離開名單。</p><p>例行賽是季後賽前的主要賽程，通常每隊預定打 162 場。現行一般的<b>26 人名單</b>是大聯盟可出賽陣容，<b>40 人名單</b>還包括部分小聯盟與短期傷兵名單上的球員。</p><div class="sources">MLB 官方說明　<a href="https://www.mlb.com/glossary/transactions/26-man-roster">26 人名單</a> · <a href="https://www.mlb.com/glossary/transactions/40-man-roster">40 人名單</a></div></div><div class="panel"><h3>名單上的 7、10、15、60 天代表什麼？</h3><p>數字是最短停留時間。期滿後，球隊還要辦理啟用，球員才會回到可出賽名單。</p><div class="rule-grid"><article><strong>7 <small>天</small></strong><h4>出現腦震盪症狀</h4><p>專用的短期名單，讓球員接受觀察與評估。</p></article><article><strong>10 <small>天</small></strong><h4>一般野手</h4><p>現行一般傷病的短期名單。球員仍占 40 人名單的一席。</p></article><article><strong>15 <small>天</small></strong><h4>投手與二刀流</h4><p>2022 年 5 月 2 日起恢復適用。二刀流指兼具投球與打擊角色、符合聯盟認定的球員。</p></article><article><strong>60 <small>天</small></strong><h4>所有位置</h4><p>暫時空出 40 人名單的一席。轉進這張名單，也可能與球隊需要名額有關。</p></article></div><div class="sources">MLB 官方說明　<a href="https://www.mlb.com/glossary/injuries/7-day-injured-list">7 天名單</a> · <a href="https://www.mlb.com/glossary/injuries/10-day-injured-list">10 天名單</a> · <a href="https://www.mlb.com/glossary/injuries/15-day-injured-list">15 天名單</a> · <a href="https://www.mlb.com/glossary/injuries/60-day-injured-list">60 天名單</a></div></div><div class="panel"><h3>同一位投手進名單兩次，要算幾人？</h3><p>假設一名投手進了 15 天名單，復健途中轉到 60 天名單，再回到球隊。這段期間算 <b>1 人、1 次傷兵期</b>。若他啟用後，同一季又在同隊登錄一次，就變成 <b>1 人、2 次傷兵期</b>。天數則按這兩段與例行賽重疊的日數加總。</p></div><details class="fold"><summary>投手、捕手、內野手和外野手各做什麼？</summary><div class="panel"><dl class="vocab"><dt>投手（P）</dt><dd>站在投手丘，把球投向本壘的捕手。</dd><dt>捕手（C）</dt><dd>蹲在本壘後方接球，與投手合作配球。</dd><dt>內野手（IF）</dt><dd>在一壘、二壘、三壘或游擊區域防守。</dd><dt>外野手（OF）</dt><dd>守在距離本壘較遠的左、中、右外野。</dd><dt>非投手合計</dt><dd>本研究把主要位置標為 P 的球員歸入投手。其餘位置合計包含捕手、內外野手、指定打擊（DH，專責打擊）與二刀流（TWP）。因此圖上的合計可能大於捕手、內野手與外野手的加總。</dd></dl></div></details><div class="panel">
+    <h3>每一年的規定和傷兵數字（點年份）</h3>
+    <div class="years" data-years></div>
+    <div class="yearinfo" data-yearinfo></div>
+    <p class="cap">每季人數在各隊內去重，同季若球員先後在兩支球隊登錄，兩隊會分別計入。</p>
+  </div>
+<details class="fold"><summary>查看美聯、國聯的 30 支球隊</summary><div class="panel">
+    <h3>依分區找球隊</h3>
+    <div class="divs" data-divs></div>
+    <p class="cap">美聯和國聯各 15 隊。兩個聯盟各分東、中、西三區，每區 5 隊。隊名使用 2026 年版本，選一隊可查看歷年數字。</p>
+  </div>
+
+  </details></section>
+
+
+<section id="rules" data-rules-sec>
+  <p class="eyebrow">背景　制度改變</p>
+  <h2>規則改變後，跨年數字怎麼比？</h2>
+  <p class="lead">選一個年份，看看球隊當時可以怎麼用名單，以及這會如何影響圖表。</p><div class="panel">
+    <h3>點一個改變，看說明</h3>
+    <div class="changes" data-changes></div>
+    <div class="change card" data-change></div>
+  </div>
+
+  <div class="panel">
+    <h3>資料裡看得到制度改變嗎？</h3>
+    <div class="controls">
+      <label>看誰 <select data-rwho><option value="P">投手</option><option value="nonP">非投手合計</option></select></label>
+      <label>呈現 <select data-rview><option value="count">傷兵期次數（依名單種類）</option><option value="pct">名單種類的比例（%）</option><option value="median">每次待幾天（中位數）</option></select></label>
+    </div>
+    <div class="chart" data-rchart aria-label="互動統計圖"></div>
+    <p class="cap" data-rcap></p>
+  </div>
+
+  <div class="panel calc">
+    <h3>2022 年投手改回 15 天，會不會是規則讓數字變多？</h3>
+    <p class="hint">以下試算固定球隊的登錄行為，只改最低停留時間。它估計的是這個假設下的天數差，無法涵蓋球隊改變登錄決策的效果。</p>
+    <div data-mout></div>
+  </div>
+
+  <div class="stats"><div class="card"><div class="big">人數</div><p>每隊每天平均幾人在名單上，反映球隊承擔多少缺陣時間。</p></div><div class="card"><div class="big">次數</div><p>每段新傷兵期算一次。最低停留天數可能改變球隊登錄短傷的意願。</p></div><div class="card"><div class="big">長期名單</div><p>依登錄類別計數，兼受名冊安排影響。2020 年的最低門檻另有調整。</p></div></div></section>
+
+
+<section id="f1">
+  <p class="eyebrow">發現 1　投手的負擔</p>
+  <h2>投手在傷兵名單上累積了多少時間？</h2>
+  <p class="lead">2017–2019 年，每隊每天平均有 3.78 名投手在傷兵名單上。2022–2026 年升至 5.47 名，等於一支球隊每天平均多約 1.69 名投手缺陣。</p><div class="panel" data-trend='{"metric":"il_days","groups":["P","nonP"]}'>
+    <div class="controls">
+      <label>指標 <select data-metric><option value="il_days">每隊每天傷兵人數（天數）</option><option value="il60">長期名單：每隊每季平均次數</option><option value="stints">新傷兵期：每隊每季平均次數</option></select></label>
+      <span class="chips"><label class="chip"><input type="checkbox" data-group="P"><span>投手</span></label><label class="chip"><input type="checkbox" data-group="nonP"><span>非投手合計</span></label><label class="chip"><input type="checkbox" data-group="C"><span>捕手</span></label><label class="chip"><input type="checkbox" data-group="IF"><span>內野手</span></label><label class="chip"><input type="checkbox" data-group="OF"><span>外野手</span></label></span>
+      <label class="chip"><input type="checkbox" data-rules checked><span>標出制度改變</span></label>
+    </div>
+    <div class="chart" aria-label="互動統計圖"></div>
+    <p class="hint">點圖或移動滑鼠可看當年的數字，也可以展開數值表逐年比較。</p>
+    <p class="warn" data-note></p>
+    <p class="cap">一季所有傷兵天數 ÷（30 隊 × 例行賽天數）；2016–2026 年例行賽；傷兵期 8,581 次。可以切換指標、加入捕手／內野／外野分開看。</p>
+  </div>
+  <div class="stats"><div class="card"><div class="big">3.78 → 5.47 人</div><p>投手。兩個時期逐季平均，相差約 45%。</p></div><div class="card"><div class="big">2.11 → 2.29 人</div><p>非投手。同期約增加 9%。</p></div><div class="card"><div class="big">+0.08 人</div><p>固定登錄行為，只把短期投手個案延長的情境試算。<a href="#rules">查看假設</a></p></div></div><details class="fold"><summary>進一步看：2020 年的短球季與缺漏紀錄</summary><div class="panel why" data-why>
+    <h3>2020 年的變化與哪些紀錄同時出現？</h3>
+    <div class="controls">
+      <label>指標 <select data-wmetric><option value="stints">新傷兵期：每隊每季平均次數</option><option value="il60">長期名單：每隊每季平均次數</option><option value="il_days">每隊每天傷兵人數（天數）</option></select></label>
+      <label class="chip"><input type="checkbox" data-wdrop checked><span>對照：拿掉沒寫原因的傷兵期</span></label>
+    </div>
+    <div class="chart" data-wchart aria-label="互動統計圖"></div>
+    <p class="cap">陰影是 2020–2022 年。切換次數、長期名單與平均每天人數，可看到同一段時間在不同指標下的走勢。</p>
+    <div class="stats" data-wwhy></div>
+    <p class="wsum" data-wsum></p>
+  </div>
+  </details><aside class="term"><b>怎麼讀「每隊每天」？</b> 將一季的傷兵人日除以 30 隊，再除以例行賽日曆天數（含休兵日）。例如兩人各缺陣 5 天，合計就是 10 個傷兵人日。</aside><h3 class="minor">投手負擔的年趨勢</h3><div class="two trend">
+    <div class="card"><div class="k">2016–2026 年，排除 2020、2021</div><div class="n">+0.25 <small>人，平均每年的變化</small></div>
+      <p>95% 信賴區間為 +0.183 至 +0.315 人／年，支持期間內有上升趨勢。</p></div>
+    <div class="card"><div class="k">只看 2022 年之後</div><div class="n plain">+0.06 <small>人，平均每年的變化</small></div>
+      <p>95% 信賴區間為 −0.107 至 +0.230 人／年，五季的變化方向仍不確定。</p></div>
+  </div>
+  <details class="fold"><summary>進一步看：自選年份、位置與趨勢指標</summary><div class="panel calc" data-calc>
+    <h3>哪些球季納入趨勢？</h3>
+    <div class="controls">
+      <span class="presets"><button type="button" data-preset="main">主分析（排除 2020–21）</button><button type="button" data-preset="late">只看 2022 年之後</button><button type="button" data-preset="all">全部球季</button></span>
+    </div>
+    <div class="controls">
+      <label>指標 <select data-cmetric><option value="il_days">每隊每天傷兵人數</option><option value="il60">長期名單：每隊每季平均次數</option><option value="stints">新傷兵期：每隊每季平均次數</option></select></label>
+      <label>位置 <select data-cgroup><option value="P">投手</option><option value="nonP">非投手合計</option><option value="C">捕手</option><option value="IF">內野手</option><option value="OF">外野手</option></select></label>
+      <label>從 <select data-from></select></label><label>到 <select data-to></select></label>
+      <label class="chip"><input type="checkbox" data-ex="2020"><span>排除 2020（60 場短球季）</span></label>
+      <label class="chip"><input type="checkbox" data-ex="2021"><span>排除 2021（防疫規定）</span></label>
+    </div>
+    <div class="calc-grid"><div class="chart" aria-label="互動統計圖"></div><div class="card trend" data-result></div></div>
+    <p class="cap">虛線是算出來的趨勢線。算法和報告相同：逐年線性迴歸，附 95% 信賴區間。</p>
+  </div>
+  </details></section>
+
+
+<section id="f2">
+  <p class="eyebrow">研究發現　／　長期名單</p>
+  <h2>投手進入長期傷兵名單的次數變了嗎？</h2>
+  <p class="lead">排除 2020、2021 後，長期名單的投手傷兵期呈上升趨勢。只看 2022–2026 年，五季資料不足以判定持續上升或下降。</p><div class="panel" data-trend='{"metric":"il60","groups":["P","nonP"]}'>
+    <div class="controls">
+      <label>指標 <select data-metric><option value="il_days">每隊每天傷兵人數（天數）</option><option value="il60">長期名單：每隊每季平均次數</option><option value="stints">新傷兵期：每隊每季平均次數</option></select></label>
+      <span class="chips"><label class="chip"><input type="checkbox" data-group="P"><span>投手</span></label><label class="chip"><input type="checkbox" data-group="nonP"><span>非投手合計</span></label><label class="chip"><input type="checkbox" data-group="C"><span>捕手</span></label><label class="chip"><input type="checkbox" data-group="IF"><span>內野手</span></label><label class="chip"><input type="checkbox" data-group="OF"><span>外野手</span></label></span>
+      <label class="chip"><input type="checkbox" data-rules checked><span>標出制度改變</span></label>
+    </div>
+    <div class="chart" aria-label="互動統計圖"></div>
+    <p class="hint">點圖或移動滑鼠可看當年的數字，也可以展開數值表逐年比較。</p>
+    <p class="warn" data-note></p>
+    <p class="cap">每隊每季平均進入長期名單的次數。全期 2,552 段傷兵期曾進長期名單。2020 年改用 45 天門檻。</p>
+  </div>
+  <div class="stats"><div class="card"><div class="big">113–150 次</div><p>2016–2019 年，全聯盟投手每季曾進長期名單的傷兵期數。</p></div><div class="card"><div class="big">185–208 次</div><p>2021–2026 年，同一指標的每季範圍。</p></div><div class="card"><div class="big">45 天</div><p>2020 年長期名單的特殊門檻，資料仍標為 60-day。</p></div></div><aside class="term"><b>怎麼讀這張圖？</b> 直接進入或後來轉入長期名單，都算進同一傷兵期。例如 2026 年投手共 205 次，除以 30 隊，平均每隊該季 6.83 次。2020 年賽程較短，比較時要考慮累計時間。名單分類只提供傷病嚴重程度的間接線索。</aside><aside class="term"><b>投手長期名單的年趨勢</b> 以各季投手長期名單次數除以 30 隊做迴歸。排除 2020、2021 年，每過一季，每隊平均增加 0.336 次（95% 信賴區間 0.256 至 0.416）。只看 2022–2026 年，估計每季變化 +0.103 次（−0.189 至 +0.396）。</aside></section>
+
+
+<section id="f3">
+  <p class="eyebrow">發現 3　受傷部位</p>
+  <h2>哪些投手傷兵紀錄提到手肘或前臂？</h2>
+  <p class="lead">2016–2019 年每季平均 93 次，2023–2026 年每季平均 153 次，相差 60 次，約增加 65%。分類依球隊公告用字，反映有記錄的部位。</p><div class="panel" data-body>
+    <div class="controls"><span class="chips" data-cats></span></div>
+    <div class="chart" aria-label="互動統計圖"></div>
+    <p class="cap">每季登錄次數，依公告關鍵字歸類。陰影為 2020、2021 年，部位缺漏較多。</p>
+  </div>
+  <div class="stats"><div class="card"><div class="big">93 → 153 次</div><p>手肘或前臂，每季平均約為前期的 1.65 倍。</p></div><div class="card"><div class="big">71–97 → 90–121 次</div><p>肩部相關登錄，兩時期的每季範圍。</p></div><div class="card"><div class="big">2020–2021</div><p>較多紀錄缺少部位，這兩季不納入上述時期比較。</p></div></div><aside class="term"><b>如何分部位？</b> 程式從登錄文字找 elbow（手肘）、forearm（前臂）等關鍵字。若未註明部位，就保留為「未註明」。</aside></section>
+
+
+<section id="f4">
+  <p class="eyebrow">發現 4　發生時間</p>
+  <h2>投手傷兵期集中在哪段時間登錄？</h2>
+  <p class="lead">排除 2020 短球季後，全聯盟每季平均有 91.4 次投手傷兵期始於 1–3 月。這是三個月的合計，包含部分年份在 3 月開季後的登錄。</p><div class="panel" data-month>
+    <div class="controls">
+      <label>看誰 <select data-who><option value="both">投手和非投手</option><option value="P">只看投手</option><option value="nonP">非投手合計</option></select></label>
+      <label>單位 <select data-unit><option value="count">每季平均次數</option><option value="pct">占全年的比例（%）</option></select></label>
+    </div>
+    <div class="chart" aria-label="互動統計圖"></div>
+    <p class="cap">依傷兵期開始月份計數，取 10 季平均（排除 2020 年），全聯盟共 8,075 次。首組為 1–3 月合計，末組將 10 月及以後合併。比例模式各以該位置組總數為分母。</p>
+  </div>
+  <div class="stats"><div class="card"><div class="big">91.4 次</div><p>1–3 月合計，每季投手平均登錄次數。</p></div><div class="card"><div class="big">68.9 次</div><p>在各自獨立計算的 4–9 月中，8 月的投手平均次數最多。</p></div><div class="card"><div class="big">74.5 次</div><p>換成各年「聯盟開季日當天及以前」計算，排除 2020 年，每季平均為 74.5 次。</p></div></div><aside class="term"><b>登錄日和受傷日有何差別？</b> 圖表採傷兵期開始日，可能是回溯登錄日。1–3 月涵蓋的時間比單一月份長。若要比較每月發生率，還需要各月出賽或暴露時間。</aside></section>
+
+
+<section id="teams" data-teams>
+  <p class="eyebrow">球隊資料</p>
+  <h2>比較球隊的傷兵負擔</h2>
+  <p class="lead">先選球季和指標，再選兩隊或對照聯盟平均。單一球員在同一隊同一季多次登錄時，「人數」只算一次，「次數」則逐次累加。</p><div class="panel">
+    <h3>選一隊，看 11 季的變化</h3>
+    <div class="controls">
+      <label>球季 <select data-tseason></select></label>
+      <label>指標 <select data-tmetric><option value="players">登錄球員人數</option><option value="stints">傷兵期次數</option><option value="days">傷兵總天數</option><option value="perday">每天平均傷兵人數</option><option value="il60">長期名單（次）</option></select></label>
+      <label>位置 <select data-tgroup><option value="all">全部</option><option value="P">投手</option><option value="nonP">非投手合計</option></select></label>
+      </div>
+    <div class="controls">
+      <label>球隊 <select data-team-a></select></label>
+      <label>和誰比 <select data-team-b></select></label>
+    </div>
+    <div class="stats four tcard" data-tcard></div>
+    <div class="chart" data-tline aria-label="互動統計圖"></div>
+  </div>
+
+  <div class="panel">
+    <h3>同一球季，各隊各有多少？</h3><div class="controls"><label>範圍 <select data-tscope><option value="all">全部 30 隊</option><option value="美聯">美聯</option><option value="國聯">國聯</option><option value="美聯東區">美聯東區</option><option value="美聯中區">美聯中區</option><option value="美聯西區">美聯西區</option><option value="國聯東區">國聯東區</option><option value="國聯中區">國聯中區</option><option value="國聯西區">國聯西區</option></select></label>
+      <label>排序 <select data-tsort><option value="desc">多 → 少</option><option value="asc">少 → 多</option><option value="div">依分區</option></select></label>
+    </div><div class="chart" data-tbars aria-label="互動統計圖"></div>
+    <div class="legend"><span><i style="background:#b54a32"></i>美聯</span><span><i style="background:#4e69a2"></i>國聯</span><span><i style="background:#1f2a45"></i>選中的球隊</span><span>虛線：30 隊平均</span></div>
+    <p class="hint">點選球隊長條，可回到該隊的逐季比較。範圍與排序只套用到這張圖。</p>
+    <p class="warn" data-tnote></p>
+  </div>
+
+  <details class="fold"><summary>展開 30 隊 × 11 季的熱度表</summary><div class="panel">
+    <h3>11 季一張表：哪些球隊年年傷兵多？</h3>
+    <p class="hint">每格是所選位置的每天平均傷兵人數，除以當年 30 隊平均，再乘 100。100 代表等於平均。右欄為 11 季指數的平均。點選格子或使用上方選單，可查看一隊一季。</p>
+    <div class="heatwrap" data-theat tabindex="0" aria-label="各隊逐年表格，可左右捲動"></div>
+  </div>
+
+  </details><aside class="term"><b>各隊怎麼算？</b> 傷兵期與天數歸在最初登錄的球隊。跨隊球員可能在兩隊的人數中各出現一次。陣容、名單運用與球季長度都會影響比較。</aside></section>
+
+
+<section id="conclusion">
+  <p class="eyebrow">結論</p>
+  <h2>11 個球季的四個觀察</h2>
+  <p class="lead">點選數字下方的連結，可以查看對應的原始圖表與計算口徑。</p><div class="grid4 findings"><a class="card" href="#f1"><div class="big">67.9%</div><div><h3>投手占全部傷兵人日的比例</h3><p>兩個時期每隊每天的投手傷兵人數約增加 45%。</p></div></a><a class="card" href="#f2"><div class="big">+0.336</div><div><h3>投手長期名單的年趨勢</h3><p>每過一季，每隊長期名單平均增加的次數。排除 2020、2021 年。</p></div></a><a class="card" href="#f3"><div class="big">1.65 倍</div><div><h3>手肘或前臂相關登錄</h3><p>全聯盟每季平均從 93 次增加到 153 次。</p></div></a><a class="card" href="#f4"><div class="big">91.4 次</div><div><h3>1–3 月投手登錄</h3><p>合併三個月的每季平均，排除 2020 年。</p></div></a></div></section>
+
+
+<section id="advice">
+  <p class="eyebrow">給防護員的建議</p>
+  <h2>春訓前，防護員可以先看哪些資料？</h2>
+  <p class="lead">這些結果可協助安排監測與人力。各隊還需要自己的出賽、投球和復健資料，才能設定優先順序。</p><ol class="adv">
+    <li class="card"><span class="no">1</span><div><h3>盤點投手手臂的照護需求</h3><p>手肘或前臂的登錄在後期較多，可先檢視相關評估與復健人力。</p></div></li>
+    <li class="card"><span class="no">2</span><div><h3>提早安排開季前後的名單追蹤</h3><p>1–3 月有較多登錄。可結合球隊實際報到日與開季日來安排交接。</p></div></li>
+    <li class="card"><span class="no">3</span><div><h3>跨季追蹤用天數，再看長期名單</h3><p>同時註記每一季的制度與賽程，並以球隊自身的暴露時間解讀。</p></div></li>
+  </ol>
+</section>
+
+
+<section id="limits">
+  <p class="eyebrow">本分析不能回答什麼</p>
+  <h2>哪些結論需要保留？</h2>
+  <p class="lead">即使知道一支球隊有幾個人上名單，也需要知道有多少人上場、上了多久，才能估計個人的受傷風險。</p><div class="lims">
+    <div class="card"><span class="no">1</span><h3>部分結束日靠推估</h3><p>拿掉無法驗證的個案，排除的是 18.8% 傷兵人日。拿掉所有推估個案，排除的是 25.2% 傷兵人日。兩者的投手占比仍約 67%。</p></div>
+    <div class="card"><span class="no">2</span><h3>球隊公告能觀察的範圍</h3><p>可觀察名單、日期和部分部位。未登錄的傷病、完整診斷與實際受傷時點仍不清楚。</p></div>
+    <div class="card"><span class="no">3</span><h3>原因和風險需要其他資料</h3><p>缺少各位置逐人暴露量、球速和投球數。名冊約半數為投手只能作背景參照。</p></div>
+  </div>
+  <div class="panel" data-sens>
+    <h3>限制 1 自己檢查：把結束日不確定的傷兵期拿掉，結論還在嗎？</h3>
+    <div class="controls">
+      <label class="chip"><input type="radio" name="scen" value="main" checked><span>全部紀錄</span></label>
+      <label class="chip"><input type="radio" name="scen" value="A"><span>排除 18.8% 人日</span></label>
+      <label class="chip"><input type="radio" name="scen" value="B"><span>排除 25.2% 人日</span></label>
+    </div>
+    <div class="chart" aria-label="互動統計圖"></div>
+    <div class="stats four" data-sres></div>
+    <p class="cap">拿掉傷兵期，天數一定變少，所以人數的絕對值會下降；要看的是投手占比、增加方向和趨勢範圍有沒有改變。資料：outputs/sensitivity_end_dates.csv</p>
+  </div>
+</section>
+
+
+<section id="method">
+  <p class="eyebrow">方法與查證</p>
+  <h2>數字怎麼整理出來？</h2>
+  <p class="lead">資料擷取截至 2026 年 11 月 27 日。本頁重整專題已公開的彙總資料，原專案的查證紀錄另列於下。</p><table>
+    <tr><th style="width:24%">步驟</th><th>做法與結果</th></tr>
+    <tr><td>擷取</td><td>MLB Stats API 球員異動，2016-01 至 2026-11 逐月抓 131 次；每次間隔 1 秒、失敗重試、快取、紀錄。去重後 151,626 筆</td></tr>
+    <tr><td>分類</td><td>依完整名單片語（injured 或 disabled）和動詞辨認登錄、啟用、轉名單。兩個分類器在比對範圍內對 17,650 筆事件一致，仍可能共同漏掉寫法不同的事件。</td></tr>
+    <tr><td>串成傷兵期</td><td>同一位球員從進名單到離開算一次，轉 60 天名單不算新的一次。8,581 個傷兵期計入例行賽</td></tr>
+    <tr><td>校正結束日</td><td>以之後的出賽資料校正推定日。在有明確啟用日、且啟用後當季有出賽的 1,304 個驗證個案中，首次出賽平均晚 1.8 天。</td></tr>
+    <tr><td>標準化</td><td>天數除以 30 隊及例行賽日曆天數。主趨勢保留 9 季，排除 2020、2021。標準化後仍需考慮制度差異。</td></tr>
+    <tr><td>查證</td><td>原專案記載自動檢查為 0 項硬性錯誤。10 筆抽查中，3 筆由作者查、7 筆由 AI 查。逐筆紀錄及原始重跑範圍可在專案文件確認。</td></tr>
+  </table>
+  <aside class="term"><b>跨季怎麼算？</b> 每個傷兵期只計入開始當年的例行賽。跨年缺陣在後續球季可能被低估。</aside><p style="font-size:16px;color:var(--muted)">一鍵重跑：<code>python run_all.py</code>。原始資料屬 MLB 版權，不放在這個網站和儲存庫，用程式重新下載。</p>
+</section>
+
+
+<section id="files" class="files">
+  <p class="eyebrow">專案檔案</p>
+  <h2>資料、簡報與專案文件</h2>
+  <p class="lead">研究方法、數值來源與原專案的 AI 使用紀錄可在下方查閱。</p><table>
+    <tr><th style="width:34%">檔案</th><th>內容</th></tr>
+    <tr><td><a href="https://github.com/aafe9222-maker/mlb-il-trend/blob/main/docs/00_PRD.md">PRD 規劃書</a></td><td>目的、輸入、規則、輸出、範圍外、驗收條件（專題做完後依課程格式補寫，檔案開頭有註明）</td></tr>
+    <tr><td><a href="https://github.com/aafe9222-maker/mlb-il-trend/blob/main/CLAUDE.md">專案 CLAUDE.md</a></td><td>給 Claude Code 的專案說明：指令、流程、數字來源、不能做的事</td></tr>
+    <tr><td><a href="https://github.com/aafe9222-maker/mlb-il-trend/blob/main/.claude/skills/mlb-il-check/SKILL.md">Skill：mlb-il-check</a></td><td>重跑分析、核對關鍵數字，數字變了要改哪些地方</td></tr>
+    <tr><td><a href="https://github.com/aafe9222-maker/mlb-il-trend/blob/main/docs/05_%E6%83%85%E5%A0%B1%E5%A0%B1%E5%91%8A.md">情報報告</a></td><td>完整結果、方法與六個限制</td></tr>
+    <tr><td><a href="https://github.com/aafe9222-maker/mlb-il-trend/blob/main/docs/%E5%B0%88%E9%A1%8C%E9%81%8E%E7%A8%8B.md">專題過程</a></td><td>從選題到簡報的時間軸，每一步誰做的、出過什麼錯</td></tr>
+    <tr><td><a href="https://github.com/aafe9222-maker/mlb-il-trend/blob/main/docs/06_AI%E4%BD%BF%E7%94%A8%E7%B4%80%E9%8C%84.md">AI 使用紀錄</a>、<a href="https://github.com/aafe9222-maker/mlb-il-trend/blob/main/docs/07_AI%E6%8F%AD%E9%9C%B2%E6%9B%B8.md">AI 揭露書</a></td><td>每次使用 AI 的提示、產出、檢查與本人複核</td></tr>
+    <tr><td><a href="https://aafe9222-maker.github.io/mlb-il-trend/%E7%B0%A1%E5%A0%B1/MLB%E5%82%B7%E5%85%B5%E5%90%8D%E5%96%AE%E5%8D%81%E5%B9%B4%E8%B6%A8%E5%8B%A2_%E7%B0%A1%E5%A0%B1.pdf">簡報 PDF</a></td><td>9 頁結果版簡報</td></tr>
+    <tr><td><a href="https://github.com/aafe9222-maker/mlb-il-trend">GitHub 儲存庫</a></td><td>全部程式與文件</td></tr>
+  </table>
+<div class="sources">彙總資料　<a href="https://github.com/aafe9222-maker/mlb-il-trend/blob/main/outputs/season_summary.csv">逐季結果 CSV</a> · <a href="https://github.com/aafe9222-maker/mlb-il-trend/blob/main/outputs/key_numbers.json">關鍵數字 JSON</a> · <a href="https://github.com/aafe9222-maker/mlb-il-trend/blob/main/outputs/trend_tests.json">趨勢檢定 JSON</a></div></section>
+
+<div class="pagefoot"><a href="#home">← 回研究總覽</a><a href="#basics">傷兵名單怎麼讀？</a></div></main><footer><div class="wrap"><p>運動情報蒐集與大數據分析實務研究　／　個人專題</p><p>資料來自 MLB Stats API，© MLB Advanced Media, L.P.。資料截點 2026.11.27。原分析及本閱讀版均有 AI 協助。</p></div></footer><script>
+// 由 tools/build_site_data.py 產生，請不要手動修改
+window.SITE_DATA = {"source": "outputs/season_summary.csv、season_by_position.csv、sensitivity_end_dates.csv、month_distribution.csv、pitcher_body_part.csv", "teams": 30, "seasons": [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], "season_days": [183, 183, 187, 194, 67, 186, 182, 187, 195, 195, 187], "all": {"il_days": [30026, 31145, 33646, 34937, 12747, 45494, 42067, 44056, 42577, 44253, 47201], "stints": [533, 676, 720, 708, 506, 1205, 970, 845, 769, 810, 839], "il60": [172, 174, 198, 220, 139, 286, 264, 283, 258, 265, 293]}, "groups": {"P": {"label": "投手", "il_days": [18881, 19271, 22405, 22364, 8648, 30404, 29100, 31101, 31684, 31184, 32221], "stints": [291, 371, 424, 389, 300, 678, 552, 497, 478, 452, 484], "il60": [113, 122, 137, 150, 104, 206, 185, 208, 203, 199, 205]}, "C": {"label": "捕手", "il_days": [1885, 1314, 1587, 1650, 804, 1855, 2399, 1872, 1560, 1495, 1800], "stints": [44, 46, 35, 52, 32, 70, 63, 46, 39, 44, 49], "il60": [13, 2, 6, 7, 6, 9, 12, 13, 5, 8, 11]}, "IF": {"label": "內野手", "il_days": [4059, 5246, 5151, 5568, 1829, 7245, 5896, 6195, 5829, 5751, 6311], "stints": [85, 127, 136, 142, 95, 259, 209, 166, 147, 163, 148], "il60": [21, 24, 30, 30, 14, 43, 37, 36, 32, 28, 34]}, "OF": {"label": "外野手", "il_days": [5043, 4998, 4383, 5085, 1466, 5917, 4662, 4498, 3441, 5739, 6118], "stints": [109, 124, 119, 119, 79, 194, 145, 126, 102, 150, 144], "il60": [24, 24, 24, 32, 15, 28, 30, 23, 18, 29, 39]}}, "sensitivity": {"main": {"P": [3.439162, 3.5102, 3.993761, 3.842612, 4.302488, 5.448746, 5.32967, 5.54385, 5.416068, 5.330598, 5.743494], "nonP": [2.030055, 2.162842, 2.003743, 2.160309, 2.039303, 2.704301, 2.374908, 2.309269, 1.862051, 2.234017, 2.670232]}, "A": {"P": [2.753552, 2.565938, 2.897148, 2.712371, 3.679104, 3.602867, 4.250733, 4.743137, 4.521197, 4.735897, 4.909447], "nonP": [1.736066, 1.657741, 1.691444, 1.738488, 1.839303, 2.111828, 2.071978, 2.075223, 1.591966, 2.043761, 2.330303]}, "B": {"P": [2.717304, 2.414936, 2.816221, 2.702062, 3.617413, 1.969713, 3.579304, 4.709982, 4.51812, 4.679658, 4.83066], "nonP": [1.683607, 1.604007, 1.65205, 1.699828, 1.839303, 0.946595, 1.604396, 2.050446, 1.571624, 2.008205, 2.328877]}}, "month": {"labels": ["3月以前", "4月", "5月", "6月", "7月", "8月", "9月", "10月"], "P": [91.4, 66.1, 65.4, 64.2, 58.4, 68.9, 44.3, 2.9], "nonP": [34.2, 57.2, 62.0, 49.9, 51.5, 55.3, 34.0, 1.8]}, "body": {"其他": [53, 72, 69, 71, 44, 78, 91, 76, 71, 61, 74], "手/手腕/手指": [12, 25, 27, 21, 13, 42, 20, 18, 17, 17, 17], "手肘/前臂": [78, 76, 102, 116, 74, 100, 126, 144, 152, 145, 171], "未註明": [5, 22, 10, 8, 73, 245, 101, 29, 27, 23, 29], "疾病": [0, 3, 5, 2, 0, 0, 3, 4, 7, 4, 5], "肩膀": [71, 77, 97, 86, 56, 102, 99, 110, 121, 106, 90], "背部": [22, 29, 25, 22, 16, 30, 38, 27, 29, 25, 26], "腹斜肌/核心": [19, 20, 25, 13, 10, 19, 26, 23, 14, 19, 17], "腿後肌": [10, 12, 21, 13, 7, 25, 11, 21, 14, 17, 13], "膝/腳踝/腳": [21, 35, 43, 37, 7, 37, 37, 45, 26, 35, 42]}, "team_list": [{"id": 145, "abbr": "CWS", "name": "Chicago White Sox", "zh": "白襪", "league": "美聯", "division": "中區", "all": {"players": [14, 18, 12, 16, 15, 23, 24, 21, 22, 32, 21], "stints": [15, 23, 15, 23, 15, 31, 35, 29, 28, 42, 27], "days": [965, 1288, 770, 1067, 358, 1200, 1193, 1072, 1751, 1803, 1901], "il60": [3, 4, 5, 7, 4, 6, 6, 5, 10, 7, 9]}, "P": {"players": [5, 9, 5, 11, 10, 11, 11, 10, 12, 18, 13], "stints": [5, 12, 5, 15, 10, 12, 16, 16, 16, 21, 15], "days": [465, 725, 516, 820, 264, 507, 686, 709, 1187, 1389, 1111], "il60": [2, 2, 5, 5, 3, 3, 4, 3, 7, 7, 5]}, "nonP": {"players": [9, 9, 7, 5, 5, 12, 13, 11, 10, 14, 8], "stints": [10, 11, 10, 8, 5, 19, 19, 13, 12, 21, 12], "days": [500, 563, 254, 247, 94, 693, 507, 363, 564, 414, 790], "il60": [1, 2, 0, 2, 1, 3, 2, 2, 3, 0, 4]}}, {"id": 114, "abbr": "CLE", "name": "Cleveland Guardians", "zh": "守護者", "league": "美聯", "division": "中區", "all": {"players": [10, 13, 21, 15, 4, 18, 14, 16, 14, 16, 12], "stints": [13, 22, 25, 18, 4, 19, 17, 18, 20, 20, 13], "days": [520, 819, 1346, 1218, 72, 1014, 591, 707, 1126, 1616, 388], "il60": [4, 3, 8, 11, 1, 8, 3, 6, 7, 9, 2]}, "P": {"players": [6, 7, 11, 9, 1, 7, 6, 11, 11, 10, 6], "stints": [8, 9, 13, 11, 1, 7, 8, 13, 16, 11, 7], "days": [183, 451, 918, 905, 19, 591, 358, 626, 1008, 1232, 223], "il60": [1, 3, 5, 10, 1, 5, 2, 6, 6, 7, 1]}, "nonP": {"players": [4, 6, 10, 6, 3, 11, 8, 5, 3, 6, 6], "stints": [5, 13, 12, 7, 3, 12, 9, 5, 4, 9, 6], "days": [337, 368, 428, 313, 53, 423, 233, 81, 118, 384, 165], "il60": [3, 0, 3, 1, 0, 3, 1, 0, 1, 2, 1]}}, {"id": 116, "abbr": "DET", "name": "Detroit Tigers", "zh": "老虎", "league": "美聯", "division": "中區", "all": {"players": [12, 10, 18, 16, 14, 27, 27, 20, 14, 19, 27], "stints": [14, 12, 22, 23, 14, 38, 32, 23, 16, 26, 32], "days": [532, 241, 725, 1209, 378, 1280, 1698, 1461, 726, 1542, 2186], "il60": [1, 1, 6, 7, 7, 5, 11, 10, 6, 10, 15]}, "P": {"players": [6, 3, 12, 9, 5, 14, 15, 14, 7, 11, 16], "stints": [7, 3, 14, 11, 5, 19, 18, 16, 8, 15, 19], "days": [303, 84, 445, 802, 176, 844, 1219, 1117, 452, 1106, 1371], "il60": [1, 0, 3, 5, 3, 4, 9, 8, 4, 8, 9]}, "nonP": {"players": [6, 7, 6, 7, 9, 13, 12, 6, 7, 8, 11], "stints": [7, 9, 8, 12, 9, 19, 14, 7, 8, 11, 13], "days": [229, 157, 280, 407, 202, 436, 479, 344, 274, 436, 815], "il60": [0, 1, 3, 2, 4, 1, 2, 2, 2, 2, 6]}}, {"id": 118, "abbr": "KC", "name": "Kansas City Royals", "zh": "皇家", "league": "美聯", "division": "中區", "all": {"players": [13, 13, 16, 11, 19, 21, 21, 24, 19, 22, 20], "stints": [15, 15, 18, 13, 22, 33, 26, 27, 21, 27, 24], "days": [1078, 678, 1128, 866, 484, 1039, 1105, 1631, 1026, 1317, 1708], "il60": [6, 6, 6, 4, 7, 7, 5, 12, 4, 5, 10]}, "P": {"players": [8, 8, 8, 5, 11, 16, 13, 14, 14, 15, 14], "stints": [9, 10, 10, 6, 12, 24, 16, 17, 14, 19, 15], "days": [835, 487, 707, 497, 301, 777, 700, 1185, 893, 1076, 1335], "il60": [5, 4, 4, 2, 5, 7, 3, 9, 4, 5, 9]}, "nonP": {"players": [5, 5, 8, 6, 8, 5, 8, 10, 5, 7, 6], "stints": [6, 5, 8, 7, 10, 9, 10, 10, 7, 8, 9], "days": [243, 191, 421, 369, 183, 262, 405, 446, 133, 241, 373], "il60": [1, 2, 2, 2, 2, 0, 2, 3, 0, 0, 1]}}, {"id": 142, "abbr": "MIN", "name": "Minnesota Twins", "zh": "雙城", "league": "美聯", "division": "中區", "all": {"players": [13, 15, 16, 19, 13, 28, 31, 29, 24, 20, 21], "stints": [19, 19, 19, 26, 16, 44, 47, 40, 31, 27, 24], "days": [734, 1020, 935, 619, 323, 1669, 2322, 1982, 1652, 949, 1347], "il60": [3, 6, 6, 3, 1, 12, 16, 12, 12, 4, 7]}, "P": {"players": [7, 9, 7, 9, 5, 15, 18, 15, 12, 10, 16], "stints": [9, 12, 8, 10, 8, 22, 25, 16, 14, 12, 17], "days": [485, 882, 546, 249, 182, 998, 1517, 1171, 1177, 562, 1187], "il60": [2, 6, 4, 2, 1, 9, 8, 8, 10, 2, 7]}, "nonP": {"players": [6, 6, 9, 10, 8, 13, 13, 14, 12, 10, 5], "stints": [10, 7, 11, 16, 8, 22, 22, 24, 17, 15, 7], "days": [249, 138, 389, 370, 141, 671, 805, 811, 475, 387, 160], "il60": [1, 0, 2, 1, 0, 3, 8, 4, 2, 2, 0]}}, {"id": 110, "abbr": "BAL", "name": "Baltimore Orioles", "zh": "金鶯", "league": "美聯", "division": "東區", "all": {"players": [15, 13, 16, 13, 15, 24, 13, 15, 17, 29, 25], "stints": [16, 15, 19, 17, 18, 32, 15, 20, 22, 39, 32], "days": [597, 558, 1113, 725, 449, 1049, 823, 916, 1257, 2098, 1917], "il60": [4, 4, 10, 4, 4, 11, 3, 6, 6, 13, 11]}, "P": {"players": [9, 5, 9, 8, 9, 14, 10, 9, 11, 16, 14], "stints": [10, 6, 11, 11, 11, 18, 11, 10, 14, 20, 16], "days": [377, 154, 746, 486, 219, 634, 753, 726, 1001, 1407, 1202], "il60": [2, 1, 5, 3, 2, 7, 3, 5, 5, 9, 8]}, "nonP": {"players": [6, 8, 7, 5, 6, 10, 3, 6, 6, 13, 11], "stints": [6, 9, 8, 6, 7, 14, 4, 10, 8, 19, 16], "days": [220, 404, 367, 239, 230, 415, 70, 190, 256, 691, 715], "il60": [2, 3, 5, 1, 2, 4, 0, 1, 1, 4, 3]}}, {"id": 111, "abbr": "BOS", "name": "Boston Red Sox", "zh": "紅襪", "league": "美聯", "division": "東區", "all": {"players": [16, 19, 19, 16, 15, 23, 26, 25, 28, 27, 30], "stints": [18, 27, 26, 23, 17, 39, 37, 32, 35, 31, 33], "days": [1004, 1546, 1257, 1086, 477, 881, 1375, 1728, 1932, 1926, 2026], "il60": [4, 8, 4, 5, 7, 3, 8, 11, 9, 14, 14]}, "P": {"players": [9, 13, 10, 8, 11, 13, 16, 15, 17, 17, 15], "stints": [10, 16, 14, 12, 13, 20, 22, 21, 19, 20, 17], "days": [583, 1061, 728, 517, 348, 572, 1077, 1120, 1315, 1402, 1119], "il60": [2, 5, 2, 3, 5, 3, 6, 6, 7, 10, 8]}, "nonP": {"players": [7, 6, 9, 8, 4, 10, 10, 10, 11, 10, 15], "stints": [8, 11, 12, 11, 4, 19, 15, 11, 16, 11, 16], "days": [421, 485, 529, 569, 129, 309, 298, 608, 617, 524, 907], "il60": [2, 3, 2, 2, 2, 0, 2, 5, 2, 4, 6]}}, {"id": 147, "abbr": "NYY", "name": "New York Yankees", "zh": "洋基", "league": "美聯", "division": "東區", "all": {"players": [16, 18, 20, 30, 16, 35, 28, 28, 21, 23, 18], "stints": [16, 23, 23, 39, 17, 49, 33, 38, 25, 26, 24], "days": [1116, 874, 1204, 2456, 383, 1807, 1527, 2166, 1476, 1651, 1058], "il60": [8, 5, 4, 16, 4, 12, 12, 14, 11, 7, 5]}, "P": {"players": [8, 7, 10, 12, 10, 18, 17, 15, 12, 16, 8], "stints": [8, 9, 11, 16, 10, 24, 21, 21, 14, 19, 11], "days": [556, 271, 594, 1184, 248, 1067, 1145, 1528, 952, 1293, 586], "il60": [6, 2, 2, 9, 4, 7, 9, 10, 7, 5, 3]}, "nonP": {"players": [8, 11, 10, 18, 6, 17, 11, 13, 9, 7, 10], "stints": [8, 14, 12, 23, 7, 25, 12, 17, 11, 7, 13], "days": [560, 603, 610, 1272, 135, 740, 382, 638, 524, 358, 472], "il60": [2, 3, 2, 7, 0, 5, 3, 4, 4, 2, 2]}}, {"id": 139, "abbr": "TB", "name": "Tampa Bay Rays", "zh": "光芒", "league": "美聯", "division": "東區", "all": {"players": [16, 23, 20, 23, 17, 38, 31, 23, 19, 18, 23], "stints": [20, 27, 21, 29, 19, 53, 45, 29, 24, 23, 30], "days": [682, 1537, 902, 1300, 480, 2232, 2300, 1427, 1340, 1618, 1677], "il60": [4, 11, 7, 9, 8, 13, 18, 10, 5, 12, 9]}, "P": {"players": [5, 13, 10, 11, 10, 26, 21, 16, 13, 7, 16], "stints": [6, 15, 10, 13, 11, 36, 29, 20, 17, 7, 21], "days": [325, 987, 620, 633, 381, 2037, 1722, 1218, 1036, 907, 1235], "il60": [1, 8, 5, 4, 7, 13, 15, 9, 4, 6, 6]}, "nonP": {"players": [11, 10, 10, 12, 7, 12, 10, 7, 6, 11, 7], "stints": [14, 12, 11, 16, 8, 17, 16, 9, 7, 16, 9], "days": [357, 550, 282, 667, 99, 195, 578, 209, 304, 711, 442], "il60": [3, 3, 2, 5, 1, 0, 3, 1, 1, 6, 3]}}, {"id": 141, "abbr": "TOR", "name": "Toronto Blue Jays", "zh": "藍鳥", "league": "美聯", "division": "東區", "all": {"players": [11, 25, 20, 19, 17, 33, 17, 17, 13, 21, 27], "stints": [13, 31, 24, 25, 21, 45, 20, 21, 17, 26, 33], "days": [650, 1576, 923, 1443, 481, 1777, 798, 864, 675, 1510, 2188], "il60": [2, 8, 5, 11, 4, 10, 5, 6, 4, 11, 14]}, "P": {"players": [5, 13, 8, 13, 11, 24, 11, 9, 7, 12, 14], "stints": [6, 17, 10, 18, 14, 32, 13, 10, 9, 15, 19], "days": [332, 720, 325, 1001, 388, 1399, 643, 645, 498, 1158, 1429], "il60": [2, 4, 2, 8, 4, 9, 4, 5, 2, 10, 9]}, "nonP": {"players": [6, 12, 12, 6, 6, 9, 6, 8, 6, 9, 13], "stints": [7, 14, 14, 7, 7, 13, 7, 11, 8, 11, 14], "days": [318, 856, 598, 442, 93, 378, 155, 219, 177, 352, 759], "il60": [0, 4, 3, 3, 0, 1, 1, 1, 2, 1, 5]}}, {"id": 133, "abbr": "ATH", "name": "Athletics", "zh": "運動家", "league": "美聯", "division": "西區", "all": {"players": [21, 19, 21, 16, 7, 20, 25, 26, 24, 27, 19], "stints": [25, 21, 26, 17, 7, 26, 31, 31, 28, 29, 28], "days": [2103, 1090, 1279, 1073, 175, 914, 1155, 1720, 1579, 1593, 1384], "il60": [11, 6, 7, 6, 2, 2, 6, 12, 11, 9, 12]}, "P": {"players": [13, 12, 13, 6, 5, 10, 15, 17, 14, 15, 10], "stints": [15, 13, 16, 6, 5, 12, 17, 20, 17, 16, 12], "days": [1304, 720, 940, 646, 145, 627, 800, 1302, 1022, 1138, 715], "il60": [6, 4, 6, 4, 2, 2, 5, 11, 7, 7, 6]}, "nonP": {"players": [8, 7, 8, 10, 2, 10, 10, 9, 10, 12, 9], "stints": [10, 8, 10, 11, 2, 14, 14, 11, 11, 13, 16], "days": [799, 370, 339, 427, 30, 287, 355, 418, 557, 455, 669], "il60": [5, 2, 1, 2, 0, 0, 1, 1, 4, 2, 6]}}, {"id": 117, "abbr": "HOU", "name": "Houston Astros", "zh": "太空人", "league": "美聯", "division": "西區", "all": {"players": [6, 19, 15, 12, 16, 32, 15, 13, 19, 26, 28], "stints": [7, 25, 16, 17, 20, 45, 18, 14, 22, 37, 35], "days": [276, 821, 879, 809, 622, 1653, 901, 856, 1853, 2284, 1687], "il60": [0, 4, 1, 3, 4, 9, 6, 4, 11, 15, 11]}, "P": {"players": [2, 11, 8, 7, 11, 18, 7, 7, 14, 14, 15], "stints": [3, 15, 8, 10, 14, 25, 8, 7, 16, 21, 18], "days": [116, 634, 682, 562, 482, 1349, 483, 535, 1656, 1352, 1092], "il60": [0, 4, 1, 2, 3, 8, 3, 3, 9, 10, 8]}, "nonP": {"players": [4, 8, 7, 5, 5, 14, 8, 6, 5, 12, 13], "stints": [4, 10, 8, 7, 6, 20, 10, 7, 6, 16, 17], "days": [160, 187, 197, 247, 140, 304, 418, 321, 197, 932, 595], "il60": [0, 0, 0, 1, 1, 1, 3, 1, 2, 5, 3]}}, {"id": 108, "abbr": "LAA", "name": "Los Angeles Angels", "zh": "天使", "league": "美聯", "division": "西區", "all": {"players": [17, 19, 25, 26, 11, 26, 19, 35, 25, 25, 26], "stints": [24, 25, 32, 32, 13, 32, 28, 42, 29, 32, 32], "days": [1411, 1500, 1822, 1283, 263, 1349, 1295, 2305, 1770, 1358, 1666], "il60": [9, 11, 13, 7, 1, 9, 11, 18, 16, 10, 8]}, "P": {"players": [9, 13, 14, 17, 6, 15, 9, 18, 16, 14, 13], "stints": [11, 17, 20, 19, 6, 17, 12, 20, 17, 16, 16], "days": [922, 1281, 1384, 778, 179, 565, 840, 1305, 1214, 707, 895], "il60": [7, 11, 9, 4, 1, 3, 6, 9, 11, 7, 4]}, "nonP": {"players": [8, 6, 11, 9, 5, 11, 10, 17, 9, 11, 13], "stints": [13, 8, 12, 13, 7, 15, 16, 22, 12, 16, 16], "days": [489, 219, 438, 505, 84, 784, 455, 1000, 556, 651, 771], "il60": [2, 0, 4, 3, 0, 6, 5, 9, 5, 3, 4]}}, {"id": 136, "abbr": "SEA", "name": "Seattle Mariners", "zh": "水手", "league": "美聯", "division": "西區", "all": {"players": [19, 17, 17, 21, 17, 26, 24, 15, 18, 13, 24], "stints": [20, 23, 22, 24, 18, 34, 30, 16, 22, 17, 29], "days": [1267, 1406, 767, 1436, 572, 1808, 1297, 1084, 1016, 1061, 1445], "il60": [8, 7, 4, 8, 8, 12, 5, 5, 4, 5, 10]}, "P": {"players": [15, 12, 10, 12, 10, 19, 10, 8, 12, 10, 10], "stints": [15, 16, 14, 14, 10, 22, 11, 9, 14, 13, 11], "days": [1026, 1158, 644, 928, 371, 1134, 630, 709, 815, 678, 735], "il60": [6, 7, 4, 6, 6, 7, 2, 4, 4, 3, 5]}, "nonP": {"players": [4, 5, 7, 9, 7, 7, 14, 7, 6, 3, 14], "stints": [5, 7, 8, 10, 8, 12, 19, 7, 8, 4, 18], "days": [241, 248, 123, 508, 201, 674, 667, 375, 201, 383, 710], "il60": [2, 0, 0, 2, 2, 5, 3, 1, 0, 2, 5]}}, {"id": 140, "abbr": "TEX", "name": "Texas Rangers", "zh": "遊騎兵", "league": "美聯", "division": "西區", "all": {"players": [17, 22, 25, 20, 20, 30, 22, 20, 23, 23, 25], "stints": [21, 27, 34, 23, 24, 34, 35, 24, 34, 38, 34], "days": [1179, 1277, 1522, 1336, 590, 1892, 927, 1139, 1850, 1331, 1729], "il60": [10, 6, 11, 9, 5, 12, 7, 7, 13, 9, 11]}, "P": {"players": [10, 15, 14, 12, 10, 19, 15, 12, 17, 11, 15], "stints": [11, 18, 20, 13, 12, 20, 24, 14, 26, 16, 19], "days": [641, 756, 1173, 981, 391, 1269, 593, 855, 1443, 904, 1139], "il60": [6, 4, 10, 7, 5, 8, 3, 6, 10, 6, 9]}, "nonP": {"players": [7, 7, 11, 8, 10, 11, 7, 8, 6, 12, 10], "stints": [10, 9, 14, 10, 12, 14, 11, 10, 8, 22, 15], "days": [538, 521, 349, 355, 199, 623, 334, 284, 407, 427, 590], "il60": [4, 2, 1, 2, 0, 4, 4, 1, 3, 3, 2]}}, {"id": 112, "abbr": "CHC", "name": "Chicago Cubs", "zh": "小熊", "league": "國聯", "division": "中區", "all": {"players": [19, 11, 16, 19, 10, 37, 31, 20, 25, 16, 23], "stints": [20, 12, 22, 23, 12, 53, 40, 26, 33, 20, 31], "days": [1289, 316, 897, 1155, 336, 1686, 2043, 1182, 1531, 1081, 2160], "il60": [5, 1, 6, 5, 4, 11, 13, 8, 10, 5, 11]}, "P": {"players": [9, 7, 10, 15, 6, 20, 17, 11, 18, 11, 19], "stints": [9, 7, 14, 18, 8, 25, 22, 15, 25, 14, 26], "days": [709, 193, 753, 1035, 233, 915, 1359, 1018, 1342, 888, 1845], "il60": [3, 1, 5, 5, 3, 5, 9, 7, 9, 4, 10]}, "nonP": {"players": [10, 4, 6, 4, 4, 17, 14, 9, 7, 5, 4], "stints": [11, 5, 8, 5, 4, 28, 18, 11, 8, 6, 5], "days": [580, 123, 144, 120, 103, 771, 684, 164, 189, 193, 315], "il60": [2, 0, 1, 0, 1, 6, 4, 1, 1, 1, 1]}}, {"id": 113, "abbr": "CIN", "name": "Cincinnati Reds", "zh": "紅人", "league": "國聯", "division": "中區", "all": {"players": [16, 20, 18, 17, 13, 23, 37, 29, 25, 21, 20], "stints": [19, 26, 19, 18, 15, 35, 57, 43, 34, 28, 25], "days": [1197, 1316, 768, 571, 274, 1322, 2570, 1792, 1820, 1689, 1092], "il60": [10, 9, 5, 2, 2, 9, 18, 9, 13, 7, 7]}, "P": {"players": [10, 14, 13, 7, 9, 11, 22, 17, 16, 13, 11], "stints": [12, 17, 13, 7, 10, 18, 27, 25, 22, 16, 14], "days": [718, 1126, 539, 176, 225, 790, 1688, 1329, 1123, 1207, 709], "il60": [6, 9, 3, 1, 2, 5, 10, 8, 8, 6, 4]}, "nonP": {"players": [6, 6, 5, 10, 4, 12, 15, 12, 9, 8, 9], "stints": [7, 9, 6, 11, 5, 17, 30, 18, 12, 12, 11], "days": [479, 190, 229, 395, 49, 532, 882, 463, 697, 482, 383], "il60": [4, 0, 2, 1, 0, 4, 8, 1, 5, 1, 3]}}, {"id": 158, "abbr": "MIL", "name": "Milwaukee Brewers", "zh": "釀酒人", "league": "國聯", "division": "中區", "all": {"players": [14, 12, 20, 15, 10, 37, 25, 25, 25, 23, 25], "stints": [16, 16, 26, 18, 10, 52, 34, 31, 28, 27, 28], "days": [1209, 510, 1135, 960, 173, 1623, 1274, 1687, 1795, 1464, 1509], "il60": [5, 0, 5, 4, 1, 12, 5, 10, 13, 9, 8]}, "P": {"players": [10, 6, 11, 12, 6, 19, 13, 15, 17, 16, 16], "stints": [11, 9, 14, 15, 6, 25, 20, 19, 19, 20, 18], "days": [886, 222, 624, 912, 103, 770, 906, 1044, 1416, 1045, 1179], "il60": [4, 0, 3, 4, 1, 7, 4, 7, 10, 7, 6]}, "nonP": {"players": [4, 6, 9, 3, 4, 18, 12, 10, 8, 7, 9], "stints": [5, 7, 12, 3, 4, 27, 14, 12, 9, 7, 10], "days": [323, 288, 511, 48, 70, 853, 368, 643, 379, 419, 330], "il60": [1, 0, 2, 0, 0, 5, 1, 3, 3, 2, 2]}}, {"id": 134, "abbr": "PIT", "name": "Pittsburgh Pirates", "zh": "海盜", "league": "國聯", "division": "中區", "all": {"players": [13, 12, 17, 28, 23, 31, 33, 23, 27, 18, 17], "stints": [18, 18, 20, 34, 25, 48, 38, 27, 35, 20, 20], "days": [559, 388, 840, 1882, 809, 1513, 1439, 1482, 1908, 1358, 729], "il60": [7, 1, 4, 14, 11, 11, 10, 10, 10, 9, 6]}, "P": {"players": [7, 6, 9, 16, 12, 21, 17, 14, 16, 8, 8], "stints": [9, 6, 10, 21, 14, 32, 20, 16, 20, 9, 8], "days": [250, 179, 676, 1128, 552, 1177, 760, 984, 1335, 836, 346], "il60": [3, 0, 4, 8, 7, 10, 5, 6, 9, 5, 3]}, "nonP": {"players": [6, 6, 8, 12, 11, 10, 16, 9, 11, 10, 9], "stints": [9, 12, 10, 13, 11, 16, 18, 11, 15, 11, 12], "days": [309, 209, 164, 754, 257, 336, 679, 498, 573, 522, 383], "il60": [4, 1, 0, 6, 4, 1, 5, 4, 1, 4, 3]}}, {"id": 138, "abbr": "STL", "name": "St. Louis Cardinals", "zh": "紅雀", "league": "國聯", "division": "中區", "all": {"players": [18, 14, 23, 16, 23, 22, 15, 22, 16, 13, 15], "stints": [21, 21, 36, 20, 26, 32, 22, 29, 21, 17, 16], "days": [1273, 695, 1251, 817, 528, 1351, 746, 1174, 1213, 495, 603], "il60": [6, 3, 7, 4, 5, 8, 3, 7, 5, 1, 3]}, "P": {"players": [9, 7, 14, 8, 15, 14, 8, 11, 9, 2, 7], "stints": [10, 11, 24, 8, 17, 22, 12, 13, 11, 3, 8], "days": [818, 521, 1009, 519, 364, 1041, 494, 771, 807, 231, 291], "il60": [5, 3, 6, 3, 5, 7, 3, 4, 4, 1, 1]}, "nonP": {"players": [9, 7, 9, 8, 8, 8, 7, 11, 7, 11, 8], "stints": [11, 10, 12, 12, 9, 10, 10, 16, 10, 14, 8], "days": [455, 174, 242, 298, 164, 310, 252, 403, 406, 264, 312], "il60": [1, 0, 1, 1, 0, 1, 0, 3, 1, 0, 2]}}, {"id": 144, "abbr": "ATL", "name": "Atlanta Braves", "zh": "勇士", "league": "國聯", "division": "東區", "all": {"players": [21, 19, 21, 21, 13, 21, 21, 24, 19, 17, 23], "stints": [25, 24, 26, 25, 14, 25, 24, 30, 22, 22, 30], "days": [1464, 1192, 1280, 952, 248, 1238, 1214, 1711, 1320, 1147, 1663], "il60": [10, 5, 8, 7, 3, 8, 8, 15, 8, 13, 10]}, "P": {"players": [15, 11, 16, 13, 6, 12, 12, 18, 12, 9, 15], "stints": [17, 13, 21, 15, 7, 14, 14, 24, 14, 11, 19], "days": [1238, 713, 1156, 654, 169, 784, 766, 1402, 934, 861, 1282], "il60": [8, 3, 7, 5, 3, 5, 7, 13, 6, 8, 9]}, "nonP": {"players": [6, 8, 5, 8, 7, 9, 9, 6, 7, 8, 8], "stints": [8, 11, 5, 10, 7, 11, 10, 6, 8, 11, 11], "days": [226, 479, 124, 298, 79, 454, 448, 309, 386, 286, 381], "il60": [2, 2, 1, 2, 0, 3, 1, 2, 2, 5, 1]}}, {"id": 146, "abbr": "MIA", "name": "Miami Marlins", "zh": "馬林魚", "league": "國聯", "division": "東區", "all": {"players": [13, 17, 19, 20, 34, 28, 29, 23, 27, 24, 22], "stints": [13, 22, 24, 25, 35, 42, 46, 28, 31, 34, 26], "days": [693, 949, 1042, 1319, 1104, 1546, 1739, 1620, 1692, 1716, 1338], "il60": [3, 1, 7, 7, 14, 14, 10, 9, 12, 10, 7]}, "P": {"players": [10, 12, 14, 9, 20, 14, 19, 15, 17, 13, 13], "stints": [10, 13, 15, 12, 20, 18, 24, 18, 20, 16, 15], "days": [590, 554, 650, 765, 687, 849, 1270, 1244, 1429, 1112, 1070], "il60": [2, 0, 4, 4, 8, 8, 8, 8, 10, 8, 6]}, "nonP": {"players": [3, 5, 5, 11, 14, 14, 10, 8, 10, 11, 9], "stints": [3, 9, 9, 13, 15, 24, 22, 10, 11, 18, 11], "days": [103, 395, 392, 554, 417, 697, 469, 376, 263, 604, 268], "il60": [1, 1, 3, 3, 6, 6, 2, 1, 2, 2, 1]}}, {"id": 121, "abbr": "NYM", "name": "New York Mets", "zh": "大都會", "league": "國聯", "division": "東區", "all": {"players": [15, 21, 24, 22, 21, 36, 28, 24, 17, 27, 25], "stints": [17, 28, 29, 28, 24, 45, 34, 26, 21, 32, 29], "days": [950, 1416, 1743, 1184, 553, 2428, 1438, 1614, 1365, 2324, 1628], "il60": [7, 7, 11, 7, 6, 16, 6, 11, 9, 16, 9]}, "P": {"players": [5, 9, 11, 12, 13, 20, 17, 15, 13, 16, 15], "stints": [5, 12, 14, 14, 14, 22, 22, 16, 17, 19, 16], "days": [424, 784, 646, 529, 277, 1636, 1167, 1258, 1039, 1629, 1070], "il60": [3, 6, 5, 2, 2, 14, 6, 9, 8, 12, 6]}, "nonP": {"players": [10, 12, 13, 10, 8, 16, 11, 9, 4, 11, 10], "stints": [12, 16, 15, 14, 10, 23, 12, 10, 4, 13, 13], "days": [526, 632, 1097, 655, 276, 792, 271, 356, 326, 695, 558], "il60": [4, 1, 6, 5, 4, 2, 0, 2, 1, 4, 3]}}, {"id": 143, "abbr": "PHI", "name": "Philadelphia Phillies", "zh": "費城人", "league": "國聯", "division": "東區", "all": {"players": [11, 17, 17, 22, 16, 30, 27, 17, 19, 13, 18], "stints": [11, 25, 20, 31, 18, 50, 33, 20, 21, 15, 19], "days": [790, 825, 716, 1537, 358, 1329, 1449, 894, 1041, 431, 808], "il60": [6, 8, 2, 13, 3, 8, 14, 5, 5, 3, 7]}, "P": {"players": [7, 10, 12, 12, 10, 15, 15, 9, 8, 8, 12], "stints": [7, 13, 14, 18, 10, 26, 19, 11, 9, 9, 13], "days": [559, 539, 494, 1138, 275, 775, 1007, 381, 750, 306, 506], "il60": [5, 6, 1, 11, 3, 5, 10, 2, 4, 3, 4]}, "nonP": {"players": [4, 7, 5, 10, 6, 15, 12, 8, 11, 5, 6], "stints": [4, 12, 6, 13, 8, 24, 14, 9, 12, 6, 6], "days": [231, 286, 222, 399, 83, 554, 442, 513, 291, 125, 302], "il60": [1, 2, 1, 2, 0, 3, 4, 3, 1, 0, 3]}}, {"id": 120, "abbr": "WSH", "name": "Washington Nationals", "zh": "國民", "league": "國聯", "division": "東區", "all": {"players": [10, 20, 22, 22, 18, 30, 24, 21, 15, 19, 17], "stints": [13, 26, 27, 26, 19, 45, 26, 22, 16, 22, 17], "days": [566, 1228, 1573, 1104, 491, 1263, 2022, 1532, 825, 1438, 1313], "il60": [2, 11, 8, 6, 6, 6, 13, 9, 5, 7, 12]}, "P": {"players": [6, 10, 13, 13, 12, 17, 17, 13, 8, 12, 15], "stints": [8, 13, 17, 15, 13, 26, 19, 13, 8, 14, 15], "days": [421, 493, 904, 842, 328, 951, 1653, 1073, 569, 1056, 1206], "il60": [2, 5, 4, 5, 4, 6, 11, 5, 5, 5, 11]}, "nonP": {"players": [4, 10, 9, 9, 6, 13, 7, 8, 7, 7, 2], "stints": [5, 13, 10, 11, 6, 19, 7, 9, 8, 8, 2], "days": [145, 735, 669, 262, 163, 312, 369, 459, 256, 382, 107], "il60": [0, 6, 4, 1, 2, 0, 2, 4, 0, 2, 1]}}, {"id": 109, "abbr": "AZ", "name": "Arizona Diamondbacks", "zh": "響尾蛇", "league": "國聯", "division": "西區", "all": {"players": [9, 17, 15, 15, 9, 27, 21, 16, 18, 24, 22], "stints": [11, 17, 19, 18, 9, 40, 26, 18, 21, 28, 28], "days": [630, 1047, 959, 1156, 305, 1259, 974, 1122, 1108, 1780, 1932], "il60": [3, 7, 8, 6, 4, 6, 7, 6, 4, 11, 13]}, "P": {"players": [4, 9, 8, 9, 7, 16, 12, 11, 11, 16, 12], "stints": [4, 9, 10, 9, 7, 23, 16, 13, 13, 19, 14], "days": [185, 567, 576, 644, 286, 863, 679, 910, 816, 1468, 1369], "il60": [0, 3, 5, 3, 4, 4, 4, 4, 4, 9, 9]}, "nonP": {"players": [5, 8, 7, 6, 2, 11, 9, 5, 7, 8, 10], "stints": [7, 8, 9, 9, 2, 17, 10, 5, 8, 9, 14], "days": [445, 480, 383, 512, 19, 396, 295, 212, 292, 312, 563], "il60": [3, 4, 3, 3, 0, 2, 3, 2, 0, 2, 4]}}, {"id": 115, "abbr": "COL", "name": "Colorado Rockies", "zh": "洛磯", "league": "國聯", "division": "西區", "all": {"players": [19, 19, 16, 22, 10, 22, 24, 21, 21, 22, 27], "stints": [22, 24, 21, 25, 11, 30, 31, 31, 26, 26, 34], "days": [903, 776, 835, 900, 367, 1171, 1335, 1779, 1256, 1175, 1891], "il60": [3, 3, 5, 5, 4, 7, 4, 10, 6, 7, 8]}, "P": {"players": [12, 11, 12, 13, 6, 14, 14, 16, 13, 14, 17], "stints": [14, 14, 15, 15, 6, 19, 19, 25, 15, 15, 20], "days": [662, 440, 700, 604, 265, 811, 924, 1332, 902, 690, 1445], "il60": [3, 3, 4, 4, 3, 4, 4, 8, 6, 4, 7]}, "nonP": {"players": [7, 8, 4, 9, 4, 8, 10, 5, 8, 8, 10], "stints": [8, 10, 6, 10, 5, 11, 12, 6, 11, 11, 14], "days": [241, 336, 135, 296, 102, 360, 411, 447, 354, 485, 446], "il60": [0, 0, 1, 1, 1, 3, 0, 2, 0, 3, 1]}}, {"id": 119, "abbr": "LAD", "name": "Los Angeles Dodgers", "zh": "道奇", "league": "國聯", "division": "西區", "all": {"players": [28, 28, 26, 22, 9, 32, 25, 28, 26, 28, 26], "stints": [33, 40, 38, 26, 10, 48, 33, 32, 35, 36, 33], "days": [2084, 1771, 1602, 944, 179, 1960, 1895, 2285, 2142, 2573, 2265], "il60": [15, 13, 10, 5, 0, 14, 11, 15, 15, 16, 16]}, "P": {"players": [18, 18, 21, 9, 6, 21, 17, 19, 19, 20, 18], "stints": [22, 27, 30, 12, 7, 32, 25, 22, 26, 26, 23], "days": [1565, 1056, 1279, 554, 137, 1462, 1618, 1836, 1874, 2323, 1813], "il60": [12, 7, 9, 3, 0, 12, 8, 12, 13, 16, 13]}, "nonP": {"players": [10, 10, 5, 13, 3, 11, 8, 9, 7, 8, 8], "stints": [11, 13, 8, 14, 3, 16, 8, 10, 9, 10, 10], "days": [519, 715, 323, 390, 42, 498, 277, 449, 268, 250, 452], "il60": [3, 6, 1, 2, 0, 2, 3, 3, 2, 0, 3]}}, {"id": 135, "abbr": "SD", "name": "San Diego Padres", "zh": "教士", "league": "國聯", "division": "西區", "all": {"players": [16, 18, 22, 19, 17, 28, 21, 26, 14, 20, 24], "stints": [18, 22, 25, 22, 18, 49, 27, 32, 17, 24, 30], "days": [1568, 1606, 1340, 1895, 500, 2534, 1095, 1538, 868, 1157, 1633], "il60": [8, 11, 6, 16, 5, 14, 7, 11, 5, 7, 8]}, "P": {"players": [9, 10, 14, 13, 11, 20, 15, 15, 8, 12, 14], "stints": [10, 13, 14, 15, 11, 35, 20, 20, 11, 13, 18], "days": [998, 1131, 695, 1439, 372, 2147, 766, 1077, 599, 944, 1124], "il60": [5, 9, 3, 12, 5, 12, 5, 8, 4, 7, 6]}, "nonP": {"players": [7, 8, 8, 6, 6, 8, 6, 11, 6, 8, 10], "stints": [8, 9, 11, 7, 7, 14, 7, 12, 6, 11, 12], "days": [570, 475, 645, 456, 128, 387, 329, 461, 269, 213, 509], "il60": [3, 2, 3, 4, 0, 2, 2, 3, 1, 0, 2]}}, {"id": 137, "abbr": "SF", "name": "San Francisco Giants", "zh": "巨人", "league": "國聯", "division": "西區", "all": {"players": [16, 18, 19, 16, 14, 37, 32, 29, 25, 14, 32], "stints": [20, 20, 26, 20, 15, 57, 50, 46, 34, 19, 43], "days": [737, 879, 1093, 635, 415, 1707, 1527, 1586, 1664, 768, 2330], "il60": [5, 4, 9, 9, 4, 11, 13, 10, 9, 4, 20]}, "P": {"players": [8, 5, 10, 9, 7, 21, 17, 11, 12, 6, 18], "stints": [10, 6, 15, 10, 8, 31, 22, 17, 17, 7, 24], "days": [405, 382, 736, 436, 281, 1063, 877, 691, 1080, 277, 1592], "il60": [3, 2, 7, 6, 2, 7, 9, 5, 6, 2, 13]}, "nonP": {"players": [8, 13, 9, 7, 7, 16, 15, 18, 13, 8, 14], "stints": [10, 14, 11, 10, 7, 26, 28, 29, 17, 12, 19], "days": [332, 497, 357, 199, 134, 644, 650, 895, 584, 491, 738], "il60": [2, 2, 2, 3, 2, 4, 4, 5, 3, 2, 7]}}], "rules": {"lists": {"P": {"7": [0, 1, 1, 1, 0, 1, 4, 6, 3, 1, 1], "10": [1, 340, 389, 347, 261, 626, 143, 3, 1, 1, 2], "15": [262, 0, 0, 0, 0, 0, 324, 426, 412, 392, 420], "60": [28, 30, 34, 41, 39, 51, 81, 62, 62, 58, 61]}, "nonP": {"7": [8, 24, 11, 17, 6, 18, 12, 14, 7, 22, 21], "10": [2, 268, 274, 281, 181, 490, 381, 312, 273, 326, 316], "15": [220, 0, 0, 0, 0, 0, 1, 1, 2, 0, 1], "60": [12, 13, 11, 21, 19, 19, 24, 21, 9, 10, 17]}}, "median": {"P": [42.0, 32.0, 31.0, 33.0, 23.0, 22.0, 31.0, 39.0, 43.0, 44.5, 44.5], "nonP": [31.0, 26.0, 24.0, 25.0, 14.5, 17.0, 18.5, 24.5, 26.0, 25.0, 30.0]}, "noreason": {"P": {"days": [552, 1305, 1019, 714, 1918, 11230, 3255, 1360, 2638, 3286, 3109], "stints": [5, 22, 10, 8, 73, 245, 101, 29, 27, 23, 29], "il60": [2, 13, 7, 4, 12, 66, 19, 11, 17, 19, 21]}, "nonP": {"days": [351, 386, 0, 139, 854, 3572, 1966, 272, 58, 524, 209], "stints": [8, 9, 0, 3, 54, 155, 100, 7, 3, 12, 7], "il60": [4, 2, 0, 1, 6, 16, 15, 3, 2, 2, 2]}}, "opening_P": [69, 77, 85, 21, 77, 92, 89, 120, 32, 38, 122], "opening_date": ["2016-04-03", "2017-04-02", "2018-03-29", "2019-03-20", "2020-07-23", "2021-04-01", "2022-04-07", "2023-03-30", "2024-03-20", "2025-03-18", "2026-03-25"], "short_P": [5, 71, 92, 85, 63, 134, 29, 34, 17, 10, 14]}};
+
+</script><script>
+// 成果網頁的互動圖表。資料來自 assets/site_data.js（由 tools/build_site_data.py 從 outputs/ 產生）。
+(function () {
+  const D = window.SITE_DATA;
+  const Y = D.seasons;
+  const T = D.teams;
+  const COLOR = { P: "#b54a32", nonP: "#546893", C: "#C9A27E", IF: "#4e69a2", OF: "#8055a1" };
+  const RULES = [
+    { year: 2017, text: "15→10 天名單" },
+    { year: 2019, text: "改名 injured list" },
+    { year: 2020, text: "60 場短球季" },
+    { year: 2022, text: "投手恢復 15 天" },
+  ];
+  const METRICS = {
+    il_days: { label: "每隊每天傷兵人數", unit: "人", key: "il_days", per: (v, d) => v / (T * d), digits: 2 },
+    il60: { label: "長期名單：每隊每季平均次數", unit: "次", key: "il60", per: v => v / T, digits: 2 },
+    stints: { label: "新傷兵期：每隊每季平均次數", unit: "次", key: "stints", per: v => v / T, digits: 2 },
+  };
+  const GROUP_LABEL = { P: "投手", nonP: "非投手合計", C: "捕手", IF: "內野手", OF: "外野手" };
+
+  // 原始數量（天數或次數）→ 某位置每年的值
+  function raw(metric, g) {
+    const k = METRICS[metric].key;
+    if (g === "nonP") return D.all[k].map((v, i) => v - D.groups.P[k][i]);
+    return D.groups[g][k];
+  }
+  function series(metric, g) {
+    return raw(metric, g).map((v, i) => METRICS[metric].per(v, D.season_days[i]));
+  }
+
+  // ---------- 線性迴歸，附 95% 信賴區間（和 src/analyze.py 的 trend() 同一個算法） ----------
+  const T975 = [NaN, 12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.201, 2.179, 2.16, 2.145, 2.131];
+  function trend(xs, ys) {
+    const n = xs.length;
+    if (n < 3) return null;
+    const mx = xs.reduce((a, b) => a + b) / n, my = ys.reduce((a, b) => a + b) / n;
+    let sxx = 0, sxy = 0;
+    xs.forEach((x, i) => { sxx += (x - mx) ** 2; sxy += (x - mx) * (ys[i] - my); });
+    const b = sxy / sxx, a = my - b * mx;
+    let sse = 0;
+    xs.forEach((x, i) => { sse += (ys[i] - (a + b * x)) ** 2; });
+    const se = Math.sqrt(sse / (n - 2) / sxx);
+    const t = T975[n - 2];
+    return { slope: b, intercept: a, lo: b - t * se, hi: b + t * se, n };
+  }
+  const mean = (arr) => arr.reduce((a, b) => a + b, 0) / arr.length;
+  const fmt = (v, d = 2) => (v < 0 ? "−" : "") + Math.abs(v).toFixed(d);
+  const sign = (v, d = 2) => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(d);
+
+  // ---------- SVG 小工具 ----------
+  const NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  // 圖的寬度跟著畫面寬度，手機上字才不會縮得太小
+  function size(box) { return Math.max(240, Math.min(1000, Math.round(box.clientWidth || 820))); }
+  const redraws = [];
+  let rt;
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => redraws.forEach((f) => f()), 200); });
+  const tick = (v, top) => v.toFixed(Number.isInteger(top / 4) ? 0 : Number.isInteger(top / 0.4) ? 1 : 2);
+  function niceMax(v) {
+    if (!(v > 0)) return 1;
+    const p = Math.pow(10, Math.floor(Math.log10(v)));
+    for (const m of [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (m * p >= v) return m * p;
+    return 10 * p;
+  }
+
+  // The same values used to draw each figure are available without a mouse.
+  function dataTable(box, first, labels, series, unit, digits) {
+    const disclosure=document.createElement('details');
+    disclosure.open=box.dataset.tableOpen==='true';
+    disclosure.addEventListener('toggle',()=>{if(disclosure.isConnected)box.dataset.tableOpen=String(disclosure.open);});
+    disclosure.className='numbers';
+    const summary=document.createElement('summary');
+    summary.textContent='查看圖表數值（'+unit+'）';
+    disclosure.append(summary);
+    const wrapper=document.createElement('div');wrapper.className='table-x';
+    const table=document.createElement('table');wrapper.append(table);disclosure.append(wrapper);
+    const head=table.createTHead().insertRow();
+    [first,...series.map(s=>s.name)].forEach(name=>{const th=document.createElement('th');th.scope='col';th.textContent=name;head.append(th);});
+    const body=table.createTBody();labels.forEach((label,i)=>{
+      const row=body.insertRow();const th=document.createElement('th');th.scope='row';th.textContent=label;row.append(th);
+      series.forEach(s=>{const v=s.values[i];row.insertCell().textContent=v==null?'—':v.toFixed(s.digits??digits);});
+    });
+    const svg=box.querySelector('svg');if(svg)svg.setAttribute('aria-label',series.map(s=>s.name).join('、')+'，單位'+unit+'。完整數值見圖後方的表格。');
+    box.append(disclosure);
+  }
+
+  // 折線圖：lines = [{name, color, values, dash, hollow:Set(index)}]
+  function lineChart(box, { xs, lines, unit, digits = 2, rules = false, shade = null, fit = null }) {
+    box.innerHTML = "";
+    const W = size(box), narrow = W < 600, H = narrow ? 300 : 360, L = narrow ? 40 : 56, R = 24, TP = 20, B = 40;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, box);
+    if (!lines.length) { box.innerHTML = '<p class="chart-empty" role="status">請至少勾選一個項目，即可顯示圖表。</p>'; return; }
+    const all = lines.flatMap((l) => l.values).filter((v) => v != null);
+    const ymax = niceMax(Math.max(...all, 0.01) * 1.08);
+    const x0 = xs[0], x1 = xs[xs.length - 1];
+    const sx = (x) => L + ((x - x0) / (x1 - x0)) * (W - L - R);
+    const sy = (y) => TP + (1 - y / ymax) * (H - TP - B);
+    if (shade) el("rect", { x: sx(shade[0] - 0.5), y: TP, width: sx(shade[1] + 0.5) - sx(shade[0] - 0.5), height: H - TP - B, fill: "#EAE2D4" }, svg);
+    for (let i = 0; i <= 4; i++) {
+      const v = (ymax * i) / 4, y = sy(v);
+      el("line", { x1: L, x2: W - R, y1: y, y2: y, stroke: "#E6DED0" }, svg);
+      el("text", { x: L - 8, y: y + 4, "text-anchor": "end", class: "ax" }, svg, tick(v, ymax));
+    }
+    xs.forEach((x, i) => { if (!narrow || i % (W < 330 ? 3 : 2) === 0 || i === xs.length - 1 && W >= 330) el("text", { x: sx(x), y: H - 14, "text-anchor": "middle", class: "ax" }, svg, String(x)); });
+    if (rules) RULES.forEach((r, k) => {
+      el("line", { x1: sx(r.year), x2: sx(r.year), y1: TP, y2: H - B, stroke: "#9AA5B1", "stroke-dasharray": "4 4" }, svg);
+      if (!narrow) el("text", { x: sx(r.year) + 5, y: TP + 12 + (k % 2) * 16, class: "rule" }, svg, r.text);
+    });
+    if (fit) {
+      const [a, b] = [fit.xs[0], fit.xs[fit.xs.length - 1]];
+      el("line", { x1: sx(a), x2: sx(b), y1: sy(fit.t.intercept + fit.t.slope * a), y2: sy(fit.t.intercept + fit.t.slope * b), stroke: "#1f2a45", "stroke-width": 2, "stroke-dasharray": "7 5" }, svg);
+    }
+    lines.forEach((l) => {
+      const pts = xs.map((x, i) => (l.values[i] == null ? null : [sx(x), sy(l.values[i])])).filter(Boolean);
+      el("polyline", { points: pts.map((p) => p.join(",")).join(" "), fill: "none", stroke: l.color, "stroke-width": 3, "stroke-dasharray": l.dash || "" }, svg);
+      xs.forEach((x, i) => {
+        if (l.values[i] == null) return;
+        const hollow = l.hollow && l.hollow.has(i);
+        el("circle", { cx: sx(x), cy: sy(l.values[i]), r: 5, fill: hollow ? "#fff" : l.color, stroke: l.color, "stroke-width": 2 }, svg);
+      });
+    });
+    // 滑鼠移上去看數字
+    const guide = el("line", { y1: TP, y2: H - B, stroke: "#1f2a45", "stroke-width": 1, opacity: 0 }, svg);
+    const tip = document.createElement("div");
+    tip.className = "tip";
+    box.appendChild(tip);
+    const hit = el("rect", { x: L, y: TP, width: W - L - R, height: H - TP - B, fill: "transparent" }, svg);
+    function show(evt) {
+      const r = svg.getBoundingClientRect();
+      const px = ((evt.clientX - r.left) / r.width) * W;
+      let i = Math.round(((px - L) / (W - L - R)) * (x1 - x0));
+      i = Math.max(0, Math.min(xs.length - 1, i));
+      guide.setAttribute("x1", sx(xs[i])); guide.setAttribute("x2", sx(xs[i])); guide.setAttribute("opacity", 0.4);
+      tip.innerHTML = `<b>${xs[i]}</b>` + lines.map((l) => l.values[i] == null ? "" :
+        `<div><span style="color:${l.color}">●</span> ${l.name}：${l.values[i].toFixed(l.digits ?? digits)} ${unit}</div>`).join("");
+      tip.style.display = "block";
+      const left = (sx(xs[i]) / W) * r.width;
+      tip.style.left = Math.max(0, Math.min(left + 12, r.width - 190)) + "px";
+      tip.style.top = "8px";
+    }
+    hit.addEventListener("mousemove", show);
+    hit.addEventListener("touchstart", (e) => show(e.touches[0]), { passive: true });
+    hit.addEventListener("mouseleave", () => { tip.style.display = "none"; guide.setAttribute("opacity", 0); });
+    // 圖例
+    const lg = document.createElement("div");
+    lg.className = "legend";
+    lg.innerHTML = lines.map((l) => `<span><i style="background:${l.color}"></i>${l.name}</span>`).join("")
+      + (rules && narrow ? `<span>虛線：${RULES.map((r) => Math.ceil(r.year) + " " + r.text).join("、")}</span>` : "");
+    box.appendChild(lg);
+    dataTable(box,"年度",xs,lines,unit,digits);
+  }
+
+  // 長條圖：groups = [{name,color,values}]
+  function barChart(box, { labels, groups, unit, digits = 1 }) {
+    box.innerHTML = "";
+    const W = size(box), narrow = W < 600, H = narrow ? 280 : 340, L = narrow ? 36 : 50, R = 8, TP = 24, B = 36;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, box);
+    const ymax = niceMax(Math.max(...groups.flatMap((g) => g.values)) * 1.12);
+    const sy = (y) => TP + (1 - y / ymax) * (H - TP - B);
+    for (let i = 0; i <= 4; i++) {
+      const v = (ymax * i) / 4;
+      el("line", { x1: L, x2: W - R, y1: sy(v), y2: sy(v), stroke: "#E6DED0" }, svg);
+      el("text", { x: L - 8, y: sy(v) + 4, "text-anchor": "end", class: "ax" }, svg, tick(v, ymax));
+    }
+    const slot = (W - L - R) / labels.length, bw = (slot * 0.76) / groups.length;
+    labels.forEach((lab, i) => {
+      el("text", { x: L + slot * (i + 0.5), y: H - 12, "text-anchor": "middle", class: "ax" }, svg, lab);
+      groups.forEach((g, j) => {
+        const x = L + slot * i + slot * 0.12 + bw * j, v = g.values[i];
+        const rect = el("rect", { x, y: sy(v), width: bw - 3, height: sy(0) - sy(v), fill: g.color, rx: 2 }, svg);
+        el("title", {}, rect, `${lab} ${g.name}：${v.toFixed(digits)} ${unit}`);
+        if (!narrow || groups.length === 1) el("text", { x: x + (bw - 3) / 2, y: sy(v) - 5, "text-anchor": "middle", class: "val" }, svg, v.toFixed(digits));
+      });
+    });
+    const lg = document.createElement("div");
+    lg.className = "legend";
+    lg.innerHTML = groups.map((g) => `<span><i style="background:${g.color}"></i>${g.name}</span>`).join("");
+    box.appendChild(lg);
+    dataTable(box,"月份",labels,groups,unit,digits);
+  }
+
+  // ---------- 1. 全期趨勢（發現 1、2 共用） ----------
+  function setupTrend(root, defaults) {
+    const box = root.querySelector(".chart");
+    const metricSel = root.querySelector("[data-metric]");
+    const rulesChk = root.querySelector("[data-rules]");
+    const chips = [...root.querySelectorAll("[data-group]")];
+    metricSel.value = defaults.metric;
+    chips.forEach((c) => (c.checked = defaults.groups.includes(c.dataset.group)));
+    function draw() {
+      const m = metricSel.value;
+      const definitions = {il_days:"每隊每天平均傷兵人數＝該位置的季內傷兵人日 ÷（30 隊 × 當季例行賽日曆天數）。",il60:"每隊每季長期名單次數＝該季此位置組曾進長期名單的傷兵期數 ÷ 30 隊。2020 年門檻為 45 天。",stints:"每隊每季新傷兵期數＝該季此位置組的新傷兵期數 ÷ 30 隊。2020 年為短球季，累計時間較短。轉名單算同一段。"};
+      root.querySelector(".cap").textContent = definitions[m];
+      const gs = chips.filter((c) => c.checked).map((c) => c.dataset.group);
+      lineChart(box, {
+        xs: Y, unit: METRICS[m].unit, rules: rulesChk.checked,
+        lines: gs.map((g) => ({ name: GROUP_LABEL[g], color: COLOR[g], values: series(m, g) })),
+      });
+      const note = root.querySelector("[data-note]");
+      if (note) note.textContent = m === "stints"
+        ? "注意：次數會跟著最短天數規則（2017 年 10 天、2022 年投手改回 15 天）變多或變少，2021 年的高值也應結合防疫背景解讀。可另看每隊每天人數和長期名單。"
+        : "";
+    }
+    [metricSel, rulesChk, ...chips].forEach((e) => e.addEventListener("change", draw));
+    draw();
+    redraws.push(draw);
+  }
+
+  // ---------- 2. 自己算趨勢 ----------
+  function setupCalc(root) {
+    const $ = (s) => root.querySelector(s);
+    const from = $("[data-from]"), to = $("[data-to]"), metric = $("[data-cmetric]"), group = $("[data-cgroup]");
+    const ex = [...root.querySelectorAll("[data-ex]")];
+    Y.forEach((y) => { from.add(new Option(y, y)); to.add(new Option(y, y)); });
+    function preset(p) {
+      if (p === "main") { from.value = 2016; to.value = 2026; ex.forEach((c) => (c.checked = true)); }
+      if (p === "all") { from.value = 2016; to.value = 2026; ex.forEach((c) => (c.checked = false)); }
+      if (p === "late") { from.value = 2022; to.value = 2026; ex.forEach((c) => (c.checked = false)); }
+      draw();
+    }
+    root.querySelectorAll("[data-preset]").forEach((b) => b.addEventListener("click", () => preset(b.dataset.preset)));
+    function draw() {
+      const m = metric.value, g = group.value, a = +from.value, b = +to.value;
+      const excl = new Set(ex.filter((c) => c.checked).map((c) => +c.dataset.ex));
+      const ys = series(m, g);
+      const idx = Y.map((y, i) => i).filter((i) => Y[i] >= a && Y[i] <= b && !excl.has(Y[i]));
+      const res = $("[data-result]");
+      const hollow = new Set(Y.map((y, i) => i).filter((i) => !idx.includes(i)));
+      const t = trend(idx.map((i) => Y[i]), idx.map((i) => ys[i]));
+      lineChart($(".chart"), {
+        xs: Y, unit: METRICS[m].unit,
+        lines: [{ name: GROUP_LABEL[g] + "（空心點＝沒有算進去）", color: COLOR[g], values: ys, hollow }],
+        fit: t ? { xs: idx.map((i) => Y[i]), t } : null,
+      });
+      if (a > b) { res.textContent="起始年晚於結束年，請調整其中一個年份。"; return; }
+      if (!t) { res.innerHTML = "<p>至少要 3 個球季才能算趨勢，請把範圍放大或少排除幾年。</p>"; return; }
+      const up = t.lo > 0, down = t.hi < 0;
+      res.innerHTML = `
+        <div class="n ${up ? "" : "plain"}">${sign(t.slope)} <small>${METRICS[m].unit}，平均每年的變化</small></div>
+        <p>可能範圍（95% 信賴區間）：${fmt(t.lo)} ～ ${fmt(t.hi)}　｜　用了 ${t.n} 個球季</p>
+        <p class="verdict">${up ? "整個範圍都大於 0 → 支持上升趨勢" : down ? "整個範圍都小於 0 → 支持下降趨勢" : "範圍包含 0 → 看不出確定在增加或減少"}</p>`;
+    }
+    [from, to, metric, group, ...ex].forEach((e) => e.addEventListener("change", draw));
+    preset("main");
+    redraws.push(draw);
+  }
+
+  // ---------- 3. 部位 ----------
+  function setupBody(root) {
+    const cats = Object.keys(D.body);
+    const palette = ["#b54a32", "#4e69a2", "#546893", "#C9A27E", "#8055a1", "#A0522D", "#6B5B95", "#4662b4", "#B08D57", "#5B5B5B"];
+    const wrap = root.querySelector("[data-cats]");
+    const order = ["手肘/前臂", "肩膀", "未註明"].concat(cats.filter((c) => !["手肘/前臂", "肩膀", "未註明"].includes(c)));
+    wrap.innerHTML = order.map((c, i) =>
+      `<label class="chip"><input type="checkbox" value="${c}" ${i < 2 ? "checked" : ""}><span>${c}</span></label>`).join("");
+    const color = Object.fromEntries(order.map((c, i) => [c, palette[i % palette.length]]));
+    function draw() {
+      const sel = [...wrap.querySelectorAll("input:checked")].map((i) => i.value);
+      lineChart(root.querySelector(".chart"), {
+        xs: Y, unit: "次", digits: 0, shade: [2020, 2021],
+        lines: sel.map((c) => ({ name: c, color: color[c], values: D.body[c] })),
+      });
+    }
+    wrap.addEventListener("change", draw);
+    draw();
+    redraws.push(draw);
+  }
+
+  // ---------- 4. 月份 ----------
+  function setupMonth(root) {
+    const who = root.querySelector("[data-who]"), unitSel = root.querySelector("[data-unit]");
+    function draw() {
+      const pct = unitSel.value === "pct";
+      const conv = (arr) => { const s = arr.reduce((a, b) => a + b, 0); return pct ? arr.map((v) => (v / s) * 100) : arr; };
+      const gs = [];
+      if (who.value !== "nonP") gs.push({ name: "投手", color: COLOR.P, values: conv(D.month.P) });
+      if (who.value !== "P") gs.push({ name: "非投手", color: COLOR.nonP, values: conv(D.month.nonP) });
+      barChart(root.querySelector(".chart"), { labels: D.month.labels.map((label,i) => i === 0 ? "1–3月" : i === D.month.labels.length - 1 ? "10月起" : label), groups: gs, unit: pct ? "%" : "次", digits: 1 });
+    }
+    [who, unitSel].forEach((e) => e.addEventListener("change", draw));
+    draw();
+    redraws.push(draw);
+  }
+
+  // ---------- 5. 限制 1：結束日不確定會不會影響結論 ----------
+  function setupSens(root) {
+    const radios = [...root.querySelectorAll("input[name=scen]")];
+    const DROP = { main: "0%", A: "18.8%", B: "25.2%" };
+    function draw() {
+      const k = radios.find((r) => r.checked).value;
+      const s = D.sensitivity[k];
+      lineChart(root.querySelector(".chart"), {
+        xs: Y, unit: "人",
+        lines: [{ name: "投手", color: COLOR.P, values: s.P }, { name: "非投手合計", color: COLOR.nonP, values: s.nonP }],
+      });
+      const days = (arr) => arr.reduce((a, v, i) => a + v * T * D.season_days[i], 0);
+      const share = days(s.P) / (days(s.P) + days(s.nonP));
+      const yi = (a, b) => Y.map((y, i) => i).filter((i) => Y[i] >= a && Y[i] <= b);
+      const before = mean(yi(2017, 2019).map((i) => s.P[i])), after = mean(yi(2022, 2026).map((i) => s.P[i]));
+      const idx = Y.map((y, i) => i).filter((i) => Y[i] !== 2020 && Y[i] !== 2021);
+      const t = trend(idx.map((i) => Y[i]), idx.map((i) => s.P[i]));
+      root.querySelector("[data-sres]").innerHTML = `
+        <div class="card"><div class="big">${DROP[k]}</div><p>拿掉的傷兵天數</p></div>
+        <div class="card"><div class="big">${(share * 100).toFixed(1)}%</div><p>投手占傷兵天數</p></div>
+        <div class="card"><div class="big">${before.toFixed(2)} → ${after.toFixed(2)}</div><p>投手每隊每天人數，2017–19 → 2022–26（${sign((after / before - 1) * 100, 0)}%）</p></div>
+        <div class="card"><div class="big">${sign(t.slope)}</div><p>每年變化，可能範圍 ${fmt(t.lo)} ～ ${fmt(t.hi)}（排除 2020–21）${t.lo > 0 ? "，整個大於 0" : ""}</p></div>`;
+    }
+    radios.forEach((r) => r.addEventListener("change", draw));
+    draw();
+    redraws.push(draw);
+  }
+
+  // =====================================================================
+  // 先認識大聯盟：分區球隊、每年的傷兵名單規定
+  // =====================================================================
+  const TEAMS = D.team_list;
+  const DIV_ORDER = ["美聯東區", "美聯中區", "美聯西區", "國聯東區", "國聯中區", "國聯西區"];
+  const RULES_BY_YEAR = {
+    2016: ["一般短期名單：各位置 15 天", "長期名單：60 天", "腦震盪：7 天名單", "名稱還叫 disabled list"],
+    2017: ["一般短期名單改為 10 天（各位置）", "長期名單：60 天", "腦震盪：7 天名單"],
+    2018: ["一般短期名單：10 天（所有球員）", "長期名單：60 天", "腦震盪：7 天名單"],
+    2019: ["改名：disabled list → injured list", "一般短期名單：10 天（所有球員）", "長期名單：60 天"],
+    2020: ["疫情：只打 60 場", "一般短期名單：10 天（所有球員）", "長期名單縮短為 45 天（API 仍寫 60-day）", "另設 COVID-19 相關名單"],
+    2021: ["一般短期名單：10 天（投手也是）", "長期名單恢復 60 天", "仍有防疫規定"],
+    2022: ["投手和二刀流恢復 15 天（5 月 2 日起；之前因春訓縮短仍用 10 天）", "野手維持 10 天", "長期名單：60 天"],
+    2023: ["投手與二刀流 15 天，其他野手 10 天", "長期名單：60 天", "腦震盪：7 天名單"],
+  };
+  [2024, 2025, 2026].forEach((y) => (RULES_BY_YEAR[y] = RULES_BY_YEAR[2023]));
+
+  function setupBasics(root) {
+    // 分區球隊
+    const grid = root.querySelector("[data-divs]");
+    const divs = [];
+    TEAMS.forEach((t) => {
+      const k = t.league + t.division;
+      let d = divs.find((x) => x.k === k);
+      if (!d) divs.push((d = { k, league: t.league, division: t.division, teams: [] }));
+      d.teams.push(t);
+    });
+    divs.sort((a, b) => DIV_ORDER.indexOf(a.k) - DIV_ORDER.indexOf(b.k));
+    grid.innerHTML = divs.map((d) => `<div class="div card"><h4>${d.k}</h4>${d.teams.map((t) =>
+      `<button type="button" class="team" data-team="${t.id}" title="${t.name}">${t.zh}<small>${t.abbr}</small></button>`).join("")}</div>`).join("");
+    grid.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-team]");
+      if (!b) return;
+      document.dispatchEvent(new CustomEvent("pickteam", { detail: { team: +b.dataset.team } }));
+      location.hash = "teams";
+    });
+    // 每年的規定與數字
+    const bar = root.querySelector("[data-years]"), info = root.querySelector("[data-yearinfo]");
+    bar.innerHTML = Y.map((y) => `<button type="button" data-y="${y}">${y}</button>`).join("");
+    function show(y) {
+      const i = Y.indexOf(y);
+      bar.querySelectorAll("button").forEach((b) => { b.classList.toggle("on", +b.dataset.y === y); b.setAttribute("aria-pressed", String(+b.dataset.y === y)); });
+      const players = TEAMS.reduce((a, t) => a + t.all.players[i], 0);
+      const stints = D.all.stints[i], days = D.all.il_days[i];
+      info.innerHTML = `
+        <div class="card"><h4>${y} 年的規定</h4><ul>${RULES_BY_YEAR[y].map((r) => `<li>${r}</li>`).join("")}</ul></div>
+        <div class="stats three">
+          <div class="card"><div class="big">${y === 2020 ? 60 : 162} 場</div><p>每隊例行賽預定場數；例行賽共 ${D.season_days[i]} 天</p></div>
+          <div class="card"><div class="big">${(players / T).toFixed(1)} 人</div><p>平均每隊有幾位球員進過傷兵名單（全聯盟 ${players.toLocaleString()} 人次）</p></div>
+          <div class="card"><div class="big">${(days / (T * D.season_days[i])).toFixed(2)} 人</div><p>每隊每天平均有幾人在傷兵名單上（傷兵期 ${stints.toLocaleString()} 次）</p></div>
+        </div>`;
+    }
+    bar.addEventListener("click", (e) => { const b = e.target.closest("[data-y]"); if (b) show(+b.dataset.y); });
+    show(2026);
+  }
+
+  // =====================================================================
+  // 各隊比較
+  // =====================================================================
+  const TM = {
+    players: { label: "登錄球員人數", unit: "人", digits: 0, get: (t, g, i) => t[g].players[i] },
+    stints: { label: "傷兵期次數", unit: "次", digits: 0, get: (t, g, i) => t[g].stints[i] },
+    days: { label: "傷兵總天數", unit: "天", digits: 0, get: (t, g, i) => t[g].days[i] },
+    perday: { label: "每天平均傷兵人數", unit: "人", digits: 2, get: (t, g, i) => t[g].days[i] / D.season_days[i] },
+    il60: { label: "長期名單傷兵期", unit: "次", digits: 0, get: (t, g, i) => t[g].il60[i] },
+  };
+  const teamById = Object.fromEntries(TEAMS.map((t) => [t.id, t]));
+  const avg = (m, g, i) => mean(TEAMS.map((t) => TM[m].get(t, g, i)));
+  // 每季「每天平均傷兵人數」÷ 當季 30 隊平均；11 季平均用來排長期名次
+  const ratios = (t, g) => Y.map((y, k) => TM.perday.get(t, g, k) / avg("perday", g, k));
+  const ratio10 = (t, g) => mean(ratios(t, g));
+
+  // 橫條圖：rows=[{id,label,value,color}]，avgV=聯盟平均
+  function hbar(box, { rows, avgV, unit, digits, selected, onPick }) {
+    box.innerHTML = "";
+    const W = size(box), narrow = W < 600, rh = narrow ? 24 : 22, L = narrow ? 92 : 150, R = 54, TP = 26, B = 8;
+    const H = TP + rows.length * rh + B;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, box);
+    const vmax = niceMax(Math.max(...rows.map((r) => r.value), avgV) * 1.05);
+    const sx = (v) => L + (v / vmax) * (W - L - R);
+    for (let k = 0; k <= 4; k++) {
+      const v = (vmax * k) / 4;
+      el("line", { x1: sx(v), x2: sx(v), y1: TP - 4, y2: H - B, stroke: "#EEE7DB" }, svg);
+      el("text", { x: sx(v), y: TP - 10, "text-anchor": "middle", class: "ax" }, svg, tick(v, vmax));
+    }
+    rows.forEach((r, k) => {
+      const y = TP + k * rh, on = r.id === selected;
+      const g = el("g", { class: "hrow", "data-id": r.id, cursor: "pointer" }, svg);
+      el("rect", { x: 0, y, width: W, height: rh, fill: on ? "#F6E3D8" : "transparent" }, g);
+      el("text", { x: L - 8, y: y + rh / 2 + 5, "text-anchor": "end", class: on ? "lab on" : "lab" }, g, r.label);
+      el("rect", { x: L, y: y + 4, width: Math.max(1, sx(r.value) - L), height: rh - 8, fill: on ? "#1f2a45" : r.color, rx: 2 }, g);
+      el("text", { x: sx(r.value) + 5, y: y + rh / 2 + 4, class: "val" }, g, r.value.toFixed(digits));
+    });
+    el("line", { x1: sx(avgV), x2: sx(avgV), y1: TP - 4, y2: H - B, stroke: "#1f2a45", "stroke-dasharray": "5 4" }, svg);
+    el("text", { x: sx(avgV) + 4, y: H - B - 4, class: "rule" }, svg, `聯盟平均 ${avgV.toFixed(digits === 0 ? 1 : 2)}`);
+    svg.addEventListener("click", (e) => { const g = e.target.closest(".hrow"); if (g) onPick(+g.dataset.id); });
+  }
+
+  function setupTeams(root) {
+    const $ = (s) => root.querySelector(s);
+    const season = $("[data-tseason]"), metric = $("[data-tmetric]"), grp = $("[data-tgroup]"),
+      scope = $("[data-tscope]"), sortSel = $("[data-tsort]"), teamA = $("[data-team-a]"), teamB = $("[data-team-b]");
+    Y.forEach((y) => season.add(new Option(y + " 年", y)));
+    season.value = 2026;
+    const byName = [...TEAMS].sort((a, b) => a.abbr.localeCompare(b.abbr));
+    byName.forEach((t) => teamA.add(new Option(`${t.zh}（${t.abbr}）`, t.id)));
+    teamB.add(new Option("聯盟平均", "avg"));
+    byName.forEach((t) => teamB.add(new Option(`${t.zh}（${t.abbr}）`, t.id)));
+    teamA.value = TEAMS.find((t) => t.abbr === "LAD").id;
+    metric.value="perday";
+    const LCOLOR = { 美聯: "#b54a32", 國聯: "#4e69a2" };
+
+    function drawBars() {
+      const i = Y.indexOf(+season.value), m = metric.value, g = grp.value, sc = scope.value;
+      let list = TEAMS.filter((t) => sc === "all" || t.league === sc || t.league + t.division === sc);
+      let rows = list.map((t) => ({ id: t.id, label: `${t.zh} ${t.abbr}`, value: TM[m].get(t, g, i), color: LCOLOR[t.league], t }));
+      if (sortSel.value === "desc") rows.sort((a, b) => b.value - a.value);
+      if (sortSel.value === "asc") rows.sort((a, b) => a.value - b.value);
+      if (sortSel.value === "div") rows.sort((a, b) => DIV_ORDER.indexOf(a.t.league + a.t.division) - DIV_ORDER.indexOf(b.t.league + b.t.division));
+      hbar($("[data-tbars]"), { rows, avgV: avg(m, g, i), unit: TM[m].unit, digits: TM[m].digits, selected: +teamA.value,
+        onPick: (id) => { teamA.value = id; update(); teamA.focus(); } });
+      $("[data-tnote]").textContent = (+season.value === 2020 && m !== "perday")
+        ? "2020 年只打 60 場，次數和天數本來就比較少；跨年比較請改用「每天平均傷兵人數」。" : "";
+    }
+
+    function drawTeam() {
+      const m = metric.value, g = grp.value, i = Y.indexOf(+season.value);
+      const a = teamById[+teamA.value];
+      const vals = (t) => Y.map((y, k) => TM[m].get(t, g, k));
+      const lines = [{ name: `${a.zh}（${a.abbr}）`, color: "#1f2a45", values: vals(a) }];
+      if (teamB.value === "avg") lines.push({ name: "聯盟平均", color: "#b54a32", digits: TM[m].digits === 0 ? 1 : 2, values: Y.map((y, k) => avg(m, g, k)), dash: "6 5" });
+      else { const b = teamById[+teamB.value]; lines.push({ name: `${b.zh}（${b.abbr}）`, color: "#4e69a2", values: vals(b) }); }
+      lineChart($("[data-tline]"), { xs: Y, unit: TM[m].unit, digits: TM[m].digits, lines });
+      // 排名（1 = 最多）
+      const v = TM[m].get(a, g, i), av = avg(m, g, i);
+      const rank = 1 + TEAMS.filter((t) => TM[m].get(t, g, i) > v).length;
+      const tenRank = 1 + TEAMS.filter((t) => ratio10(t, g) > ratio10(a, g)).length;
+      const diff = av ? (v / av - 1) * 100 : 0;
+      $("[data-tcard]").innerHTML = `
+        <div class="card"><div class="big">${v.toFixed(TM[m].digits)} ${TM[m].unit}</div><p>${a.zh} ${season.value} 年的${TM[m].label}（${{ all: "全部", P: "投手", nonP: "非投手" }[g]}）</p></div>
+        <div class="card"><div class="big plain">第 ${rank} 名</div><p>30 隊中由多到少的排名（1＝最多）</p></div>
+        <div class="card"><div class="big ${diff > 0 ? "" : "plain"}">${sign(diff, 0)}%</div><p>和聯盟平均（${av.toFixed(TM[m].digits === 0 ? 1 : 2)}）比較</p></div>
+        <div class="card"><div class="big plain">第 ${tenRank} 名</div><p>以每日傷兵人數計，11 季相對於聯盟平均的指數為 ${(ratio10(a, g) * 100).toFixed(0)}%（見熱度表最右欄）</p></div>`;
+    }
+
+    // 熱度圖：每格＝該隊該季「每天平均傷兵人數」÷ 當季聯盟平均
+    function drawHeat() {
+      const g = grp.value, box = $("[data-theat]");
+      const rows = [...TEAMS].map((t) => ({ t, r: ratios(t, g) }));
+      rows.sort((a, b) => mean(b.r) - mean(a.r));
+      const col = (r) => {
+        const x = Math.max(-1, Math.min(1, (r - 1) / 0.5));
+        const bg = x >= 0 ? `rgba(185,70,26,${0.12 + 0.85 * x})` : `rgba(79,109,122,${0.12 + 0.6 * -x})`;
+        return `background:${bg};color:${Math.abs(x) > 0.6 ? "#fff" : "#1f2a45"}`;
+      };
+      box.innerHTML = `<table class="heat"><thead><tr><th></th>${Y.map((y) => `<th>${String(y).slice(2)}</th>`).join("")}<th>平均</th></tr></thead><tbody>` +
+        rows.map(({ t, r }) => `<tr><th data-team="${t.id}">${t.zh}</th>${r.map((v, k) =>
+          `<td style="${col(v)}" data-team="${t.id}" data-y="${Y[k]}" title="${t.zh} ${Y[k]}：聯盟平均的 ${(v * 100).toFixed(0)}%">${(v * 100).toFixed(0)}</td>`).join("")}
+          <td class="avg">${(mean(r) * 100).toFixed(0)}</td></tr>`).join("") + "</tbody></table>";
+    }
+
+    function update() { drawBars(); drawTeam(); }
+    [season, metric, scope, sortSel, teamA, teamB].forEach((e) => e.addEventListener("change", update));
+    grp.addEventListener("change", () => { update(); drawHeat(); });
+    $("[data-theat]").addEventListener("click", (e) => {
+      const c = e.target.closest("[data-team]");
+      if (!c) return;
+      teamA.value = c.dataset.team;
+      if (c.dataset.y) season.value = c.dataset.y;
+      update();
+      root.querySelector("[data-team-a]").focus();
+    });
+    document.addEventListener("pickteam", (e) => { teamA.value = e.detail.team; update(); });
+    update(); drawHeat();
+    redraws.push(update);
+  }
+
+  // =====================================================================
+  // 制度改變：時間軸、資料裡看得到的變化、2022 機械效果試算
+  // =====================================================================
+  const G04 = "https://github.com/aafe9222-maker/mlb-il-trend/blob/main/docs/04_查證紀錄.md";
+  const CHANGES = [
+    { key: "2011", label: "2011", years: [], title: "新增 7 天腦震盪名單",
+      what: "腦震盪的球員可以先放進 7 天名單，不用一放就是 15 天。",
+      seen: "看得到：每年都有 7 天名單，但很少（投手加野手每季約 6–25 次）。",
+      effect: "在資料期間（2016 年起）之前就有了，研究期間沿用。",
+      src: [["MLB Glossary：7-day IL", "https://www.mlb.com/glossary/injuries/7-day-injured-list"]] },
+    { key: "2017", label: "2017", years: [2017], title: "15 天名單改成 10 天",
+      what: "2017–2021 年勞資協議把一般傷病的短期名單門檻從 15 天縮短成 10 天。",
+      seen: "看得到：2016 年大多數傷兵期從 15 天名單開始，2017 年起變成 10 天名單（下面的圖切到「次數」就看得到顏色整個換掉）。",
+      effect: "傷兵期的「次數」變多：2016→2017 全聯盟 +27%。輕傷可以只休 10 天，球隊也比較容易用傷兵名單調整名冊。所以我用「天數」當主指標，次數只當對照。",
+      src: [["MLB Glossary：10-day IL", "https://www.mlb.com/glossary/injuries/10-day-injured-list"], ["Wikipedia：Injured list", "https://en.wikipedia.org/wiki/Injured_list"]] },
+    { key: "2019", label: "2019", years: [2019], title: "disabled list 改名為 injured list",
+      what: "名稱從「傷殘名單」改成「傷兵名單」，規則本身沒變。",
+      seen: "部分：API 的文字沒有統一，2021 年仍有 99 筆寫「disabled list」，2016–2018 也有被改寫成「injured」的紀錄。",
+      effect: "只影響文字。我的分類規則兩種寫法都接受，所以不影響數字。",
+      src: [["MLB Glossary：60-day IL", "https://www.mlb.com/glossary/injuries/60-day-injured-list"]] },
+    { key: "2020", label: "2020", years: [2020], title: "疫情短球季：60 場、長期名單 45 天、新冠名單",
+      what: "球季只打 60 場；一般短期名單為 10 天；60 天名單縮短為 45 天；另外設新冠名單（沒有最短、最長天數）。",
+      seen: "10 天看得到；但資料裡一筆「45-day」都沒有，仍寫 60-day；新冠名單也沒有獨立標示。",
+      effect: "球季短，所以每年都用「每隊每天」標準化。2020 年寫成 60-day 的都當長期名單處理。主要趨勢排除 2020–21 兩個疫情球季，另外也算了包含它們的版本（圖上空心點）。",
+      src: [["MLB.com：2020 球季新規則", "https://www.mlb.com/news/faq-for-2020-baseball-season"], ["FanGraphs：2020 名冊規則", "https://blogs.fangraphs.com/understanding-this-years-revised-roster-rules"]] },
+    { key: "2021", label: "2021", years: [2021], title: "仍是 10 天，長期名單恢復 60 天",
+      what: "投手也還是 10 天名單；長期名單恢復 60 天；仍有防疫規範。",
+      seen: "看得到：2021 年投手的傷兵期 626 次從 10 天名單開始，15 天名單 0 次。",
+      effect: "2021 年傷兵期次數是十一季最多，而且結束日要靠推定的比例最高（64%，分母是季內傷兵日數）。所以和 2020 年一起排除在主要趨勢外，另做敏感度分析。",
+      src: [["MLB.com：2021 健康安全規範", "https://www.mlb.com/amp/news/health-and-safety-protocols-for-2021-mlb-season.html"]] },
+    { key: "2022", label: "2022", years: [2022], title: "投手和二刀流恢復 15 天，野手維持 10 天",
+      what: "新勞資協議讓投手和二刀流球員回到 15 天名單。但因為封館縮短春訓，投手的 10 天名單用到 5 月 1 日，5 月 2 日起才改成 15 天。",
+      seen: "看得到：2022 年投手有 143 次從 10 天名單開始，與當年存在過渡期的規則相容；2023 年起投手幾乎都是 15 天名單。可用逐筆日期進一步確認。",
+      effect: "投手的次數下降、每次待的天數變長。最短天數變長會讓輕傷的天數「機械性」增加，以 2017–19 年的短期個案固定試算，估計約每隊每天 +0.08 人，兩時期實際差約 +1.69 人（算法見下方）。",
+      src: [["MLB Glossary：15-day IL", "https://www.mlb.com/glossary/injuries/15-day-injured-list"], ["MLB.com：2022 年 5 月名冊規則", "https://www.mlb.com/marlins/news/mlb-extends-14-pitcher-limit"]] },
+    { key: "every", label: "每年", years: [], title: "世界大賽後 5 天內，60 天名單的球員移回 40 人名單",
+      what: "休賽季沒有傷兵名單；世界大賽結束後 5 天內，60 天名單上的球員都要移回 40 人名單。",
+      seen: "看得到：很多 60 天傷兵期都在 11 月初「啟用」。",
+      effect: "這是我的規則 R8「傷兵期不跨季」的依據：每個傷兵期只算開始那一年的例行賽，不會把休賽季算成傷兵天數。",
+      src: [["SI：Cubs 季後啟用 Justin Steele", "https://www.si.com/mlb/cubs/onsi/news/why-cubs-activated-justin-steele-from-60-day-il-in-post-world-series-move"], ["MLB.com：Red Sox 季後恢復 6 名球員", "https://www.mlb.com/press-release/press-release-red-sox-reinstate-six-players-from-60-day-injured-list"]] },
+  ];
+  const LIST_COLOR = { 7: "#9AA5B1", 10: "#4e69a2", 15: "#b54a32", 60: "#1f2a45" };
+  const LIST_NAME = { 7: "7 天（腦震盪）", 10: "10 天", 15: "15 天", 60: "60 天" };
+
+  // 堆疊長條圖：stacks = [{name,color,values}]
+  function stackChart(box, { xs, stacks, unit, digits = 0, pct = false, mark = [] }) {
+    box.innerHTML = "";
+    const W = size(box), narrow = W < 600, H = narrow ? 280 : 330, L = narrow ? 38 : 50, R = 8, TP = 16, B = 34;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, box);
+    const tot = xs.map((x, i) => stacks.reduce((a, s) => a + s.values[i], 0));
+    const val = (s, i) => (pct ? (tot[i] ? (s.values[i] / tot[i]) * 100 : 0) : s.values[i]);
+    const ymax = pct ? 100 : niceMax(Math.max(...tot) * 1.05);
+    const sy = (y) => TP + (1 - y / ymax) * (H - TP - B);
+    const slot = (W - L - R) / xs.length, bw = slot * 0.7;
+    xs.forEach((x, i) => { if (mark.includes(x)) el("rect", { x: L + slot * i, y: TP, width: slot, height: H - TP - B, fill: "#F6E3D8" }, svg); });
+    for (let k = 0; k <= 4; k++) {
+      const v = (ymax * k) / 4;
+      el("line", { x1: L, x2: W - R, y1: sy(v), y2: sy(v), stroke: "#E6DED0" }, svg);
+      el("text", { x: L - 8, y: sy(v) + 4, "text-anchor": "end", class: "ax" }, svg, tick(v, ymax) + (pct ? "%" : ""));
+    }
+    xs.forEach((x, i) => {
+      const cx = L + slot * i + (slot - bw) / 2;
+      if (!narrow || i % 2 === 0) el("text", { x: cx + bw / 2, y: H - 12, "text-anchor": "middle", class: "ax" }, svg, String(x));
+      let acc = 0;
+      stacks.forEach((s) => {
+        const v = val(s, i);
+        if (v <= 0) return;
+        const r = el("rect", { x: cx, y: sy(acc + v), width: bw, height: sy(acc) - sy(acc + v), fill: s.color }, svg);
+        el("title", {}, r, `${x} ${s.name}：${s.values[i]} ${unit}（${tot[i] ? ((s.values[i] / tot[i]) * 100).toFixed(0) : 0}%）`);
+        acc += v;
+      });
+    });
+    const lg = document.createElement("div");
+    lg.className = "legend";
+    lg.innerHTML = stacks.map((s) => `<span><i style="background:${s.color};height:10px"></i>${s.name}</span>`).join("") + `<span>滑鼠移到長條上看數字</span>`;
+    box.appendChild(lg);
+    dataTable(box,"年度",xs,stacks.map(s=>({name:s.name,values:xs.map((_,i)=>val(s,i))})),pct?"%":unit,pct?1:0);
+  }
+
+  function setupRules(root) {
+    const R = D.rules;
+    const $ = (s) => root.querySelector(s);
+    const bar = $("[data-changes]"), card = $("[data-change]");
+    const who = $("[data-rwho]"), view = $("[data-rview]"), chart = $("[data-rchart]");
+    let marked = [2022];
+    bar.innerHTML = CHANGES.map((c) => `<button type="button" data-k="${c.key}"><b>${c.label}</b><span>${c.title}</span></button>`).join("");
+    function pick(k) {
+      const c = CHANGES.find((x) => x.key === k);
+      bar.querySelectorAll("button").forEach((b) => { b.classList.toggle("on", b.dataset.k === k); b.setAttribute("aria-pressed", String(b.dataset.k === k)); });
+      card.innerHTML = `<h4>${c.label === "每年" ? "每年" : c.label + " 年"}：${c.title}</h4>
+        <dl><dt>改了什麼</dt><dd>${c.what}</dd><dt>資料裡看得到嗎</dt><dd>${c.seen}</dd><dt>對這份分析的影響</dt><dd>${c.effect}</dd>
+        <dt>出處</dt><dd>${c.src.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("、")}；查證過程見 <a href="${G04}" target="_blank" rel="noopener">04 查證紀錄</a></dd></dl>`;
+      marked = c.years;
+      draw();
+    }
+    function draw() {
+      const g = who.value;
+      if (view.value === "median") {
+        lineChart(chart, { xs: Y, unit: "天", digits: 1, rules: true,
+          lines: [{ name: "投手", color: COLOR.P, values: R.median.P }, { name: "非投手", color: COLOR.nonP, values: R.median.nonP }] });
+        $("[data-rcap]").textContent = "每次傷兵期在例行賽內待幾天的中位數（一半比這短、一半比這長）。2020 年球季短，所以特別低。這張圖不分投手野手切換，兩條都畫。";
+        return;
+      }
+      stackChart(chart, { xs: Y, unit: "次", pct: view.value === "pct", mark: marked,
+        stacks: [60, 15, 10, 7].map((k) => ({ name: LIST_NAME[k], color: LIST_COLOR[k], values: R.lists[g][k] })) });
+      $("[data-rcap]").textContent = `${g === "P" ? "投手" : "非投手"}每季的傷兵期，依「第一次登錄的名單」分顏色；後來轉 60 天名單的仍算在第一次的名單。淡紅底是上面選到的年份。`;
+    }
+    bar.addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b) pick(b.dataset.k); });
+    who.addEventListener("change", draw);
+    view.addEventListener("change", () => { who.disabled = view.value === "median"; draw(); });
+    pick("2017");
+    redraws.push(draw);
+
+    // 2022 機械效果上限：次數取 2017–19 最多的一年、每次多算滿 5 天
+    const i17 = Y.indexOf(2017), base = [0, 1, 2].map((k) => R.short_P[i17 + k]);
+    const days = mean([0, 1, 2].map((k) => D.season_days[i17 + k]));
+    const ps = series("il_days", "P");
+    const pick5 = (a, b) => mean(Y.map((y, i) => (y >= a && y <= b ? ps[i] : null)).filter((v) => v != null));
+    const observed = pick5(2022, 2026) - pick5(2017, 2019);
+    const n = Math.max(...base), v = (n * 5) / (T * days);
+    $("[data-mout]").innerHTML = `
+      <ol class="steps">
+        <li><b>試算的基準：</b>挑出季內登錄 10–14 天的投手傷兵期，作為短期個案的近似。2017、2018、2019 年分別是 ${base.join("、")} 次，取最多的 <b>${n} 次</b>。</li>
+        <li><b>每次多算幾天：</b>10 天變 15 天，最多多 <b>5 天</b>，假設每一次都多算滿。</li>
+        <li><b>換算成每隊每天：</b>${n} 次 × 5 天 ÷（30 隊 × ${days.toFixed(0)} 天）＝ <b>+${v.toFixed(2)} 人</b></li>
+      </ol>
+      <div class="mbar"><span>情境試算</span><i style="width:${Math.max((v / observed) * 100, 0.6)}%"></i><em>+${v.toFixed(2)}</em></div>
+      <div class="mbar obs"><span>實際多出來</span><i style="width:100%"></i><em>+${observed.toFixed(2)}</em></div>
+      <p class="wsum"><b>結論：</b>在這項固定登錄行為的試算中，增加的天數約相當於觀察差距的 ${((v / observed) * 100).toFixed(0)}%。其餘差距可能來自球員健康、名單使用方式等多種因素，這份資料無法分解各自的影響。（實際增幅＝投手每隊每天傷兵人數 2022–26 平均 ${pick5(2022, 2026).toFixed(2)} − 2017–19 平均 ${pick5(2017, 2019).toFixed(2)}）</p>`;
+  }
+
+  // =====================================================================
+  // 2020 年為什麼跳這麼高：用資料拆解（不是因果證明）
+  // =====================================================================
+  function setupWhy(root) {
+    const R = D.rules, $ = (q) => root.querySelector(q);
+    const KEY = { il_days: "days", il60: "il60", stints: "stints" };
+    const i20 = Y.indexOf(2020), d = D.season_days;
+    const adj = (m, g) => raw(m, g).map((v, i) => METRICS[m].per(v - R.noreason[g][KEY[m]][i], d[i]));
+    const avgY = (arr, a, b) => mean(Y.map((y, i) => (y >= a && y <= b ? arr[i] : null)).filter((v) => v != null));
+    const metric = $("[data-wmetric]"), drop = $("[data-wdrop]");
+    function draw() {
+      const m = metric.value, lines = [{ name: "投手：全部傷兵期", color: COLOR.P, values: series(m, "P") }];
+      if (drop.checked) lines.push({ name: "投手：拿掉沒寫原因的", color: "#1f2a45", values: adj(m, "P"), dash: "6 5" });
+      lineChart($("[data-wchart]"), { xs: Y, unit: METRICS[m].unit, digits: 2, lines, shade: [2020, 2022] });
+    }
+    metric.addEventListener("change", draw); drop.addEventListener("change", draw);
+    draw(); redraws.push(draw);
+
+    // 三個原因的數字都從資料算，不寫死
+    const n = (g, k) => R.noreason[g][k][i20], tot = raw("stints", "P")[i20];
+    const op = R.opening_P;
+    const op16 = op.slice(0, 3);
+    const il60 = series("il60", "P"), days = series("il_days", "P"), daysAdj = adj("il_days", "P");
+    const pct = (a, b) => ((a / b - 1) * 100).toFixed(0);
+    const normal = R.noreason.P.stints.filter((v, i) => Y[i] < 2020 || Y[i] > 2022);
+    $("[data-wwhy]").innerHTML = `
+      <div class="card"><div class="big">${d[i20]} 天</div><h4>短球季的登錄時間較短</h4>
+        <p>2020 年 7 月 23 日才開季。開季當天（含之前）就在名單上的投手傷兵期有 ${op[i20]} 次，2016–2018 年同期為每季 ${Math.min(...op16)}–${Math.max(...op16)} 次，均為 30 隊合計。2020 年例行賽只有 ${d[i20]} 個日曆天。（推測：可能包含停擺和夏季集訓期間的傷，資料無法確認受傷日期）</p></div>
+      <div class="card"><div class="big">45 天</div><h4>當季長期名單門檻降為 45 天</h4>
+        <p>2020 年長期名單只要待 45 天（資料仍寫 60-day），門檻比平常低，在只有 ${d[i20]} 天的球季，等於大半季都不能出賽。投手長期名單在 2020 年每隊該季平均 ${il60[i20].toFixed(2)} 次，2019 年是 ${il60[i20 - 1].toFixed(2)} 次。所以 2020 年的長期名單要考慮門檻差異。</p></div>
+      <div class="card"><div class="big">${((n("P", "stints") / tot) * 100).toFixed(0)}%</div><h4>部分登錄缺少原因</h4>
+        <p>2020 年投手 ${tot} 次傷兵期，有 ${n("P", "stints")} 次沒寫原因（2021 年 ${R.noreason.P.stints[i20 + 1]} 次）；2016–19、2023–26 年每季只有 ${Math.min(...normal)}–${Math.max(...normal)} 次。這些紀錄的原因不明，無法辨認其中有幾次與 COVID-19 有關。拿掉它們，2020 年投手每隊每天傷兵人數從 ${days[i20].toFixed(2)} 變 ${daysAdj[i20].toFixed(2)} 人。</p></div>`;
+    const a1 = avgY(daysAdj, 2017, 2019), a2 = avgY(daysAdj, 2022, 2026);
+    const tr = trend(Y.filter((y) => y !== 2020 && y !== 2021), daysAdj.filter((v, i) => Y[i] !== 2020 && Y[i] !== 2021));
+    $("[data-wsum]").innerHTML = `<b>拿掉原因空白的紀錄後，兩時期仍有差距。</b>把沒寫原因的傷兵期全部拿掉，投手每隊每天傷兵人數 2017–19 平均 ${a1.toFixed(2)} → 2022–26 平均 ${a2.toFixed(2)} 人（+${pct(a2, a1)}%，主分析是 +45%）；全期趨勢 ${sign(tr.slope)} 人／年，可能範圍 ${fmt(tr.lo)} ～ ${fmt(tr.hi)}，${tr.lo > 0 ? "整個大於 0，仍然支持上升趨勢" : "範圍包含 0"}。這項比較無法分離疫情、制度與其他因素的影響。`;
+  }
+
+  window.SITE = { trend, series, Y, TM, avg, TEAMS, refresh: () => redraws.forEach(f => f()) };
+  document.querySelectorAll("[data-why]").forEach(setupWhy);
+  document.querySelectorAll("[data-rules-sec]").forEach(setupRules);
+  document.querySelectorAll("[data-basics]").forEach(setupBasics);
+  document.querySelectorAll("[data-teams]").forEach(setupTeams);
+  document.querySelectorAll("[data-trend]").forEach((r) => setupTrend(r, JSON.parse(r.dataset.trend)));
+  document.querySelectorAll("[data-calc]").forEach(setupCalc);
+  document.querySelectorAll("[data-body]").forEach(setupBody);
+  document.querySelectorAll("[data-month]").forEach(setupMonth);
+  document.querySelectorAll("[data-sens]").forEach(setupSens);
+})();
+
+</script><script>
+(function () {
+  const seasonScope = document.getElementById('season-scope');
+  const seasonKind = document.getElementById('season-kind');
+  function showSeasons() {
+    const d = window.SITE_DATA;
+    const average = seasonScope.value === 'team';
+    const values = d.all[seasonKind.value].map(n => average ? n / d.teams : n);
+    const top = Math.max(...values);
+    const kind = seasonKind.selectedOptions[0].textContent;
+    document.getElementById('season-unit').textContent = kind + '　／　' + (average ? '每季總次數 ÷ 30 隊（次／隊）' : '30 隊每季總次數（次）');
+    document.getElementById('annual-rows').innerHTML = d.seasons.map((year,i) => {
+      const value = values[i];
+      return `<div class="season-row"><span>${year}</span><span class="bar-track" aria-hidden="true"><i style="width:${100*value/top}%"></i></span><strong>${value.toLocaleString('zh-TW',{minimumFractionDigits:average?2:0,maximumFractionDigits:average?2:0})}</strong></div>`;
+    }).join('');
+  }
+  [seasonScope,seasonKind].forEach(el => el.addEventListener('change',showSeasons));
+  showSeasons();
+  const chapters = [
+    [['home','總覽']],
+    [['answers','看解答']],
+    [['basics','第一次看 IL'],['rules','歷年規則']],
+    [['f1','投手負擔'],['f2','長期名單'],['f3','投手部位'],['f4','登錄月份'],['conclusion','小結'],['advice','防護應用']],
+    [['teams','球隊比較']],
+    [['method','方法'],['limits','限制與檢查'],['files','專案檔案']]
+  ];
+  const menu=document.querySelector('.section-nav');
+  const main=document.querySelector('main');
+  const pageNames=chapters.flat();
+  function showPage(moveFocus) {
+    const key=location.hash.slice(1);
+    const id=pageNames.some(([k])=>k===key)?key:'home';
+    const chapter=chapters.find(items=>items.some(([k])=>k===id));
+    document.querySelectorAll('main > section').forEach(s=>s.hidden=s.id!==id);
+    document.querySelectorAll('.mast nav a').forEach(a=>{
+      if(a.hash==='#'+chapter[0][0]) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+    menu.replaceChildren();
+    if(chapter.length>1) chapter.forEach(([k,label])=>{
+      const a=document.createElement('a');a.href='#'+k;a.textContent=label;
+      if(k===id) a.setAttribute('aria-current','page');menu.appendChild(a);
+    });
+    const heading=document.querySelector('#'+id+' h1, #'+id+' h2');
+    document.title=(id==='home'?'研究總覽':heading.textContent)+'｜MLB 傷兵觀察';
+    document.querySelector('.pagefoot').hidden=id==='home';
+    if(window.SITE) window.SITE.refresh();
+    if(moveFocus){main.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}
+  }
+  document.querySelector('.skip').addEventListener('click',e=>{
+    e.preventDefault();main.focus();main.scrollIntoView();
+  });
+  addEventListener('hashchange',()=>showPage(true));
+  document.addEventListener('pickteam',()=>{location.hash='teams'});
+  document.addEventListener('toggle',e=>{if(e.target.classList?.contains('fold') && e.target.open) window.SITE?.refresh();},true);
+  showPage(!!location.hash);
+})();
+
+</script><script id="ans-position-data" type="application/json">{"2016":[[291,18881],[85,4059],[109,5043],[44,1885],[4,158],[0,0]],"2017":[[371,19271],[127,5246],[124,4998],[46,1314],[8,316],[0,0]],"2018":[[424,22405],[136,5151],[119,4383],[35,1587],[6,120],[0,0]],"2019":[[389,22364],[142,5568],[119,5085],[52,1650],[6,270],[0,0]],"2020":[[300,8648],[95,1829],[79,1466],[32,804],[0,0],[0,0]],"2021":[[678,30404],[259,7245],[194,5917],[70,1855],[4,73],[0,0]],"2022":[[552,29100],[209,5896],[145,4662],[63,2399],[1,10],[0,0]],"2023":[[497,31101],[166,6195],[126,4498],[46,1872],[10,390],[0,0]],"2024":[[478,31684],[147,5829],[102,3441],[39,1560],[3,63],[0,0]],"2025":[[452,31184],[163,5751],[150,5739],[44,1495],[1,84],[0,0]],"2026":[[484,32221],[148,6311],[144,6118],[49,1800],[13,736],[1,15]]}</script>
+<script>(() => {
+  const byId = id => document.getElementById(id);
+  const positions = JSON.parse(byId('ans-position-data').textContent);
+  const codes = ['P', 'IF', 'OF', 'C', 'DH', 'TWP'];
+  const labels = ['投手', '內野手', '外野手', '捕手', '指定打擊', '投打二刀流'];
+  const seasonData = window.SITE_DATA;
+  const years = seasonData.seasons.map(String);
+  const dayMs = 86400000;
+  const number = value => value.toLocaleString('en-US');
+  const selected = year => year === 'all' ? years : [year];
+  const description = year => year === 'all' ? '全部 11 季合計' : year + ' 球季';
+  function tableRow(label, numbers) {
+    const row = document.createElement('tr');
+    const heading = document.createElement('th');
+    heading.scope = 'row';
+    heading.textContent = label;
+    row.append(heading);
+    for (const n of numbers) {
+      const cell = row.insertCell();
+      cell.textContent = number(n);
+    }
+    return row;
+  }
+  byId('ans-year').addEventListener('change', e => {
+    const year = e.target.value;
+    const rows = codes.map((_, i) => [0, 1].map(k => selected(year).reduce((n,y) => n + positions[y][i][k], 0)));
+    byId('ans-pos-caption').textContent = '全聯盟 · ' + description(year);
+    byId('ans-pos').replaceChildren(...rows.map((values,i) => tableRow(labels[i],values)));
+    byId('ans-count').textContent = number(rows.reduce((n,r) => n + r[0], 0));
+    byId('ans-days').textContent = number(rows.reduce((n,r) => n + r[1], 0));
+  });
+
+  // Transaction descriptions may contain commas, quotes, and line breaks.
+  function parseCSV(input) {
+    const text = input.replace(/^\uFEFF/,'');
+    const rows = [];
+    let record = [], field = '', quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const char = text[i];
+      if (char === '"') {
+        if (quoted && text[i+1] === '"') { field += '"'; i++; }
+        else quoted = !quoted;
+      } else if (char === ',' && !quoted) {
+        record.push(field); field = '';
+      } else if (char === '\n' && !quoted) {
+        record.push(field.replace(/\r$/, '')); rows.push(record); record = []; field = '';
+      } else field += char;
+    }
+    if (quoted) throw Error('CSV 引號未閉合，請使用專案匯出的原檔。');
+    if (record.length || field) { record.push(field.replace(/\r$/, '')); rows.push(record); }
+    return rows;
+  }
+  function utcDay(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) throw Error('日期格式須為 YYYY-MM-DD。');
+    const time = Date.parse(value+'T00:00:00Z');
+    if (!Number.isFinite(time) || new Date(time).toISOString().slice(0,10) !== value) throw Error('明細含無效日期。');
+    return time / dayMs;
+  }
+  function monthlyDays(text) {
+    const [headers, ...rows] = parseCSV(text);
+    const required = ['season','position_group','start','end','season_days_on_il','start_tx_id'];
+    if (!headers || !required.every(k => headers.includes(k))) throw Error('請選取包含開始日、結束日、位置及季內日數的 il_stints.csv。');
+    const fields = Object.fromEntries(required.map(k => [k,headers.indexOf(k)]));
+    const result = {}, counts = {}, windows = {}, seen = new Set();
+    years.forEach((year,i) => {
+      result[year] = Array.from({length:12},() => Array(6).fill(0));
+      counts[year] = Array(6).fill(0);
+      const opening = utcDay(seasonData.rules.opening_date[i]);
+      windows[year] = [opening,opening + seasonData.season_days[i]];
+    });
+    for (const row of rows) {
+      if (row.length === 1 && !row[0].trim()) continue;
+      const year = row[fields.season], group = codes.indexOf(row[fields.position_group]);
+      if (group < 0) continue; // Same six position groups as the published analysis.
+      if (!years.includes(year)) throw Error('球季與本專題範圍不符。');
+      const id = row[fields.start_tx_id];
+      if (!id || seen.has(id)) throw Error('明細中有重複或缺少編號的登錄。');
+      seen.add(id);
+      const [opening,closing] = windows[year];
+      if (!row[fields.start].startsWith(year+'-')) throw Error('登錄日期與球季不符。');
+      let day = Math.max(opening, utcDay(row[fields.start]));
+      const end = row[fields.end] ? Math.min(closing,utcDay(row[fields.end])) : closing;
+      if (end <= day || end - day !== Number(row[fields.season_days_on_il])) throw Error('逐筆日期與專案的季內傷兵日數不符。');
+      counts[year][group]++;
+      while (day < end) {
+        const month = new Date(day * dayMs).getUTCMonth();
+        const next = Math.min(end, Date.UTC(Number(year),month+1,1) / dayMs);
+        result[year][month][group] += next - day;
+        day = next;
+      }
+    }
+    for (const year of years) {
+      codes.forEach((_,g) => {
+        const sum = result[year].reduce((n,month) => n+month[g],0);
+        if (sum !== positions[year][g][1] || counts[year][g] !== positions[year][g][0]) {
+          throw Error(year + ' 年' + labels[g] + '的加總與本版資料不符，請確認明細完整且版本相同。');
+        }
+      });
+    }
+    return result;
+  }
+  let monthly;
+  function renderMonths() {
+    const year = byId('ans-month-year').value;
+    const rows = Array.from({length:12},(_,m) => codes.map((_,g) => selected(year).reduce((n,y) => n + monthly[y][m][g], 0)));
+    const totals = rows.map(values => values.reduce((n,v) => n+v,0));
+    const peak = Math.max(...totals);
+    const months = totals.flatMap((v,m) => v === peak ? [(m+1)+' 月'] : []);
+    byId('ans-peak').textContent = description(year)+'，傷兵人日最多的月份為'+months.join('、')+'（'+number(peak)+' 人日）。';
+    byId('ans-days-caption').textContent = description(year) + ' · 依實際缺陣月份累計';
+    byId('ans-days-table').replaceChildren(...rows.map((values,m) => tableRow((m+1)+' 月',[...values,totals[m]])));
+  }
+  byId('ans-month-year').addEventListener('change',renderMonths);
+  byId('ans-file').addEventListener('change',async e => {
+    const input = e.currentTarget, file = input.files[0];
+    if (!file) return;
+    byId('ans-month-result').hidden = true;
+    byId('ans-status').textContent = '正在核對各季總數…';
+    try {
+      const result = monthlyDays(await file.text());
+      if (input.files[0] !== file) return;
+      monthly = result;
+      renderMonths();
+      byId('ans-status').textContent = '已核對全部 11 季、六種位置的次數與人日。';
+      byId('ans-month-result').hidden = false;
+    } catch (error) {
+      if (input.files[0] === file) byId('ans-status').textContent = error.message;
+    }
+  });
+  byId('ans-download').addEventListener('click',() => {
+    if (!monthly) return;
+    const lines = [['球季','月份',...labels,'合計']];
+    for (const y of years) monthly[y].forEach((values,i) => lines.push([y,i+1,...values,values.reduce((n,v) => n+v,0)]));
+    const url = URL.createObjectURL(new Blob(['\uFEFF'+lines.map(row => row.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = url; link.download = 'MLB_各季各月傷兵人日.csv'; link.click();
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+  });
+})();
+</script></body></html>

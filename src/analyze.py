@@ -142,6 +142,14 @@ def main():
     body = pit.groupby(["season", "body"]).size().unstack(fill_value=0)
     body.to_csv(OUT_DIR / "pitcher_body_part.csv", encoding="utf-8-sig")
 
+    # 各位置 × 部位 × 球季的次數與季內傷兵人日（探索性；給防護員看部位趨勢）
+    allb = s.assign(body=s["injury_text"].map(label_body))
+    bp = allb[allb["is_first_season"]].groupby(["season", "position_group", "body"]).size().rename("stints")
+    bd = allb.groupby(["season", "position_group", "body"])["season_days_on_il"].sum().rename("il_days")
+    bpos = pd.concat([bp, bd], axis=1).fillna(0).astype(int)
+    assert int(bpos["stints"].sum()) == len(first) and int(bpos["il_days"].sum()) == int(s["season_days_on_il"].sum())
+    bpos.to_csv(OUT_DIR / "body_part_by_position.csv", encoding="utf-8-sig")
+
     # ---- 4. 趨勢檢定 ----
     tests = {}
     for col in ("il_per_team_day_P", "il60_per_team_100d_P", "stints_per_team_100d_P",

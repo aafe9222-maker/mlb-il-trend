@@ -146,6 +146,19 @@ def main():
     data["month_days"] = {str(s): [[int(md.loc[(s, m), c]) if (s, m) in md.index else 0
                                     for c in ["P", "IF", "OF", "C", "DH", "TWP"]] for m in range(1, 13)] for s in seasons}
     data["source"] += "、month_days.csv"
+    # 各位置 × 受傷部位 × 球季（次數、季內傷兵人日），guide.html「部位趨勢」用；部位是公告用字的關鍵字分類（探索性）
+    bp = pd.read_csv(OUT / "body_part_by_position.csv", encoding="utf-8-sig")
+    bp["g"] = bp["position_group"].where(bp["position_group"] == "P", "nonP")
+    order = bp[bp["g"] == "P"].groupby("body")["stints"].sum().sort_values(ascending=False).index.tolist()
+    order = [b for b in order if b not in ("其他", "未註明")] + ["其他", "未註明"]
+    def grid(df, k):
+        t = df.groupby(["season", "body"])[k].sum().unstack(fill_value=0).reindex(index=seasons, columns=order, fill_value=0)
+        return t.astype(int).values.tolist()
+    data["body_pos"] = {"parts": order, **{g: {k: grid(bp[sel], k) for k in ("stints", "il_days")} for g, sel in
+                        [("P", bp["g"] == "P"), ("nonP", bp["g"] == "nonP"), ("C", bp["position_group"] == "C"),
+                         ("IF", bp["position_group"] == "IF"), ("OF", bp["position_group"] == "OF")]}}
+    assert sum(map(sum, data["body_pos"]["P"]["stints"])) + sum(map(sum, data["body_pos"]["nonP"]["stints"])) == int(summ["stints_all"].sum())
+    data["source"] += "、body_part_by_position.csv"
     data["team_list"] = team_data(seasons)
     data["rules"] = rules_data(seasons)
     out = ROOT / "assets" / "site_data.js"

@@ -122,6 +122,20 @@ def main():
     mon.index = ["3月以前" if m == 3 else ("10月" if m == 10 else f"{m}月") for m in mon.index]
     mon.round(2).to_csv(OUT_DIR / "month_distribution.csv", encoding="utf-8-sig")
 
+    # ---- 2b. 各月傷兵人日：把每段傷兵期的季內天數拆到實際缺陣的月份（結束日當天不算，和 season_days_on_il 一致） ----
+    win, md = season_windows(), {}
+    for r in s.itertuples():
+        a, b = win[r.season]
+        close = pd.Timestamp(b) + pd.Timedelta(days=1)
+        d0 = max(pd.Timestamp(a), pd.Timestamp(r.start))
+        d1 = min(close, pd.Timestamp(r.end)) if pd.notna(r.end) else close
+        for m, n in pd.Series(pd.date_range(d0, d1 - pd.Timedelta(days=1)).month).value_counts().items():
+            md[(r.season, m, r.position_group)] = md.get((r.season, m, r.position_group), 0) + int(n)
+    mdays = pd.Series(md).unstack(fill_value=0).reindex(columns=["P", "IF", "OF", "C", "DH", "TWP"], fill_value=0)
+    mdays.index.names = ["season", "month"]
+    assert (mdays.groupby(level="season").sum() == days.reindex(columns=mdays.columns, fill_value=0)).all().all(), "各月人日加總和季別人日不一致"
+    mdays.to_csv(OUT_DIR / "month_days.csv", encoding="utf-8-sig")
+
     # ---- 3. 投手傷病部位（探索性） ----
     pit = first[first["position_group"] == "P"].copy()
     pit["body"] = pit["injury_text"].map(label_body)

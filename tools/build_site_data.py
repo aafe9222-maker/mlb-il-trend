@@ -141,6 +141,11 @@ def main():
         "month": {"labels": list(month.index), "P": month["P"].tolist(), "nonP": month["非投手"].tolist()},
         "body": {c: [int(body.loc[s, c]) for s in seasons] for c in body.columns},
     }
+    # 每季 12 個月 × 6 種位置（P、IF、OF、C、DH、TWP）的傷兵人日，guide.html「看解答」直接用
+    md = pd.read_csv(OUT / "month_days.csv", encoding="utf-8-sig").set_index(["season", "month"])
+    data["month_days"] = {str(s): [[int(md.loc[(s, m), c]) if (s, m) in md.index else 0
+                                    for c in ["P", "IF", "OF", "C", "DH", "TWP"]] for m in range(1, 13)] for s in seasons}
+    data["source"] += "、month_days.csv"
     data["team_list"] = team_data(seasons)
     data["rules"] = rules_data(seasons)
     out = ROOT / "assets" / "site_data.js"

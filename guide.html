@@ -186,6 +186,7 @@ main section{padding:32px 0 48px}
 .lead{font-size:18px;color:var(--muted);margin:0 0 24px}
 .lead.answer{color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 20px;max-width:none}
 .lead.answer:empty{display:none}
+#scenario .card h3{margin:0 0 8px;font-size:18px}#scenario .card p{margin:0}#scenario ul.term{padding:12px 20px 12px 40px}
 .card,.panel,.intro,.fold,.story{background:var(--card);border:1px solid var(--line);border-radius:12px}
 .panel,.intro{padding:24px;margin:16px 0 24px}
 .card{padding:20px 24px}
@@ -223,38 +224,28 @@ main section{padding:32px 0 48px}
 .pagefoot{margin-top:24px}
 .pagefoot a{font-weight:500}
 @media(max-width:690px){main section{padding:20px 0 32px}.panel,.intro{padding:16px}.card{padding:16px}.stats{gap:8px;margin:16px 0}.lead.answer{padding:12px 16px}.lead{font-size:16px}}
-</style></head><body><a class="skip" href="#main-content">跳至內容</a><header class="mast"><div class="wrap"><a class="brand" href="#home"><i class="mark" aria-hidden="true"></i><span><em>MLB</em> 傷兵觀察</span></a><nav aria-label="主要導覽"><a href="#home">總覽</a><a href="#scenario">情境</a><a href="#basics">懂規則</a><a href="#answers">主問題</a><a href="#subq">子問題</a><a href="#conclusion">防護員情報</a><a href="#teams">球隊比較</a><a href="#method">補充</a></nav></div></header><main class="wrap" id="main-content" tabindex="-1"><nav class="section-nav" aria-label="本區章節"></nav><section id="home" class="home" aria-label="研究總覽"><div class="hero2"><div><p class="meta">運動情報研究　／　2016–2026</p><h1>MLB 傷兵名單<br><span class="season-title">球季觀察</span></h1><p class="introcopy">從 2016 到 2026，看大聯盟 30 隊每一季有多少次傷兵登錄，再比較投手與其他位置的缺陣時間。</p><div class="actions"><a class="btn primary" href="#scenario">從題目情境開始 <span aria-hidden="true">→</span></a><a class="btn" href="#basics">先懂傷兵規則</a><a class="btn" href="#answers">直接看主問題</a></div></div><div class="seasonboard"><h2>各球季傷兵登錄分布</h2><div class="season-controls"><label>統計方式<select id="season-scope"><option value="all">全聯盟合計</option><option value="team">每隊平均</option></select></label><label>登錄類別<select id="season-kind"><option value="stints">新傷兵期</option><option value="il60">長期名單</option></select></label></div><p class="chartmeta" id="season-unit" aria-live="polite"></p><div id="annual-rows"></div><p class="boardnote">2020 年每隊預定 60 場，其他球季通常為 162 場。</p></div></div><div class="route-box"><p><b>8,581 次傷兵期</b>　同一位球員再次登錄，可能貢獻多次紀錄。</p><a class="small-link" href="#method">數字怎麼算 →</a></div><div class="stories"><h2>從四個問題看結果</h2><div class="story-grid">
+</style></head><body><a class="skip" href="#main-content">跳至內容</a><header class="mast"><div class="wrap"><a class="brand" href="#home"><i class="mark" aria-hidden="true"></i><span><em>MLB</em> 傷兵觀察</span></a><nav aria-label="主要導覽"><a href="#home">總覽</a><a href="#basics">懂規則</a><a href="#scenario">情境</a><a href="#answers">主問題</a><a href="#subq">子問題</a><a href="#conclusion">防護員情報</a><a href="#teams">球隊比較</a><a href="#method">補充</a></nav></div></header><main class="wrap" id="main-content" tabindex="-1"><nav class="section-nav" aria-label="本區章節"></nav><section id="home" class="home" aria-label="研究總覽"><div class="hero2"><div><p class="meta">運動情報研究　／　2016–2026</p><h1>MLB 傷兵名單<br><span class="season-title">球季觀察</span></h1><p class="introcopy">從 2016 到 2026，看大聯盟 30 隊每一季有多少次傷兵登錄，再比較投手與其他位置的缺陣時間。</p><div class="actions"><a class="btn primary" href="#basics">先懂傷兵規則 <span aria-hidden="true">→</span></a><a class="btn" href="#scenario">看題目情境</a><a class="btn" href="#answers">直接看主問題</a></div></div><div class="seasonboard"><h2>各球季傷兵登錄分布</h2><div class="season-controls"><label>統計方式<select id="season-scope"><option value="all">全聯盟合計</option><option value="team">每隊平均</option></select></label><label>登錄類別<select id="season-kind"><option value="stints">新傷兵期</option><option value="il60">長期名單</option></select></label></div><p class="chartmeta" id="season-unit" aria-live="polite"></p><div id="annual-rows"></div><p class="boardnote">2020 年每隊預定 60 場，其他球季通常為 162 場。</p></div></div><div class="route-box"><p><b>8,581 次傷兵期</b>　同一位球員再次登錄，可能貢獻多次紀錄。</p><a class="small-link" href="#method">數字怎麼算 →</a></div><div class="stories"><h2>從四個問題看結果</h2><div class="story-grid">
 <a class="story" href="#f1"><small>投手的缺陣時間</small><strong>+45%</strong><p>比較兩個時期，每隊每天的投手傷兵人數差多少？</p><span class="go">看逐季趨勢 →</span></a>
 <a class="story" href="#f2"><small>長期名單</small><strong>60 天</strong><p>哪些傷兵期進了長期名單？短球季的門檻有何不同？</p><span class="go">看長期登錄 →</span></a>
 <a class="story" href="#f3"><small>投手的手肘與前臂</small><strong>1.65 倍</strong><p>後期每季平均有多少次登錄提到這兩個部位？</p><span class="go">看部位差異 →</span></a>
 <a class="story" href="#f4"><small>傷兵登錄時間</small><strong>91.4 次</strong><p>排除 2020 年後，投手在 1–3 月每季平均登錄幾次？</p><span class="go">看月份分布 →</span></a></div></div></section>
 
-<section id="scenario" data-scenario aria-labelledby="scenario-title">
-  <p class="eyebrow">專題第 10 題　／　MLB 傷兵名單十年趨勢：哪些位置最容易受傷？</p>
-  <h2 id="scenario-title">近十年傷兵名單怎麼變？投手是不是越來越多？</h2>
-  <p class="wsum"><b>題目情境：</b>一位運動防護員想向球隊說明近十年職業棒球傷病的變化，特別是投手的傷病是否越來越多。</p>
-  <div class="qbox"><span class="qtag">主問題</span><p class="qtext">近十年 MLB 進入傷兵名單的次數與天數，依守備位置、月份怎麼分布？</p></div><div class="qbox sub"><span class="qtag sub">子問題</span><p class="qtext">投手的傷兵次數是否有上升趨勢？</p></div>
-  <p class="lead answer" data-sc-lead></p>
-  <div class="panel">
-    <h3>每隊每天平均有幾人在傷兵名單上</h3>
-    <div class="chart" data-sc-chart aria-label="投手與非投手每隊每天傷兵人數"></div>
-    <p class="cap">一季所有傷兵天數 ÷（30 隊 × 例行賽天數）。陰影是 2020–2021 年（短球季與防疫規定），趨勢檢定排除這兩年。</p>
+<section id="scenario" aria-labelledby="scenario-title">
+  <h2 id="scenario-title">題目情境：防護員要向球隊說明什麼？</h2>
+  <p class="lead answer">一位運動防護員想向球隊說明近十年職業棒球傷病的變化，特別是投手的傷病是否越來越多。</p>
+  <div class="two">
+    <div class="card"><h3>誰要用</h3><p>一支 MLB 球隊的運動防護員。他要把整理好的結果講給球隊管理層和教練團聽。</p></div>
+    <div class="card"><h3>什麼時候用</h3><p>春訓開始前（約 2 月中），在排定下一季的防護計畫和預算之前。</p></div>
+    <div class="card"><h3>要做什麼決定</h3><p>下一季的防護資源，包括人力、投手手臂保養、春訓期間的監控強度，要優先放在哪些位置、哪些月份。</p></div>
+    <div class="card"><h3>要說明什麼</h3><p>投手的傷病是不是真的越來越多，還是只是傷兵名單規則改變造成的數字變化。</p></div>
   </div>
-  <h3 class="minor">給球隊的四個重點</h3>
-  <div class="stats" data-sc-cards></div>
-  <aside class="term"><b>要先說清楚的事：</b>傷兵名單只記錄「登錄」，沒進名單的小傷不會出現；登錄規則（10 天或 15 天）和球隊的登錄習慣也會影響數字。所以這裡回答的是「傷兵名單上的負擔怎麼變」，不是每位球員受傷的機率。</aside>
-  <h3 class="minor">建議閱讀順序與題目要求</h3>
-  <div class="ans-scroll" tabindex="0" aria-label="閱讀順序與題目要求對照表，可水平捲動"><table class="ans-table"><caption>右上角選單由左到右就是閱讀順序；每頁底部有「下一頁」</caption>
-    <thead><tr><th scope="col">順序</th><th scope="col">右上角</th><th scope="col">回答題目的哪一部分</th></tr></thead><tbody>
-    <tr><th scope="row">1</th><td>情境（本頁）</td><td>題目情境、簡短回答</td></tr>
-    <tr><th scope="row">2</th><td><a href="#basics">懂規則</a></td><td>先了解傷兵名單怎麼運作；<b>必做查證</b>：制度改變的年份與影響</td></tr>
-    <tr><th scope="row">3</th><td><a href="#answers">主問題</a></td><td>次數與天數，依守備位置、月份的分布</td></tr>
-    <tr><th scope="row">4</th><td><a href="#subq">子問題</a></td><td>投手傷兵次數是否上升；<b>產出物</b>：依位置與年份的傷兵趨勢圖（投手缺陣時間頁可切換位置）</td></tr>
-    <tr><th scope="row">5</th><td><a href="#conclusion">防護員情報</a></td><td><b>產出物</b>：給防護員的一頁情報，含各位置受傷部位趨勢、資料無法區分的傷病類型與限制</td></tr>
-    <tr><th scope="row">6</th><td><a href="#teams">球隊比較</a></td><td><b>延伸挑戰</b>：比較各隊傷兵天數</td></tr>
-    <tr><th scope="row">7</th><td><a href="#method">補充</a></td><td>資料來源與 AI 使用方式、<b>產出物</b>：異動分類規則表、<b>必做查證</b>：10 筆核對、專案檔案</td></tr>
-  </tbody></table></div>
-  <div class="actions"><a class="btn primary" href="#basics">下一步：先懂傷兵規則 <span aria-hidden="true">→</span></a><a class="btn" href="#answers">直接看主問題</a><a class="btn" href="#subq">直接看子問題</a></div>
+  <h3 class="minor">這個情境帶出兩個問題</h3>
+  <ul class="term">
+    <li><b>主問題：</b>近十年 MLB 進入傷兵名單的次數與天數，依守備位置、月份怎麼分布？（<a href="#answers">看主問題</a>）</li>
+    <li><b>子問題：</b>投手的傷兵次數是否有上升趨勢？（<a href="#subq">看子問題</a>）</li>
+  </ul>
+  <aside class="term"><b>要先說清楚的事：</b>這裡用的是 MLB 公開的傷兵名單登錄紀錄。傷兵名單只記錄「登錄」，沒進名單的小傷不會出現；登錄規則（10 天或 15 天）和球隊的登錄習慣也會影響數字。所以能回答的是「傷兵名單上的負擔怎麼變」，不是每位球員受傷的機率。</aside>
+  <div class="actions"><a class="btn primary" href="#answers">下一步：看主問題 <span aria-hidden="true">→</span></a></div>
 </section>
 
 <section id="answers" aria-labelledby="answer-title">
@@ -1291,35 +1282,6 @@ window.SITE_DATA = {"source": "outputs/season_summary.csv、season_by_position.c
   }
 
 
-  // 題目情境：近十年變化、投手是否越來越多（數字都從內嵌資料算）
-  function setupScenario(root) {
-    const $ = (q) => root.querySelector(q);
-    const avgY = (arr, a, b) => mean(Y.map((y, i) => (y >= a && y <= b ? arr[i] : null)).filter((v) => v != null));
-    const pick = (arr, keep) => [Y.filter(keep), arr.filter((v, i) => keep(Y[i]))];
-    const main9 = (y) => y !== 2020 && y !== 2021, late = (y) => y >= 2022;
-    const P = series("il_days", "P"), N = series("il_days", "nonP"), all = D.all.stints, sp = raw("stints", "P");
-    const p1 = avgY(P, 2017, 2019), p2 = avgY(P, 2022, 2026), n1 = avgY(N, 2017, 2019), n2 = avgY(N, 2022, 2026);
-    const a1 = avgY(all, 2017, 2019), a2 = avgY(all, 2022, 2026);
-    const t9 = trend(...pick(P, main9)), t5 = trend(...pick(P, late)), s9 = trend(...pick(sp, main9)), s5 = trend(...pick(sp, late));
-    const pct = (b, a) => ((b / a - 1) * 100).toFixed(0);
-    const i21 = Y.indexOf(2021), nr21 = D.rules.noreason.P.stints[i21];
-    $("[data-sc-lead]").innerHTML = `<b>簡短回答：</b>和 2017–2019 年相比，2022–2026 年投手在傷兵名單上的時間多了約 ${pct(p2, p1)}%，非投手只多 ${pct(n2, n1)}%，所以投手的傷兵負擔確實變重。但 2022 年以後沒有再逐年增加，比較像是「墊高後持平」。`;
-    function draw() {
-      lineChart($("[data-sc-chart]"), { xs: Y, unit: "人", digits: 2, shade: [2020, 2021],
-        lines: [{ name: "投手", color: COLOR.P, values: P }, { name: "非投手合計", color: COLOR.nonP, values: N }] });
-    }
-    draw(); redraws.push(draw);
-    $("[data-sc-cards]").innerHTML = `
-      <div class="card"><div class="big">${Math.round(a1)} → ${Math.round(a2)} 次</div><h4>整體：傷兵登錄變多</h4>
-        <p>全聯盟每季新傷兵期，2017–19 年平均 ${Math.round(a1)} 次，2022–26 年平均 ${Math.round(a2)} 次（+${pct(a2, a1)}%）。</p></div>
-      <div class="card"><div class="big">${p1.toFixed(2)} → ${p2.toFixed(2)} 人</div><h4>投手：缺陣時間增加最多</h4>
-        <p>每隊每天平均有幾名投手在傷兵名單上，增加 ${pct(p2, p1)}%；非投手 ${n1.toFixed(2)} → ${n2.toFixed(2)} 人（+${pct(n2, n1)}%）。投手占全部傷兵人日的 67.9%。</p></div>
-      <div class="card"><div class="big">${sign(t9.slope)} 人／年</div><h4>9 季趨勢：上升</h4>
-        <p>排除 2020、2021 年，投手每隊每天傷兵人數平均每年變化 ${sign(t9.slope)} 人，可能範圍 ${fmt(t9.lo)}～${fmt(t9.hi)}，整個大於 0。登錄次數也是：每年 ${sign(s9.slope, 1)} 次（${fmt(s9.lo, 1)}～${fmt(s9.hi, 1)}）。</p></div>
-      <div class="card"><div class="big">${sign(t5.slope)} 人／年</div><h4>只看 2022 年以後：沒有持續增加</h4>
-        <p>2022–26 年的變化 ${sign(t5.slope)} 人／年，可能範圍 ${fmt(t5.lo)}～${fmt(t5.hi)}，包含 0；登錄次數 ${sign(s5.slope, 1)} 次／年。2021 年是次數最高的一季，但有 ${nr21} 次沒寫原因，<a href="#f1">拆解見「投手缺陣時間」頁</a>。</p></div>`;
-  }
-
   // 各位置的受傷部位趨勢（部位為公告用字的關鍵字分類，探索性）
   function setupBodyPos(root) {
     const $ = (q) => root.querySelector(q), B = D.body_pos, parts = B.parts;
@@ -1346,7 +1308,6 @@ window.SITE_DATA = {"source": "outputs/season_summary.csv、season_by_position.c
   }
   window.SITE = { trend, series, Y, TM, avg, TEAMS, refresh: () => redraws.forEach(f => f()) };
   document.querySelectorAll("[data-why]").forEach(setupWhy);
-  document.querySelectorAll("[data-scenario]").forEach(setupScenario);
   document.querySelectorAll("[data-bodypos]").forEach(setupBodyPos);
   document.querySelectorAll("[data-rules-sec]").forEach(setupRules);
   document.querySelectorAll("[data-basics]").forEach(setupBasics);
@@ -1378,8 +1339,8 @@ window.SITE_DATA = {"source": "outputs/season_summary.csv、season_by_position.c
   showSeasons();
   const chapters = [
     [['home','總覽']],
-    [['scenario','題目情境']],
     [['basics','傷兵名單入門'],['rules','規則改變與影響']],
+    [['scenario','題目情境']],
     [['answers','位置與月份'],['f4','月份分布圖']],
     [['subq','投手登錄趨勢'],['f1','投手缺陣時間'],['f2','長期名單'],['f3','手肘與前臂']],
     [['conclusion','結論'],['advice','一頁情報'],['bodypos','受傷部位趨勢'],['limits','限制']],

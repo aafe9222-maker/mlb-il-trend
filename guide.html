@@ -200,7 +200,7 @@ html{scroll-behavior:auto;scroll-padding-top:82px}body{font-family:var(--sans);l
 <label class="ans-select">傷兵期明細（CSV）<input type="file" id="ans-file" accept=".csv,text/csv"></label><p id="ans-status" role="status"></p>
 <div id="ans-month-result" hidden><label class="ans-select">查看傷兵人日<select id="ans-month-year"><option value="all">全部 11 季合計</option><option>2016</option><option>2017</option><option>2018</option><option>2019</option><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option><option>2026</option></select></label><p id="ans-peak"></p><div class="ans-scroll" tabindex="0" aria-label="月別傷兵人日表，可水平捲動"><table class="ans-table"><caption id="ans-days-caption">各月季內傷兵人日</caption><thead><tr><th scope="col">月份</th><th scope="col">投手</th><th scope="col">內野手</th><th scope="col">外野手</th><th scope="col">捕手</th><th scope="col">指定打擊</th><th scope="col">投打二刀流</th><th scope="col">合計</th></tr></thead><tbody id="ans-days-table"></tbody></table></div><button type="button" class="btn" id="ans-download">下載各季月份彙總 CSV</button></div></details></div>
 <div class="ansblock"><p class="eyebrow">子問題</p><h3>投手的傷兵次數是否有上升趨勢？</h3>
-<p><strong>排除 2020、2021 這兩個特殊球季後，有上升趨勢；近五季則看不出持續增加。</strong>主分析估計，全聯盟每過一季平均多 16.4 次投手登錄。若把 11 季都納入，趨勢的不確定範圍涵蓋零。2021 年達 678 次，是資料中的最高點；2022 年有 552 次，2026 年為 484 次。</p>
+<p><strong>排除 2020、2021 這兩個特殊球季後，有上升趨勢；近五季則看不出持續增加。</strong>主分析估計，全聯盟每過一季平均多 16.4 次投手登錄。若把 11 季都納入，趨勢的不確定範圍涵蓋零。2021 年達 678 次，是資料中的最高點，其中 245 次沒寫原因（正常球季每季 5–29 次），拿掉後是 433 次，和 2018 年有寫原因的 414 次接近（<a href="#f1">原因拆解見發現 1</a>）；2022 年有 552 次，2026 年為 484 次。</p>
 <figure class="ans-figure"><figcaption>投手每季新傷兵期 <small>全聯盟合計 · 次</small></figcaption><ol class="ans-bars"><li><span>2016</span><i aria-hidden="true"><b style="width:41.57%"></b></i><strong>291</strong></li><li><span>2017</span><i aria-hidden="true"><b style="width:53.00%"></b></i><strong>371</strong></li><li><span>2018</span><i aria-hidden="true"><b style="width:60.57%"></b></i><strong>424</strong></li><li><span>2019</span><i aria-hidden="true"><b style="width:55.57%"></b></i><strong>389</strong></li><li><span>2020</span><i aria-hidden="true"><b style="width:42.86%"></b></i><strong>300</strong></li><li><span>2021</span><i aria-hidden="true"><b style="width:96.86%"></b></i><strong>678</strong></li><li><span>2022</span><i aria-hidden="true"><b style="width:78.86%"></b></i><strong>552</strong></li><li><span>2023</span><i aria-hidden="true"><b style="width:71.00%"></b></i><strong>497</strong></li><li><span>2024</span><i aria-hidden="true"><b style="width:68.29%"></b></i><strong>478</strong></li><li><span>2025</span><i aria-hidden="true"><b style="width:64.57%"></b></i><strong>452</strong></li><li><span>2026</span><i aria-hidden="true"><b style="width:69.14%"></b></i><strong>484</strong></li></ol></figure>
 <details class="fold"><summary>比較三種選取球季的方式</summary><p>以球季年份做線性迴歸。下表估計全聯盟投手每過一年，當季登錄次數平均改變多少。95% 信賴區間若同時涵蓋正值與負值，資料對變化方向仍有不確定性。</p>
 <table class="ans-table"><caption>投手登錄趨勢 · 次／年</caption><thead><tr><th scope="col">納入球季</th><th scope="col">平均變化</th><th scope="col">95% 信賴區間</th></tr></thead><tbody><tr><th scope="row">排除 2020、2021（9 季）</th><td>+16.4</td><td>+4.3 至 +28.5</td></tr><tr><th scope="row">全部 11 季</th><td>+17.4</td><td>−4.3 至 +39.2</td></tr><tr><th scope="row">2022–2026（5 季）</th><td>−18.1</td><td>−45.4 至 +9.2</td></tr></tbody></table></details>
@@ -268,7 +268,7 @@ html{scroll-behavior:auto;scroll-padding-top:82px}body{font-family:var(--sans);l
     <p class="warn" data-note></p>
     <p class="cap">一季所有傷兵天數 ÷（30 隊 × 例行賽天數）；2016–2026 年例行賽；傷兵期 8,581 次。可以切換指標、加入捕手／內野／外野分開看。</p>
   </div>
-  <div class="stats"><div class="card"><div class="big">3.78 → 5.47 人</div><p>投手。兩個時期逐季平均，相差約 45%。</p></div><div class="card"><div class="big">2.11 → 2.29 人</div><p>非投手。同期約增加 9%。</p></div><div class="card"><div class="big">+0.08 人</div><p>固定登錄行為，只把短期投手個案延長的情境試算。<a href="#rules">查看假設</a></p></div></div><details class="fold"><summary>進一步看：2020 年的短球季與缺漏紀錄</summary><div class="panel why" data-why>
+  <div class="stats"><div class="card"><div class="big">3.78 → 5.47 人</div><p>投手。兩個時期逐季平均，相差約 45%。</p></div><div class="card"><div class="big">2.11 → 2.29 人</div><p>非投手。同期約增加 9%。</p></div><div class="card"><div class="big">+0.08 人</div><p>固定登錄行為，只把短期投手個案延長的情境試算。<a href="#rules">查看假設</a></p></div></div><details class="fold"><summary>進一步看：2020 年的短球季、2021 年投手登錄最多的原因</summary><div class="panel why" data-why>
     <h3>2020 年的變化與哪些紀錄同時出現？</h3>
     <div class="controls">
       <label>指標 <select data-wmetric><option value="stints">新傷兵期：每隊每季平均次數</option><option value="il60">長期名單：每隊每季平均次數</option><option value="il_days">每隊每天傷兵人數（天數）</option></select></label>
@@ -278,6 +278,9 @@ html{scroll-behavior:auto;scroll-padding-top:82px}body{font-family:var(--sans);l
     <p class="cap">陰影是 2020–2022 年。切換次數、長期名單與平均每天人數，可看到同一段時間在不同指標下的走勢。</p>
     <div class="stats" data-wwhy></div>
     <p class="wsum" data-wsum></p>
+    <h3 id="why2021">2021 年投手登錄次數為什麼最多？</h3>
+    <div class="stats" data-w21></div>
+    <p class="wsum" data-w21sum></p>
   </div>
   </details><aside class="term"><b>怎麼讀「每隊每天」？</b> 將一季的傷兵人日除以 30 隊，再除以例行賽日曆天數（含休兵日）。例如兩人各缺陣 5 天，合計就是 10 個傷兵人日。</aside><h3 class="minor">投手負擔的年趨勢</h3><div class="two trend">
     <div class="card"><div class="k">2016–2026 年，排除 2020、2021</div><div class="n">+0.25 <small>人，平均每年的變化</small></div>
@@ -1117,6 +1120,19 @@ window.SITE_DATA = {"source": "outputs/season_summary.csv、season_by_position.c
     const a1 = avgY(daysAdj, 2017, 2019), a2 = avgY(daysAdj, 2022, 2026);
     const tr = trend(Y.filter((y) => y !== 2020 && y !== 2021), daysAdj.filter((v, i) => Y[i] !== 2020 && Y[i] !== 2021));
     $("[data-wsum]").innerHTML = `<b>拿掉原因空白的紀錄後，兩時期仍有差距。</b>把沒寫原因的傷兵期全部拿掉，投手每隊每天傷兵人數 2017–19 平均 ${a1.toFixed(2)} → 2022–26 平均 ${a2.toFixed(2)} 人（+${pct(a2, a1)}%，主分析是 +45%）；全期趨勢 ${sign(tr.slope)} 人／年，可能範圍 ${fmt(tr.lo)} ～ ${fmt(tr.hi)}，${tr.lo > 0 ? "整個大於 0，仍然支持上升趨勢" : "範圍包含 0"}。這項比較無法分離疫情、制度與其他因素的影響。`;
+
+    // 2021 年投手登錄最多：原因不明的登錄、10 天名單的短期登錄、工作量回升（未驗證）
+    const i21 = i20 + 1, st = raw("stints", "P"), nr = R.noreason.P.stints, sp = R.short_P, md = R.median.P;
+    const withReason = (i) => st[i] - nr[i];
+    const base = [2017, 2018, 2019].map((y) => withReason(Y.indexOf(y)));
+    $("[data-w21]").innerHTML = `
+      <div class="card"><div class="big">${nr[i21]} 次</div><h4>原因空白的登錄特別多</h4>
+        <p>2021 年投手 ${st[i21]} 次傷兵期，有 ${nr[i21]} 次（${((nr[i21] / st[i21]) * 100).toFixed(0)}%）沒寫原因；2016–19、2023–26 年每季只有 ${Math.min(...normal)}–${Math.max(...normal)} 次。2021 年仍有防疫規定，這些可能和疫情有關，但資料無法辨認。拿掉後剩 ${withReason(i21)} 次，2017–19 年有寫原因的是 ${Math.min(...base)}–${Math.max(...base)} 次。</p></div>
+      <div class="card"><div class="big">10 天</div><h4>投手最短只要待 10 天</h4>
+        <p>2021 年投手仍用 10 天名單，2022 年起改回 15 天。最短天數短，短期登錄就多：待 10–14 天的投手傷兵期 2021 年 ${sp[i21]} 次，2019 年 ${sp[i21 - 2]} 次，2023 年 ${sp[i21 + 2]} 次；每次待的天數中位數 2021 年只有 ${md[i21]} 天（2019 年 ${md[i21 - 2]} 天）。2017–19 年也是 10 天名單，所以這點主要說明 2021 年為什麼比 2022 年以後多。</p></div>
+      <div class="card"><div class="big">60 → 162 場</div><h4>投手工作量回升（常見說法，未驗證）</h4>
+        <p>2020 年只打 60 場，2021 年回到 162 場。外界常認為投球量突然增加會提高受傷機會，但本專題沒有投球局數或投球數資料，無法驗證這一點。</p></div>`;
+    $("[data-w21sum]").innerHTML = `<b>2021 年的高峰，大部分來自原因不明的短期登錄。</b>拿掉沒寫原因的傷兵期，2021 年投手每隊每天傷兵人數從 ${days[i21].toFixed(2)} 變 ${daysAdj[i21].toFixed(2)} 人，和疫情前差不多。所以投手負擔的上升，要看不受疫情影響的 2022 年以後。`;
   }
 
   window.SITE = { trend, series, Y, TM, avg, TEAMS, refresh: () => redraws.forEach(f => f()) };

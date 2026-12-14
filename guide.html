@@ -252,11 +252,11 @@ main section{padding:32px 0 48px}
 <p class="eyebrow">專題第 10 題　／　給運動防護員</p>
 <h2 id="answer-title">主問題：位置與月份的分布</h2>
 <div class="qbox"><span class="qtag">主問題</span><p class="qtext">近十年 MLB 進入傷兵名單的次數與天數，依守備位置、月份怎麼分布？</p></div>
-<p>本專題收錄 2016–2026 共 11 個球季。球員一次進入傷兵名單算一個「傷兵期」，同一段期間轉到長期名單仍只算一次。兩位球員各缺陣一天，合計就是兩個「傷兵人日」。</p>
+<p>本專題收錄 2016–2026 共 11 個球季。球員一次進入傷兵名單算一個「傷兵期」，同一段期間轉到長期名單仍只算一次。<b>累計缺陣天數</b>（統計上叫「人日」）是把每位球員在傷兵名單上的天數加起來，只算例行賽期間：兩位球員各缺陣 5 天，合計就是 10 天。</p>
 <div class="ansblock"><h3><span class="qpart">主問題・位置</span>哪個位置登錄最多？誰累積的缺陣天數最多？</h3>
-<p><strong>兩項都是投手。</strong>11 季合計 8,581 次登錄，其中投手有 4,916 次（57.3%）。所有位置累積 408,149 個季內傷兵人日，投手占了 277,263 人日（67.9%）。以人次或人日排序，其次都是內野手、外野手。</p>
+<p><strong>兩項都是投手。</strong>11 季合計 8,581 次登錄，其中投手有 4,916 次（57.3%）。所有位置累計缺陣 408,149 天，投手占了 277,263 天（67.9%）。以次數或累計缺陣天數排序，其次都是內野手、外野手。</p>
 <label class="ans-select">查看位置分布<select id="ans-year"><option value="all">全部 11 季合計</option><option>2016</option><option>2017</option><option>2018</option><option>2019</option><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option><option>2026</option></select></label>
-<table class="ans-table"><caption id="ans-pos-caption">全聯盟 · 全部 11 季合計</caption><thead><tr><th scope="col">登錄位置</th><th scope="col">次數</th><th scope="col">傷兵人日</th></tr></thead><tbody id="ans-pos"><tr><th scope="row">投手</th><td>4,916</td><td>277,263</td></tr><tr><th scope="row">內野手</th><td>1,677</td><td>59,080</td></tr><tr><th scope="row">外野手</th><td>1,411</td><td>51,350</td></tr><tr><th scope="row">捕手</th><td>520</td><td>18,221</td></tr><tr><th scope="row">指定打擊</th><td>56</td><td>2,220</td></tr><tr><th scope="row">投打二刀流</th><td>1</td><td>15</td></tr></tbody><tfoot><tr><th scope="row">全部位置</th><td id="ans-count">8,581</td><td id="ans-days">408,149</td></tr></tfoot></table>
+<table class="ans-table"><caption id="ans-pos-caption">全聯盟 · 全部 11 季合計</caption><thead><tr><th scope="col">登錄位置</th><th scope="col">次數</th><th scope="col">累計缺陣天數</th></tr></thead><tbody id="ans-pos"><tr><th scope="row">投手</th><td>4,916</td><td>277,263</td></tr><tr><th scope="row">內野手</th><td>1,677</td><td>59,080</td></tr><tr><th scope="row">外野手</th><td>1,411</td><td>51,350</td></tr><tr><th scope="row">捕手</th><td>520</td><td>18,221</td></tr><tr><th scope="row">指定打擊</th><td>56</td><td>2,220</td></tr><tr><th scope="row">投打二刀流</th><td>1</td><td>15</td></tr></tbody><tfoot><tr><th scope="row">全部位置</th><td id="ans-count">8,581</td><td id="ans-days">408,149</td></tr></tfoot></table>
 <p class="cap">這些數字適合估計球隊要照顧多少傷兵。若要回答單一球員在哪個位置「最容易受傷」，還需要各位置實際出賽人數或暴露時間。</p>
 <div class="sources"><a href="https://github.com/aafe9222-maker/mlb-il-trend/blob/main/outputs/season_by_position.csv">位置與球季資料表</a> · <a href="#basics">認識棒球位置與傷兵名單</a></div></div>
 <div class="ansblock"><h3><span class="qpart">主問題・月份（次數）</span>哪些月份較常開始一段傷兵期？</h3>
@@ -265,13 +265,13 @@ main section{padding:32px 0 48px}
 <div class="sources"><a href="#f4">看月份分布圖</a> · <a href="https://github.com/aafe9222-maker/mlb-il-trend/blob/main/outputs/month_distribution.csv">月份資料表</a></div></div>
 <div class="ansblock"><h3><span class="qpart">主問題・月份（天數）</span>哪個月份累積最多傷兵天數？</h3>
 <p>把每段傷兵期的缺陣天數拆到實際缺陣的月份。例如，球員 5 月 30 日登錄、6 月 3 日啟用，5 月算兩天、6 月算兩天。</p>
-<div id="ans-month-result"><label class="ans-select">查看傷兵人日<select id="ans-month-year"><option value="all">全部 11 季合計</option><option>2016</option><option>2017</option><option>2018</option><option>2019</option><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option><option>2026</option></select></label><p id="ans-peak"></p><div class="ans-scroll" tabindex="0" aria-label="月別傷兵人日表，可水平捲動"><table class="ans-table"><caption id="ans-days-caption">各月季內傷兵人日</caption><thead><tr><th scope="col">月份</th><th scope="col">投手</th><th scope="col">內野手</th><th scope="col">外野手</th><th scope="col">捕手</th><th scope="col">指定打擊</th><th scope="col">投打二刀流</th><th scope="col">合計</th></tr></thead><tbody id="ans-days-table"></tbody></table></div><button type="button" class="btn" id="ans-download">下載各季月份彙總 CSV</button></div>
-<div class="sources"><a href="https://github.com/aafe9222-maker/mlb-il-trend/blob/main/outputs/month_days.csv">各季各月傷兵人日資料表</a></div>
+<div id="ans-month-result"><label class="ans-select">查看累計缺陣天數<select id="ans-month-year"><option value="all">全部 11 季合計</option><option>2016</option><option>2017</option><option>2018</option><option>2019</option><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option><option>2026</option></select></label><p id="ans-peak"></p><div class="ans-scroll" tabindex="0" aria-label="各月累計缺陣天數表，可水平捲動"><table class="ans-table"><caption id="ans-days-caption">各月累計缺陣天數</caption><thead><tr><th scope="col">月份</th><th scope="col">投手</th><th scope="col">內野手</th><th scope="col">外野手</th><th scope="col">捕手</th><th scope="col">指定打擊</th><th scope="col">投打二刀流</th><th scope="col">合計</th></tr></thead><tbody id="ans-days-table"></tbody></table></div><button type="button" class="btn" id="ans-download">下載各季月份彙總 CSV</button></div>
+<div class="sources"><a href="https://github.com/aafe9222-maker/mlb-il-trend/blob/main/outputs/month_days.csv">各季各月累計缺陣天數資料表</a></div>
 <details class="fold"><summary>自己用專案明細重算一次</summary>
 <p>選取專案資料夾裡的 <code>data/interim/il_stints.csv</code>。網頁會在你的裝置上依實際日期分攤天數，核對各季、各位置總數後，用重算的結果更新上表。</p>
 <label class="ans-select">傷兵期明細（CSV）<input type="file" id="ans-file" accept=".csv,text/csv"></label><p id="ans-status" role="status"></p>
 </details></div>
-<aside class="intro"><h3>給運動防護員的解讀</h3><p>若球隊要先決定把復健追蹤人力放在哪個位置，可以優先檢視投手：他們占全部登錄約六成，卻占傷兵人日近七成。若要安排每月復健人力，還要把上個月已登錄、這個月仍缺陣的球員算進來。</p><a href="#limits">查看資料限制與查證紀錄</a></aside>
+<aside class="intro"><h3>給運動防護員的解讀</h3><p>若球隊要先決定把復健追蹤人力放在哪個位置，可以優先檢視投手：他們占全部登錄約六成，卻占累計缺陣天數近七成。若要安排每月復健人力，還要把上個月已登錄、這個月仍缺陣的球員算進來。</p><a href="#limits">查看資料限制與查證紀錄</a></aside>
 </section>
 
 <section id="subq" aria-labelledby="subq-title">
@@ -345,7 +345,7 @@ main section{padding:32px 0 48px}
     <p class="warn" data-note></p>
     <p class="cap">一季所有傷兵天數 ÷（30 隊 × 例行賽天數）；2016–2026 年例行賽；傷兵期 8,581 次。可以切換指標、加入捕手／內野／外野分開看。</p>
   </div>
-  <div class="stats"><div class="card"><div class="big">3.78 → 5.47 人</div><p>投手。兩個時期逐季平均，相差約 45%。</p></div><div class="card"><div class="big">2.11 → 2.29 人</div><p>非投手。同期約增加 9%。</p></div><div class="card"><div class="big">+0.08 人</div><p>固定登錄行為，只把短期投手個案延長的情境試算。<a href="#rules">查看假設</a></p></div></div><p class="sources">2020、2021 年數字特別高的原因拆解，見<a href="#special">補充：2020、2021 年為什麼特別高？</a></p><aside class="term"><b>怎麼讀「每隊每天」？</b> 將一季的傷兵人日除以 30 隊，再除以例行賽日曆天數（含休兵日）。例如兩人各缺陣 5 天，合計就是 10 個傷兵人日。</aside><h3 class="minor">投手負擔的年趨勢</h3><div class="two trend">
+  <div class="stats"><div class="card"><div class="big">3.78 → 5.47 人</div><p>投手。兩個時期逐季平均，相差約 45%。</p></div><div class="card"><div class="big">2.11 → 2.29 人</div><p>非投手。同期約增加 9%。</p></div><div class="card"><div class="big">+0.08 人</div><p>固定登錄行為，只把短期投手個案延長的情境試算。<a href="#rules">查看假設</a></p></div></div><p class="sources">2020、2021 年數字特別高的原因拆解，見<a href="#special">補充：2020、2021 年為什麼特別高？</a></p><aside class="term"><b>怎麼讀「每隊每天」？</b> 將一季的累計缺陣天數除以 30 隊，再除以例行賽日曆天數（含休兵日）。累計缺陣天數是把每位球員缺陣的天數加起來，例如兩人各缺陣 5 天，合計就是 10 天。</aside><h3 class="minor">投手負擔的年趨勢</h3><div class="two trend">
     <div class="card"><div class="k">2016–2026 年，排除 2020、2021</div><div class="n">+0.25 <small>人，平均每年的變化</small></div>
       <p>95% 信賴區間為 +0.183 至 +0.315 人／年，支持期間內有上升趨勢。</p></div>
     <div class="card"><div class="k">只看 2022 年之後</div><div class="n plain">+0.06 <small>人，平均每年的變化</small></div>
@@ -450,13 +450,13 @@ main section{padding:32px 0 48px}
 <section id="conclusion">
   <p class="eyebrow">結論</p>
   <h2>11 個球季的四個觀察</h2>
-  <p class="lead">點選數字下方的連結，可以查看對應的原始圖表與計算口徑。</p><div class="grid4 findings"><a class="card" href="#f1"><div class="big">67.9%</div><div><h3>投手占全部傷兵人日的比例</h3><p>兩個時期每隊每天的投手傷兵人數約增加 45%。</p></div></a><a class="card" href="#f2"><div class="big">+0.336</div><div><h3>投手長期名單的年趨勢</h3><p>每過一季，每隊長期名單平均增加的次數。排除 2020、2021 年。</p></div></a><a class="card" href="#f3"><div class="big">1.65 倍</div><div><h3>手肘或前臂相關登錄</h3><p>全聯盟每季平均從 93 次增加到 153 次。</p></div></a><a class="card" href="#f4"><div class="big">91.4 次</div><div><h3>1–3 月投手登錄</h3><p>合併三個月的每季平均，排除 2020 年。</p></div></a></div></section>
+  <p class="lead">點選數字下方的連結，可以查看對應的原始圖表與計算口徑。</p><div class="grid4 findings"><a class="card" href="#f1"><div class="big">67.9%</div><div><h3>投手占全部累計缺陣天數的比例</h3><p>兩個時期每隊每天的投手傷兵人數約增加 45%。</p></div></a><a class="card" href="#f2"><div class="big">+0.336</div><div><h3>投手長期名單的年趨勢</h3><p>每過一季，每隊長期名單平均增加的次數。排除 2020、2021 年。</p></div></a><a class="card" href="#f3"><div class="big">1.65 倍</div><div><h3>手肘或前臂相關登錄</h3><p>全聯盟每季平均從 93 次增加到 153 次。</p></div></a><a class="card" href="#f4"><div class="big">91.4 次</div><div><h3>1–3 月投手登錄</h3><p>合併三個月的每季平均，排除 2020 年。</p></div></a></div></section>
 
 
 <section id="advice">
   <p class="eyebrow">產出物　／　給防護員的一頁情報</p>
   <h2>春訓前，防護員可以先看哪些資料？</h2>
-  <div class="wsum"><b>四個重點：</b>①投手占全部傷兵人日的 67.9%；②投手每隊每天傷兵人數 2017–19 → 2022–26 從 3.78 增至 5.47 人（+45%），但 2022 年後沒有再逐年增加；③手肘或前臂相關登錄每季從 93 次增至 153 次；④登錄次數投手 8 月、其他位置 5 月最多，累積傷兵天數 8 月最多。</div>
+  <div class="wsum"><b>四個重點：</b>①投手占全部累計缺陣天數的 67.9%；②投手每隊每天傷兵人數 2017–19 → 2022–26 從 3.78 增至 5.47 人（+45%），但 2022 年後沒有再逐年增加；③手肘或前臂相關登錄每季從 93 次增至 153 次；④登錄次數投手 8 月、其他位置 5 月最多，累積傷兵天數 8 月最多。</div>
   <p class="lead">這些結果可協助安排監測與人力。各隊還需要自己的出賽、投球和復健資料，才能設定優先順序。</p><ol class="adv">
     <li class="card"><span class="no">1</span><div><h3>盤點投手手臂的照護需求</h3><p>手肘或前臂的登錄在後期較多，可先檢視相關評估與復健人力。</p></div></li>
     <li class="card"><span class="no">2</span><div><h3>提早安排開季前後的名單追蹤</h3><p>1–3 月有較多登錄。可結合球隊實際報到日與開季日來安排交接。</p></div></li>
@@ -482,7 +482,7 @@ main section{padding:32px 0 48px}
   <div class="panel">
     <div class="controls">
       <label>位置 <select data-bp-group><option value="P">投手</option><option value="nonP">非投手合計</option><option value="IF">內野手</option><option value="OF">外野手</option><option value="C">捕手</option></select></label>
-      <label>指標 <select data-bp-metric><option value="stints">登錄次數（每季）</option><option value="il_days">傷兵人日（每季）</option></select></label>
+      <label>指標 <select data-bp-metric><option value="stints">登錄次數（每季）</option><option value="il_days">累計缺陣天數（每季）</option></select></label>
     </div>
     <div class="bp-grid">
       <div><p class="bp-head"><span>部位</span><span>2017–19 → 2022–26 每季平均</span></p><ol class="bp-list" data-bp-list></ol></div>
@@ -497,7 +497,7 @@ main section{padding:32px 0 48px}
   <p class="eyebrow">本分析不能回答什麼</p>
   <h2>哪些結論需要保留？</h2>
   <p class="lead">即使知道一支球隊有幾個人上名單，也需要知道有多少人上場、上了多久，才能估計個人的受傷風險。</p><div class="lims">
-    <div class="card"><span class="no">1</span><h3>部分結束日靠推估</h3><p>拿掉無法驗證的個案，排除的是 18.8% 傷兵人日。拿掉所有推估個案，排除的是 25.2% 傷兵人日。兩者的投手占比仍約 67%。</p></div>
+    <div class="card"><span class="no">1</span><h3>部分結束日靠推估</h3><p>拿掉無法驗證的個案，排除的是 18.8% 的累計缺陣天數。拿掉所有推估個案，排除的是 25.2%。兩者的投手占比仍約 67%。</p></div>
     <div class="card"><span class="no">2</span><h3>球隊公告能觀察的範圍</h3><p>可觀察名單、日期和部分部位。未登錄的傷病、完整診斷與實際受傷時點仍不清楚。</p></div>
     <div class="card"><span class="no">3</span><h3>原因和風險需要其他資料</h3><p>缺少各位置逐人暴露量、球速和投球數。名冊約半數為投手只能作背景參照。</p></div>
   </div>
@@ -505,8 +505,8 @@ main section{padding:32px 0 48px}
     <h3>限制 1 自己檢查：把結束日不確定的傷兵期拿掉，結論還在嗎？</h3>
     <div class="controls">
       <label class="chip"><input type="radio" name="scen" value="main" checked><span>全部紀錄</span></label>
-      <label class="chip"><input type="radio" name="scen" value="A"><span>排除 18.8% 人日</span></label>
-      <label class="chip"><input type="radio" name="scen" value="B"><span>排除 25.2% 人日</span></label>
+      <label class="chip"><input type="radio" name="scen" value="A"><span>排除 18.8% 天數</span></label>
+      <label class="chip"><input type="radio" name="scen" value="B"><span>排除 25.2% 天數</span></label>
     </div>
     <div class="chart" aria-label="互動統計圖"></div>
     <div class="stats four" data-sres></div>
@@ -597,7 +597,7 @@ main section{padding:32px 0 48px}
     <tr><th style="width:34%">檔案</th><th>內容</th></tr>
     <tr><td><a href="https://github.com/aafe9222-maker/mlb-il-trend/blob/main/docs/00_PRD.md">PRD 規劃書</a></td><td>目的、輸入、規則、輸出、範圍外、驗收條件（專題做完後依課程格式補寫，檔案開頭有註明；v4 於 2026-12-13 依第 10 題全文逐項對齊）</td></tr>
     <tr><td><a href="https://github.com/aafe9222-maker/mlb-il-trend/blob/main/CLAUDE.md">專案 CLAUDE.md</a></td><td>給 Claude Code 的專案說明：題目情境、指令、流程、數字來源、網頁分項規則、不能做的事</td></tr>
-    <tr><td><a href="https://github.com/aafe9222-maker/mlb-il-trend/blob/main/.claude/skills/mlb-il-check/SKILL.md">Skill：mlb-il-check</a></td><td>重跑分析、核對關鍵數字（含每月傷兵人日與網頁九個分項），數字變了要改哪些地方</td></tr>
+    <tr><td><a href="https://github.com/aafe9222-maker/mlb-il-trend/blob/main/.claude/skills/mlb-il-check/SKILL.md">Skill：mlb-il-check</a></td><td>重跑分析、核對關鍵數字（含每月累計缺陣天數與網頁各分項），數字變了要改哪些地方</td></tr>
     <tr><td><a href="https://github.com/aafe9222-maker/mlb-il-trend/blob/main/docs/05_%E6%83%85%E5%A0%B1%E5%A0%B1%E5%91%8A.md">情報報告</a></td><td>完整結果、方法與六個限制</td></tr>
     <tr><td><a href="https://github.com/aafe9222-maker/mlb-il-trend/blob/main/docs/%E5%B0%88%E9%A1%8C%E9%81%8E%E7%A8%8B.md">專題過程</a></td><td>從選題到簡報的時間軸，每一步誰做的、出過什麼錯</td></tr>
     <tr><td><a href="https://github.com/aafe9222-maker/mlb-il-trend/blob/main/docs/06_AI%E4%BD%BF%E7%94%A8%E7%B4%80%E9%8C%84.md">AI 使用紀錄</a>、<a href="https://github.com/aafe9222-maker/mlb-il-trend/blob/main/docs/07_AI%E6%8F%AD%E9%9C%B2%E6%9B%B8.md">AI 揭露書</a></td><td>每次使用 AI 的提示、產出、檢查與本人複核</td></tr>
@@ -807,7 +807,7 @@ window.SITE_DATA = {"source": "outputs/season_summary.csv、season_by_position.c
     chips.forEach((c) => (c.checked = defaults.groups.includes(c.dataset.group)));
     function draw() {
       const m = metricSel.value;
-      const definitions = {il_days:"每隊每天平均傷兵人數＝該位置的季內傷兵人日 ÷（30 隊 × 當季例行賽日曆天數）。",il60:"每隊每季長期名單次數＝該季此位置組曾進長期名單的傷兵期數 ÷ 30 隊。2020 年門檻為 45 天。",stints:"每隊每季新傷兵期數＝該季此位置組的新傷兵期數 ÷ 30 隊。2020 年為短球季，累計時間較短。轉名單算同一段。"};
+      const definitions = {il_days:"每隊每天平均傷兵人數＝該位置的累計缺陣天數（只算例行賽）÷（30 隊 × 當季例行賽日曆天數）。",il60:"每隊每季長期名單次數＝該季此位置組曾進長期名單的傷兵期數 ÷ 30 隊。2020 年門檻為 45 天。",stints:"每隊每季新傷兵期數＝該季此位置組的新傷兵期數 ÷ 30 隊。2020 年為短球季，累計時間較短。轉名單算同一段。"};
       root.querySelector(".cap").textContent = definitions[m];
       const gs = chips.filter((c) => c.checked).map((c) => c.dataset.group);
       lineChart(box, {
@@ -1292,7 +1292,7 @@ window.SITE_DATA = {"source": "outputs/season_summary.csv、season_by_position.c
     const $ = (q) => root.querySelector(q), B = D.body_pos, parts = B.parts;
     const grp = $("[data-bp-group]"), met = $("[data-bp-metric]");
     const avgY = (arr, a, b) => mean(Y.map((y, i) => (y >= a && y <= b ? arr[i] : null)).filter((v) => v != null));
-    const unitOf = { stints: "次", il_days: "人日" }, nf = (v) => Math.round(v).toLocaleString("zh-TW");
+    const unitOf = { stints: "次", il_days: "天" }, nf = (v) => Math.round(v).toLocaleString("zh-TW");
     let pick = parts[0];
     function draw() {
       const g = grp.value, m = met.value, rows = B[g][m];
@@ -1305,7 +1305,7 @@ window.SITE_DATA = {"source": "outputs/season_summary.csv、season_by_position.c
       root.querySelectorAll("[data-k]").forEach((b) => b.addEventListener("click", () => { pick = b.dataset.k; draw(); }));
       const label = grp.options[grp.selectedIndex].text;
       $("[data-bp-lead]").innerHTML = top ? `<b>${label}增加最多的部位是「${top.k}」：</b>每季平均 ${nf(top.a)} → ${nf(top.b)} ${unitOf[m]}（2017–19 比 2022–26，約 ${top.x.toFixed(2)} 倍）。` : "";
-      $("[data-bp-title]").textContent = `${label}・${pick}：每季${m === "stints" ? "登錄次數" : "傷兵人日"}`;
+      $("[data-bp-title]").textContent = `${label}・${pick}：每季${m === "stints" ? "登錄次數" : "累計缺陣天數"}`;
       lineChart($("[data-bp-chart]"), { xs: Y, unit: unitOf[m], digits: 0, shade: [2020, 2021], lines: [{ name: pick, color: COLOR.P, values: col(pick) }] });
     }
     grp.addEventListener("change", draw); met.addEventListener("change", draw);
@@ -1496,7 +1496,7 @@ window.SITE_DATA = {"source": "outputs/season_summary.csv、season_by_position.c
     const totals = rows.map(values => values.reduce((n,v) => n+v,0));
     const peak = Math.max(...totals);
     const months = totals.flatMap((v,m) => v === peak ? [(m+1)+' 月'] : []);
-    byId('ans-peak').textContent = description(year)+'，傷兵人日最多的月份為'+months.join('、')+'（'+number(peak)+' 人日）。';
+    byId('ans-peak').textContent = description(year)+'，累計缺陣天數最多的月份為'+months.join('、')+'（'+number(peak)+' 天）。';
     byId('ans-days-caption').textContent = description(year) + ' · 依實際缺陣月份累計';
     byId('ans-days-table').replaceChildren(...rows.map((values,m) => tableRow((m+1)+' 月',[...values,totals[m]])));
   }
@@ -1512,7 +1512,7 @@ window.SITE_DATA = {"source": "outputs/season_summary.csv、season_by_position.c
       if (input.files[0] !== file) return;
       monthly = result;
       renderMonths();
-      byId('ans-status').textContent = '已核對全部 11 季、六種位置的次數與人日。';
+      byId('ans-status').textContent = '已核對全部 11 季、六種位置的次數與累計缺陣天數。';
     } catch (error) {
       if (input.files[0] === file) byId('ans-status').textContent = error.message;
     }
@@ -1523,7 +1523,7 @@ window.SITE_DATA = {"source": "outputs/season_summary.csv、season_by_position.c
     for (const y of years) monthly[y].forEach((values,i) => lines.push([y,i+1,...values,values.reduce((n,v) => n+v,0)]));
     const url = URL.createObjectURL(new Blob(['\uFEFF'+lines.map(row => row.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
     const link = document.createElement('a');
-    link.href = url; link.download = 'MLB_各季各月傷兵人日.csv'; link.click();
+    link.href = url; link.download = 'MLB_各季各月累計缺陣天數.csv'; link.click();
     setTimeout(() => URL.revokeObjectURL(url),1000);
   });
 })();

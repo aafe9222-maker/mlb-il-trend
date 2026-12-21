@@ -67,6 +67,42 @@ def team_data(seasons):
     return out
 
 
+def tactic_data(seasons, parts):
+    """戰術分析頁：每隊 × 位置 × 球季的次數與天數、部位次數、第一次登錄的名單天數。
+
+    位置分 P、IF、OF、C、DH（DH 含二刀流 TWP）；部位用 src/analyze.py 同一套關鍵字（探索性）。
+    全聯盟數字由網頁把 30 隊加總，下面用 season_summary.csv 檢查加總一致。
+    """
+    import sys
+    sys.path.insert(0, str(ROOT / "src"))
+    from analyze import label_body
+    st = pd.read_csv(ROOT / "data" / "interim" / "il_stints.csv")
+    st["g"] = st["position_group"].replace({"TWP": "DH"})
+    st["pn"] = st["g"].where(st["g"] == "P", "nonP")
+    st["body"] = st["injury_text"].map(label_body)
+    st["to60"] = ((st["max_list"] == 60) & (st["first_list"] != 60)).astype(int)
+    teams = {}
+    for tid, d in st.groupby("team_id"):
+        cnt = lambda df: [int((df["season"] == s).sum()) for s in seasons]
+        row = {"pos": {g: {"stints": cnt(d[d["g"] == g]),
+                           "days": [int(d[(d["g"] == g) & (d["season"] == s)]["season_days_on_il"].sum()) for s in seasons]}
+                       for g in ("P", "IF", "OF", "C", "DH")},
+               "body": {}, "list": {}}
+        for pn in ("P", "nonP"):
+            x = d[d["pn"] == pn]
+            t = x.groupby(["season", "body"]).size().unstack(fill_value=0).reindex(index=seasons, columns=parts, fill_value=0)
+            row["body"][pn] = t.astype(int).values.tolist()
+            row["list"][pn] = {str(k): cnt(x[x["first_list"] == k]) for k in (7, 10, 15, 60)}
+            row["list"][pn]["to60"] = [int(x[x["season"] == s]["to60"].sum()) for s in seasons]
+        teams[int(tid)] = row
+    summ = pd.read_csv(OUT / "season_summary.csv", encoding="utf-8-sig").set_index("season")
+    for i, s in enumerate(seasons):
+        assert sum(t["pos"][g]["stints"][i] for t in teams.values() for g in t["pos"]) == summ.loc[s, "stints_all"], s
+        assert sum(t["pos"][g]["days"][i] for t in teams.values() for g in t["pos"]) == summ.loc[s, "il_days_all"], s
+        assert sum(sum(t["body"][pn][i]) for t in teams.values() for pn in ("P", "nonP")) == summ.loc[s, "stints_all"], s
+    return teams
+
+
 def rules_data(seasons):
     """制度改變區塊用的資料（都從 data/interim/il_stints.csv 算）。
 
@@ -161,6 +197,7 @@ def main():
     data["source"] += "、body_part_by_position.csv"
     data["team_list"] = team_data(seasons)
     data["rules"] = rules_data(seasons)
+    data["tactic"] = tactic_data(seasons, order)
     out = ROOT / "assets" / "site_data.js"
     out.parent.mkdir(exist_ok=True)
     out.write_text("// 由 tools/build_site_data.py 產生，請不要手動修改\nwindow.SITE_DATA = "
